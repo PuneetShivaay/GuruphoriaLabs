@@ -27,7 +27,7 @@ export const labels = {
     loading: "Preparing steps…",
     complete: "Lesson complete",
     done: "Example complete",
-    finish: "Finish the original nested calls example to complete the lesson.",
+    finish: "Finish the original guided example to complete the lesson.",
     full: "Fullscreen",
     exit: "Exit fullscreen",
     editor: "JavaScript editor",
@@ -65,8 +65,7 @@ export const labels = {
     loading: "Steps taiyaar ho rahe hain…",
     complete: "Lesson poora hua",
     done: "Example poora hua",
-    finish:
-      "Lesson poora karne ke liye original nested calls example finish karo.",
+    finish: "Lesson poora karne ke liye original guided example finish karo.",
     full: "Fullscreen",
     exit: "Fullscreen se bahar",
     editor: "JavaScript editor",
@@ -81,11 +80,13 @@ export const labels = {
   },
 };
 export function show(value: Value) {
+  if (typeof value === "object") return "P" + value.promiseId;
   return typeof value === "string" ? JSON.stringify(value) : String(value);
 }
 
 export function nextLine(step?: Step) {
-  if (!step || step.event.key === "finish") return;
+  if (!step || ["finish", "advance", "scriptEnd"].includes(step.event.key))
+    return;
   return step.event.key === "return" && step.event.value === undefined
     ? step.source.end.line
     : step.source.start.line;
@@ -95,6 +96,96 @@ export function explain(step: Step, language: Language) {
   const hi = language !== "en";
   const caller = step.stack.at(-1)?.name;
   switch (e.key) {
+    case "timer":
+      return hi
+        ? [
+            `Timer T${e.id} register hua`,
+            "Delay khatam hone par callback queue mein aa sakta hai.",
+          ]
+        : [
+            `Timer T${e.id} registered`,
+            "The delay sets the earliest time the callback can be queued.",
+          ];
+    case "eligible":
+      return hi
+        ? [
+            `T${e.id} ka delay poora hua`,
+            "Callback ab queue mein ja sakta hai. Abhi run nahi hua.",
+          ]
+        : [
+            `T${e.id} is eligible`,
+            "The delay has elapsed. The callback can now join the task queue.",
+          ];
+    case "queued":
+      return hi
+        ? [
+            `T${e.id} task queue mein hai`,
+            "Pehle current code aur saare microtasks khatam honge.",
+          ]
+        : [
+            `T${e.id} is queued`,
+            "The callback waits for the current work and all microtasks to finish.",
+          ];
+    case "task":
+      return hi
+        ? [
+            `T${e.id} ka turn aaya`,
+            "Microtask queue khaali hai. Ab timer callback chalega.",
+          ]
+        : [
+            `Timer T${e.id} selected`,
+            "No microtasks remain. The timer callback can enter the stack.",
+          ];
+    case "advance":
+      return hi
+        ? [
+            "Simulated time aage badha",
+            "Koi task ready nahi tha, isliye clock agle timer tak pahunchi.",
+          ]
+        : [
+            "Simulated time advanced",
+            "No work was ready. The clock moved to the next timer deadline.",
+          ];
+    case "scriptEnd":
+      return hi
+        ? [
+            "Script khatam hui",
+            "Ab pehle microtasks chalenge, phir ready timer tasks.",
+          ]
+        : [
+            "The script leaves the stack",
+            "The event loop drains microtasks before selecting a timer task.",
+          ];
+    case "resolved":
+      return hi
+        ? [
+            `P${e.id} fulfill hua`,
+            "Is Promise ke registered handlers microtask queue mein jaate hain.",
+          ]
+        : [
+            `P${e.id} is fulfilled`,
+            "Any handlers waiting on this Promise join the microtask queue.",
+          ];
+    case "pending":
+      return hi
+        ? [
+            `P${e.id} pending hai`,
+            "Pichhla Promise fulfill hone par .then handler microtask queue mein jaata hai.",
+          ]
+        : [
+            `.then creates P${e.id}`,
+            "The handler queues as a microtask when its input Promise is fulfilled. Its return value will fulfill the new Promise.",
+          ];
+    case "microtask":
+      return hi
+        ? [
+            `P${e.id} ka handler chuna gaya`,
+            "Timer se pehle queue ka pehla microtask chalega.",
+          ]
+        : [
+            `Running the handler for P${e.id}`,
+            "The oldest queued microtask runs before the next timer task.",
+          ];
     case "start":
       return hi
         ? [
@@ -106,6 +197,16 @@ export function explain(step: Step, language: Language) {
             "Function declarations are ready. Their bodies run only when called.",
           ];
     case "call":
+      if (step.stack.length === 1)
+        return hi
+          ? [
+              `${e.name} stack par aaya`,
+              "Queue se chuna gaya callback ab chalega.",
+            ]
+          : [
+              `${e.name} enters the stack`,
+              "The selected callback now runs with its own frame.",
+            ];
       return hi
         ? [
             `${e.name}() stack par aaya`,
@@ -116,6 +217,16 @@ export function explain(step: Step, language: Language) {
             "The new frame runs first. Its caller waits underneath until this function returns.",
           ];
     case "return":
+      if (!caller)
+        return hi
+          ? [
+              `${e.name} ne ${show(e.value)} return kiya`,
+              "Callback ka frame hat gaya.",
+            ]
+          : [
+              `${e.name} returned ${show(e.value)}`,
+              "The callback leaves the stack. Its work is complete.",
+            ];
       return hi
         ? [
             `${e.name}() ne ${show(e.value)} return kiya`,
@@ -156,6 +267,16 @@ export function explain(step: Step, language: Language) {
             "console.log prints the values. The current frame is still on the stack.",
           ];
     case "finish":
+      if (step.loop)
+        return hi
+          ? [
+              "Execution poora hua",
+              "Stack aur dono queues khaali hain. Koi timer baaki nahi hai.",
+            ]
+          : [
+              "Execution complete",
+              "The stack and both queues are empty. No timers remain.",
+            ];
       return hi
         ? [
             "Script khatam hui",

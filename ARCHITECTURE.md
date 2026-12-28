@@ -41,6 +41,8 @@ Use focused commits explaining the change and its purpose. Each implementation p
 
 ## Implementation choices to validate
 
-M4 loads the lesson and CodeMirror separately. [Shared playback](src/features/playback/usePlayback.ts) controls a trace index and speed. The [JavaScript lesson](src/labs/javascript/lesson/Lesson.tsx) derives the stack, output, next line and localized guidance from that position. Source changes cancel any pending simulation and invalidate playback. The app keeps one temporary completion flag until the M10 storage work.
+M4 loads the lesson and CodeMirror separately. [Shared playback](src/features/playback/usePlayback.ts) controls a trace index and speed. The [JavaScript lesson](src/labs/javascript/lesson/Lesson.tsx) derives the stack, output, next line and localized guidance from that position. Source changes cancel any pending simulation and invalidate playback. The app keeps temporary completion by lesson ID until the M10 storage work.
+
+M5 adds a per-run [virtual scheduler](src/labs/javascript/engine/eventLoop.ts). Only the interpreter retains executable callback definitions and scope bindings. Snapshot consumers receive IDs, virtual deadlines, queue order and Promise results. Changing playback speed leaves the underlying simulation unchanged.
 
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.

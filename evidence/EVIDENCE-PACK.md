@@ -126,8 +126,22 @@ The founder approved and merged [PR #3](https://github.com/PuneetShivaay/Gurupho
 
 Codex capabilities included repository inspection, dependency integration, component and test authoring, visual inspection, Git and CI verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
 
+## 28 December 2026 · M4 approval, v0.2.0 and M5 (IST, UTC+05:30)
+
+The founder approved and merged [PR #4](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/4), then authorized the tag and M5 only. Codex verified the published annotated [v0.2.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.2.0) points to [05dbd9a](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/05dbd9a38d3aa3a6b26cdfe2278fa1e84a31f120). The tag excludes the M5 branch.
+
+| Stage | Evidence and observed outcome |
+|---|---|
+| Build | [8c22bea](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/8c22bea) adds deterministic timer tasks and Promise reactions. [dad8675](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/dad8675) exposes rewindable queues and results in bilingual lessons. |
+| Test | The simulator, rendered lessons and trusted Chrome fixtures matched the expected Start → End → Timer and Start → End → Promise → Timer orders. The Promise replay at 1× and 2× preserved the output. Rewind restored both queues, clock and console. Chained handlers yielded 4 then 8 from 3. |
+| Review | Inspected light desktop and dark mobile Chrome views. Increased console space and verified the full four-line result fits at both test widths. Mobile tests use touch emulation. [PR #5](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/5) awaits founder review. |
+| Document | Added [review steps](../README.md#compare-timers-and-promises) and [scheduling boundaries](../docs/call-stack-engine.md#event-loop-and-promises), including omitted browser timing effects and unsupported Promise adoption and rejection. |
+| Automate | Local formatting, lint, type checks, 63 unit tests, production build and 28 Playwright cases passed. [Branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52339743572) and [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52339749937) passed at dad8675. |
+
+Codex capabilities included Git tagging, TypeScript simulation and UI development, browser comparison, screenshot inspection and CI verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M4 founder review and learner validation remain pending. M5 has not started. The foundation tag alone does not establish a verified public deployment.
+M5 founder review and learner validation remain pending. M6 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

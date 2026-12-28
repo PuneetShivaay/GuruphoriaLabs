@@ -1,5 +1,7 @@
+import { EventLoop } from "./eventLoop";
 import type {
   ArrowFunctionExpression,
+  FunctionExpression,
   Expression,
   FunctionDeclaration,
   Node,
@@ -18,11 +20,13 @@ import {
   type Value,
 } from "./model";
 
-type Definition = FunctionDeclaration | ArrowFunctionExpression;
+type Definition =
+  FunctionDeclaration | ArrowFunctionExpression | FunctionExpression;
 type Binding =
   | { kind: "function"; definition: Definition; scope: Scope }
   | { kind: "const" | "let"; value: Value }
   | { kind: "pending" };
+type Callback = Extract<Binding, { kind: "function" }> & { name: string };
 type Scope = {
   id: number;
   name: string;
@@ -80,6 +84,7 @@ function* execute(source: string): Run<void> {
   const program = parseExample(source);
   const root: Scope = { id: 0, name: "script", bindings: new Map() };
   const stack = [root];
+  const loop = new EventLoop<Callback>(snapshot);
   const output: Value[][] = [];
   let nextId = 1,
     count = 0,
@@ -90,6 +95,7 @@ function* execute(source: string): Run<void> {
       fail("limit", "Reduce the number of operations.", location.start);
     const step: Step = {
       source: location,
+      ...(loop.used ? { loop: loop.state() } : {}),
       event,
       output: output.map((row) => row.slice()),
       stack: stack.map(({ id, name, bindings }) => {
@@ -130,6 +136,12 @@ function* execute(source: string): Run<void> {
       }
       case "UnaryExpression": {
         const value = yield* expression(node.argument, scope);
+        if (typeof value === "object")
+          fail(
+            "unsupported",
+            "Use the resolved value inside .then().",
+            range(node).start,
+          );
         return node.operator === "!"
           ? !value
           : node.operator === "-"
@@ -139,6 +151,12 @@ function* execute(source: string): Run<void> {
       case "BinaryExpression": {
         const left = yield* expression(node.left as Expression, scope);
         const right = yield* expression(node.right, scope);
+        if (typeof left === "object" || typeof right === "object")
+          fail(
+            "unsupported",
+            "Use the resolved value inside .then().",
+            range(node).start,
+          );
         const result = binary(node.operator, left, right);
         if (typeof result === "string" && result.length > limits.string)
           fail("limit", "Shorten the resulting string.", range(node).start);
@@ -159,54 +177,57 @@ function* execute(source: string): Run<void> {
         return value;
       }
       case "CallExpression": {
-        // Validation allows exactly one member call: console.log.
         const target = node.callee;
-        const binding =
-          target.type === "Identifier" ? lookup(scope, target) : null;
+        const first = node.arguments[0] as Expression;
+        if (target.type === "Identifier" && target.name === "setTimeout") {
+          const handler = callback(first, scope, "timer callback");
+          const delay = node.arguments[1]
+            ? yield* expression(node.arguments[1] as Expression, scope)
+            : 0;
+          return yield* loop.schedule(
+            node,
+            handler,
+            delay === undefined ? 0 : delay,
+          );
+        }
+        if (
+          target.type === "MemberExpression" &&
+          target.property.type === "Identifier"
+        ) {
+          if (target.property.name === "resolve") {
+            const value = first ? yield* expression(first, scope) : undefined;
+            return yield* loop.resolve(node, value);
+          }
+          if (target.property.name === "then") {
+            const parent = yield* expression(
+              target.object as Expression,
+              scope,
+            );
+            if (typeof parent !== "object")
+              fail(
+                "runtime",
+                "Call .then() on a Promise.",
+                range(target).start,
+              );
+            return yield* loop.then(
+              target.property,
+              parent,
+              callback(first, scope, "then handler"),
+            );
+          }
+        }
+        const fn =
+          target.type === "Identifier"
+            ? callback(target, scope, target.name)
+            : undefined;
         const args: Value[] = [];
         for (const arg of node.arguments)
           args.push(yield* expression(arg as Expression, scope));
-        if (!binding) {
-          output.push(args);
-          yield snapshot(node, { key: "log", values: args.slice() });
-          return undefined;
-        }
-        if (binding.kind !== "function")
-          fail(
-            "runtime",
-            "Call a declared function instead of a value.",
-            range(target).start,
-          );
-        if (stack.length - 1 >= limits.calls)
-          fail(
-            "limit",
-            "Reduce call depth and check for recursion.",
-            range(target).start,
-          );
-        const name = (target as Identifier).name;
-        const { params, body } = binding.definition;
-        const frame: Scope = {
-          id: nextId++,
-          name,
-          bindings: new Map(),
-          parent: binding.scope,
-        };
-        params.forEach((param, i) =>
-          frame.bindings.set((param as Identifier).name, {
-            kind: "let",
-            value: args[i],
-          }),
-        );
-        stack.push(frame);
-        yield snapshot(node, { key: "call", name });
-        const returned =
-          body.type === "BlockStatement"
-            ? yield* statements(body.body, frame)
-            : { node: body, value: yield* expression(body, frame) };
-        stack.pop();
-        const value = returned?.value;
-        yield snapshot(returned?.node ?? body, { key: "return", name, value });
-        return value;
+        if (fn) return yield* invoke(node, fn, args);
+        // The only other allowed call is console.log.
+        output.push(args);
+        yield snapshot(node, { key: "log", values: args.slice() });
+        return undefined;
       }
       default:
         fail(
@@ -217,6 +238,50 @@ function* execute(source: string): Run<void> {
     }
   }
 
+  function callback(target: Expression, scope: Scope, label: string): Callback {
+    if (
+      target.type === "ArrowFunctionExpression" ||
+      target.type === "FunctionExpression"
+    )
+      return { kind: "function", definition: target, scope, name: label };
+    if (target.type === "Identifier") {
+      const binding = lookup(scope, target);
+      if (binding.kind === "function") return { ...binding, name: target.name };
+    }
+    fail("runtime", "Use a function for this callback.", range(target).start);
+  }
+  function* invoke(node: Node, binding: Callback, args: Value[]): Run<Value> {
+    if (stack.length - 1 >= limits.calls)
+      fail(
+        "limit",
+        "Reduce call depth and check for recursion.",
+        range(node).start,
+      );
+    const name = binding.name;
+    const { params, body } = binding.definition;
+    const frame: Scope = {
+      id: nextId++,
+      name,
+      bindings: new Map(),
+      parent: binding.scope,
+    };
+    params.forEach((param, i) =>
+      frame.bindings.set((param as Identifier).name, {
+        kind: "let",
+        value: args[i],
+      }),
+    );
+    stack.push(frame);
+    yield snapshot(node, { key: "call", name });
+    const returned =
+      body.type === "BlockStatement"
+        ? yield* statements(body.body, frame)
+        : { node: body, value: yield* expression(body, frame) };
+    stack.pop();
+    const value = returned?.value;
+    yield snapshot(returned?.node ?? body, { key: "return", name, value });
+    return value;
+  }
   function* statements(
     list: Statement[],
     scope: Scope,
@@ -287,6 +352,10 @@ function* execute(source: string): Run<void> {
   // Module declarations are rejected by validate before the first step.
   yield* statements(program.body as Statement[], root);
   stack.pop();
+  if (loop.used) {
+    yield snapshot(program, { key: "scriptEnd" });
+    yield* loop.drain(invoke);
+  }
   yield snapshot(program, { key: "finish" });
 }
 

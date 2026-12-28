@@ -26,7 +26,9 @@ function reject(node: Node, reason: string): never {
 function checkName(node: Pattern) {
   if (
     node.type !== "Identifier" ||
-    ["console", "arguments", "undefined"].includes(node.name)
+    ["console", "arguments", "undefined", "Promise", "setTimeout"].includes(
+      node.name,
+    )
   ) {
     reject(
       node,
@@ -39,7 +41,7 @@ function checkName(node: Pattern) {
 function validate(
   node: AnyNode,
   depth = 0,
-  context: "body" | "initializer" | "other" = "other",
+  context: "body" | "initializer" | "callback" | "other" = "other",
 ): void {
   if (depth > limits.nesting)
     fail("limit", "Simplify this deeply nested expression.", range(node).start);
@@ -73,10 +75,23 @@ function validate(
       }
       return;
     case "FunctionDeclaration":
+    case "FunctionExpression":
     case "ArrowFunctionExpression":
       if (node.async || node.generator)
-        reject(node, "Use a synchronous function in the Call Stack lab.");
-      if (node.type === "ArrowFunctionExpression" && context !== "initializer")
+        reject(node, "Use a synchronous function or a Promise handler.");
+      if (
+        node.type === "FunctionExpression" &&
+        (context !== "callback" || node.id)
+      )
+        reject(
+          node,
+          "Use an anonymous callback or pass a declared function by name.",
+        );
+      if (
+        node.type === "ArrowFunctionExpression" &&
+        context !== "initializer" &&
+        context !== "callback"
+      )
         reject(node, "Assign arrow functions to a named variable.");
       if (node.type === "FunctionDeclaration") {
         if (!node.id) reject(node, "Name this function.");
@@ -107,6 +122,49 @@ function validate(
       return;
     case "CallExpression": {
       const target = node.callee;
+      const timer =
+        target.type === "Identifier" && target.name === "setTimeout";
+      if (
+        timer ||
+        (target.type === "MemberExpression" &&
+          !target.computed &&
+          target.property.type === "Identifier" &&
+          target.property.name === "then")
+      ) {
+        if (target.type === "MemberExpression") visit(target.object);
+        const [handler, delay] = node.arguments;
+        if (
+          !handler ||
+          node.arguments.length > (timer ? 2 : 1) ||
+          ![
+            "Identifier",
+            "FunctionExpression",
+            "ArrowFunctionExpression",
+          ].includes(handler.type)
+        )
+          reject(
+            node,
+            timer
+              ? "Use setTimeout(callback, delay) with a function."
+              : "Provide one function to .then().",
+          );
+        validate(handler, depth + 1, "callback");
+        if (delay) visit(delay);
+        return;
+      }
+      if (
+        target.type === "MemberExpression" &&
+        !target.computed &&
+        target.object.type === "Identifier" &&
+        target.object.name === "Promise" &&
+        target.property.type === "Identifier" &&
+        target.property.name === "resolve"
+      ) {
+        if (node.arguments.length > 1)
+          reject(node, "Pass at most one value to Promise.resolve.");
+        node.arguments.forEach(visit);
+        return;
+      }
       if (
         target.type === "MemberExpression" &&
         !target.computed &&
@@ -120,11 +178,7 @@ function validate(
       }
       if (target.type !== "Identifier")
         reject(target, "Call a named function or use console.log.");
-      if (
-        ["setTimeout", "setInterval", "fetch", "eval", "Function"].includes(
-          target.name,
-        )
-      )
+      if (["setInterval", "fetch", "eval", "Function"].includes(target.name))
         reject(target, "Call a synchronous function declared in this example.");
       node.arguments.forEach(visit);
       return;

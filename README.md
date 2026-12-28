@@ -6,7 +6,13 @@ Free interactive lessons for technical learners and teachers. The first JavaScri
 
 Open `/labs/javascript/call-stack/basic-execution` after starting the development server. Choose Next three times. At step 4, greet runs while welcome waits. Advance once to see the return value. Choose Previous to restore the original frames. Play to the end and check the console for **Hello, Asha!**
 
-Change Asha in the editor and choose Run. Reset rewinds the current code. Restore code asks before discarding edits. Choose the optional Return values example to see how a caller uses a result. Other topics remain previews.
+Change Asha in the editor and choose Run. Reset rewinds the current code. Restore code asks before discarding edits. Choose the optional Return values example to see how a caller uses a result.
+
+## Compare timers and Promises
+
+1. Open `/labs/javascript/event-loop/zero-delay-timers`. Watch T1 become eligible and join the queue while the script is still running. The console prints Start → End → Timer.
+2. Open `/labs/javascript/promises/resolution`. At step 13 the script has finished. The task queue holds T1 and the microtask queue holds the reaction from P1 to P2. Step through to see Start → End → Promise → Timer. Rewind to inspect both queues again.
+3. Choose Two timers in the first lesson to see virtual time jump to 100 and 500 ms. Choose Chaining values in the second to follow 3 → 4 → 8. See the [simulation boundaries](docs/call-stack-engine.md#event-loop-and-promises) before editing.
 
 Reaching the final step of the unmodified guided example marks this lesson complete for the current app visit, including navigation to My Progress. Refresh clears completion. Leaving the lesson discards drafts. Theme and language preferences use local browser storage when available.
 

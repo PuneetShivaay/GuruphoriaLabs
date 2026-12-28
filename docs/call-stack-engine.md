@@ -1,4 +1,4 @@
-# Call Stack simulator
+# JavaScript simulator
 
 The [engine](../src/labs/javascript/engine/simulate.ts) is independent of the interface. M4 uses its trace and diagnostics for [lesson playback](../README.md#try-the-call-stack-lesson).
 
@@ -11,9 +11,19 @@ Call `await simulate(source, signal)` with a JavaScript string and an optional A
 Acorn parses strict ECMAScript 2022 module syntax. A separate allowlist validates even unreachable statements. Module imports and exports are unsupported. The interpreter uses its own environment maps and only interprets allowed nodes. User text never goes to native JavaScript evaluation.
 
 - Use numbers, booleans, strings, undefined, let, const, simple assignment to mutable values, arithmetic, strict equality and relational comparisons.
-- Use named function declarations or arrows assigned at declaration, simple parameters, nested calls, return and console.log. Arguments are evaluated left to right. Function references cannot be passed or returned as values. Variable declarations using var, loops, branching, arbitrary object access, timers and async syntax are outside M3.
+- Use named function declarations or arrows assigned at declaration, simple parameters, nested calls, return and console.log. Arguments are evaluated left to right. Functions may be supplied as callbacks to the operations below. Variable declarations using var, loops, branching, arbitrary object access and async/await remain outside this subset.
 - Each step records a source range (one-based start, exclusive end), a structured event, a stack from script to active frame and console rows of raw values. The event key selects a future explanation. Evaluate marks an expression statement before evaluation. A call includes the new frame. Return removes the frame and reports its name and result. A log includes its newly appended row. Finish has an empty stack. Treat snapshots as read-only and preserve undefined values.
 - For the trusted Chrome fixture the script calls trustedExample, then outer(3), then addOne(3). The inner call logs 3 and returns 4. The outer function returns 8, which is logged next. The final implicit return is undefined.
+
+## Event loop and Promises
+
+The [scheduler](../src/labs/javascript/engine/eventLoop.ts) belongs to one simulation. Playback reads snapshots and never schedules learner callbacks on the browser’s real event loop. Timers accept a named function, an inline arrow or an anonymous function, and an optional integer delay from 0 through 2147483647 ms. Zero is the default. Registration, eligibility, queueing, selection and execution are separate steps.
+
+Time starts at zero. The model assigns no elapsed time to synchronous work and jumps to the next deadline only when no tasks or microtasks are ready. Equal deadlines follow registration order. The model omits browser throttling, timer clamping, rendering, cancellation of individual timers and other task sources. It demonstrates scheduling order without predicting real elapsed time.
+
+Promise.resolve accepts a plain value or an existing simulated Promise. Each .then takes one callback and returns a pending Promise. Handlers join the microtask queue in registration order when their input fulfills. A plain return fulfills the next Promise. Microtasks drain after the script and after each timer task, including newly added reactions. Rejection, explicit constructors and returning another Promise from a handler are unsupported. Invalid edits stop simulation and preserve the editor text.
+
+The [browser comparison](../tests/event-loop.spec.ts) runs only fixed trusted examples natively. [Unit tests](../src/labs/javascript/engine/eventLoop.test.ts) cover nested scheduling, equal deadlines, callback scope, cancellation, unsupported inputs and independent snapshots.
 
 ## Bounds and verification
 
