@@ -1,0 +1,197 @@
+import { Link } from "react-router";
+import {
+  Atom,
+  BrainCircuit,
+  ArrowRight,
+  ChevronRight,
+  CheckCircle2,
+} from "lucide-react";
+import { copy, lab, topics, type Language } from "../../content";
+import { published, minutes, upcoming, words, type journey } from "./catalogue";
+import { Demo } from "./Demo";
+import "./catalogue.css";
+type Props = { language: Language; progress: ReturnType<typeof journey> };
+export function Catalogue({
+  language,
+  progress,
+  home = false,
+}: Props & { home?: boolean }) {
+  const t = words[language],
+    c = copy[language];
+  const { started, done, next, count, step } = progress;
+  const Title = home ? "h2" : "h1";
+  return (
+    <div className="discovery">
+      {home && <Demo language={language} />}
+      {home && started && (
+        <section className="resume panel">
+          <div>
+            <p className="label">
+              {done ? t.review : t.resume} · {count}/{published.length}
+            </p>
+            <h2>
+              {done ? "JavaScript Lab" : next.title[language]}
+              {step > 0 && " · " + t.step + " " + (step + 1)}
+            </h2>
+            <small>{c.local}</small>
+          </div>
+          <Link className="primary" to={done ? lab : next.url}>
+            {done ? t.revisit : t.active}
+            <ArrowRight size={16} />
+          </Link>
+        </section>
+      )}
+      <section>
+        <Title>{c.labs}</Title>
+        <div className="lab-grid">
+          <article className="panel">
+            <div className="card-top">
+              <span className="js">JS</span>
+              <span className="availability live">{t.live}</span>
+            </div>
+            <h3>
+              <Link to={lab}>JavaScript Lab</Link>
+            </h3>
+            <small>
+              {t.beginner} · {published.length} {t.lessons} · {minutes} min
+            </small>
+            <p>{t.js}</p>
+            <div className="tags">
+              {published.map((item) => (
+                <span key={item.slug}>{item.name}</span>
+              ))}
+            </div>
+            <small>
+              {count}/{published.length} {t.finished}
+            </small>
+            <progress
+              aria-label={t.progress}
+              value={count}
+              max={published.length}
+            />
+            <div className="card-actions">
+              <Link to={started && !done ? next.url : lab}>
+                {done ? t.revisit : started ? t.continue : t.start}
+                <ArrowRight size={16} />
+              </Link>
+              {started && <Link to={lab}>{t.path}</Link>}
+            </div>
+          </article>
+          {upcoming.map(({ name, level, description, concepts }, i) => (
+            <article className="panel" key={name}>
+              <div className="card-top">
+                <span className="tile">
+                  {i ? <BrainCircuit size={29} /> : <Atom size={31} />}
+                </span>
+                <span className="availability">{t.soon}</span>
+              </div>
+              <h3>{name}</h3>
+              <small>{t[level]}</small>
+              <p>{description[language]}</p>
+              <div className="tags">
+                {concepts.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      {home && (
+        <section>
+          <h2>{t.how}</h2>
+          <div className="lab-grid">
+            {t.steps.map(([name, detail], i) => (
+              <div key={name}>
+                <h3>
+                  <span className="label">0{i + 1}</span> {name}
+                </h3>
+                <p>{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+export function Overview({
+  language,
+  progress,
+  completed,
+  tour,
+  setTour,
+}: Props & {
+  completed: string[];
+  tour: boolean;
+  setTour: (open: boolean) => void;
+}) {
+  const t = words[language];
+  return (
+    <>
+      <div className="overview">
+        <p className="label">
+          {language === "en" ? "Learn by Path" : "Path se seekhein"}
+        </p>
+        <h1>JavaScript Lab</h1>
+        <p className="lead">{t.goal}</p>
+        <p>{t.before}</p>
+        <Link className="primary" to={progress.next.url}>
+          {progress.done
+            ? t.revisitLesson
+            : progress.started
+              ? t.active + " · " + progress.next.name
+              : t.startLesson}
+          <ArrowRight size={17} />
+        </Link>
+        <aside>
+          <button aria-expanded={tour} onClick={() => setTour(!tour)}>
+            {tour ? t.tour + " · " + t.skip : t.replay}
+          </button>
+          {tour && <p>{t.guide}</p>}
+        </aside>
+      </div>
+      <section className="panel syllabus">
+        <div className="panelHead">
+          <span className="js">JS</span>
+          <div>
+            <p className="label">
+              {language === "en" ? "Learn by Topic" : "Topic se seekhein"}
+            </p>
+            <h2>{t.choose}</h2>
+          </div>
+        </div>
+        <ol>
+          {topics.map(({ icon: Icon, name, slug }, i) => {
+            const lesson = published.find(
+              (item) => item.slug === slug,
+            )?.content;
+            return (
+              <li key={slug}>
+                <Link to={lab + "/" + slug}>
+                  <span className="number">0{i + 1}</span>
+                  <span className="tile">
+                    <Icon size={20} />
+                  </span>
+                  {name}
+                  <small>
+                    {lesson ? (
+                      completed.includes(lesson.id) ? (
+                        <CheckCircle2 aria-label={t.finished} size={18} />
+                      ) : (
+                        lesson.minutes + " min"
+                      )
+                    ) : (
+                      t.preview
+                    )}
+                  </small>
+                  <ChevronRight size={16} />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </>
+  );
+}

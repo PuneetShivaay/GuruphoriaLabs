@@ -140,8 +140,25 @@ The founder approved and merged [PR #4](https://github.com/PuneetShivaay/Gurupho
 
 Codex capabilities included Git tagging, TypeScript simulation and UI development, browser comparison, screenshot inspection and CI verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
 
+## 28 December 2026 · M5 approval, v0.3.0 and M6 (IST, UTC+05:30)
+
+The founder approved and merged [PR #5](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/5), requested a tag and authorized the homepage and catalogue through founder review. Codex verified that the remote annotated [v0.3.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.3.0) resolves to the M5 merge [68c2d4b](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/68c2d4b121bf92e68453884b2112c17df52b3a7a).
+
+| Stage | Evidence |
+|---|---|
+| Understand | New visitors need a working example before choosing a lab. Returning learners need a clear next step. |
+| Plan | Reuse a published lesson, derive estimates from available content and keep React and AI informational. Keep prediction scoring for M7 and persistent guest storage for M10. |
+| Design | Retain the Guruphoria icon, wordmark, blue palette, Poppins and Inter. Pair the bilingual introduction with playback controls and a console. Stack the player below the introduction on mobile. |
+| Build | [c66cdb2](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/c66cdb2) connects the catalogue, demo, quick tour and in-memory resume to existing routes and playback. |
+| Test | [5c15d80](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/5c15d80) checks published totals, alternative featured content, preview restrictions, tour controls and paused resume. The featured console showed Start → End → Promise → Timer with zero lesson credit. |
+| Review | Inspected Chrome at 1280px in light mode and 360px in dark mode. Resolved a Windows filename collision and normalized local line endings without changing the tracked lesson CSS. [PR #6](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/6) awaits founder review. |
+| Document | Added [review and demo replacement instructions](../README.md#review-the-homepage-and-catalogue) and [state boundaries](../ARCHITECTURE.md#homepage-and-catalogue). |
+| Automate | Formatting, lint, TypeScript, 65 unit tests, production build and 32 desktop and emulated touch browser cases passed locally. [Branch](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52342089579) and [PR](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52342098138) checks passed at 5c15d80. |
+
+Codex used Git, TypeScript, browser testing, screenshot review and GitHub Actions verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M5 founder review and learner validation remain pending. M6 has not started. Source tags alone do not establish a verified public deployment.
+M6 founder review and learner validation remain pending. M7 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

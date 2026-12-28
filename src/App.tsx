@@ -10,7 +10,6 @@ import { Link, Route, Routes, useLocation, useParams } from "react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronRight,
   BookOpen,
   ChartNoAxesColumn,
 } from "lucide-react";
@@ -25,70 +24,18 @@ import {
 import { usePreferences } from "./preferences";
 
 import { Header, parent } from "./Header";
+import { Catalogue, Overview } from "./features/catalogue/Discovery";
+import { journey, type Visit } from "./features/catalogue/catalogue";
 import { lessons } from "./labs/javascript/lesson/lessons";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
 type PageProps = {
+  last: Visit | undefined;
+  onVisit: (visit: Visit) => void;
   t: Copy;
   language: Language;
   completed: string[];
   onComplete: (id: string) => void;
 };
-
-function Path({ t }: { t: Copy }) {
-  return (
-    <section className="panel" aria-label={t.path}>
-      <div className="panelHead">
-        <span className="js" aria-hidden="true">
-          JS
-        </span>
-        <div>
-          <p className="label">{t.path}</p>
-          <h2>
-            <Link to={lab}>JavaScript Lab</Link>
-          </h2>
-        </div>
-      </div>
-      <ol>
-        {topics.map(({ icon: Icon, name, slug }, index) => (
-          <li key={slug}>
-            <Link to={lab + "/" + slug}>
-              <span className="number">0{index + 1}</span>
-              <span className="tile">
-                <Icon size={21} />
-              </span>
-              {name}
-              <ChevronRight size={18} />
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function Home({ t }: { t: Copy }) {
-  return (
-    <>
-      <div className="intro">
-        <p className="badge">
-          <span />
-          {t.badge}
-        </p>
-        <h1>
-          {t.intro.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </h1>
-        <p className="lead">{t.description}</p>
-        <Link className="primary" to={lab}>
-          {t.preview}
-          <ArrowRight size={18} />
-        </Link>
-      </div>
-      <Path t={t} />
-    </>
-  );
-}
 
 function Missing({ t }: { t: Copy }) {
   return (
@@ -101,7 +48,14 @@ function Missing({ t }: { t: Copy }) {
   );
 }
 
-function Topic({ t, language, completed, onComplete }: PageProps) {
+function Topic({
+  t,
+  language,
+  completed,
+  onComplete,
+  last,
+  onVisit,
+}: PageProps) {
   const { topic, lesson } = useParams();
   const index = topics.findIndex((item) => item.slug === topic);
   const current = topics[index];
@@ -113,6 +67,12 @@ function Topic({ t, language, completed, onComplete }: PageProps) {
       <Suspense fallback={<h1>{current.title[language]}</h1>}>
         <Lesson
           key={available.id}
+          onVisit={onVisit}
+          initialStep={
+            last?.id === available.id && !completed.includes(available.id)
+              ? last.step
+              : 0
+          }
           content={available}
           topic={current}
           title={current.title[language]}
@@ -171,6 +131,9 @@ export function App() {
   const { prefs, update, temporary } = usePreferences();
   const { language, theme } = prefs;
   const t = copy[language];
+  const [last, setLast] = useState<Visit>();
+  const [tour, setTour] = useState(true);
+  const discovery = { language, progress: journey(completed, last), completed };
   const location = useLocation();
   const main = useRef<HTMLElement>(null);
   const prior = useRef(location.key);
@@ -197,39 +160,12 @@ export function App() {
       <main tabIndex={-1} id="main" ref={main}>
         <div className="wrap layout">
           <Routes>
-            <Route path="/" element={<Home t={t} />} />
-            <Route
-              path="/labs"
-              element={
-                <>
-                  <div>
-                    <h1>{t.labs}</h1>
-                    <p className="lead">{t.catalogue}</p>
-                  </div>
-                  <Link className="panel catalogue" to={lab}>
-                    <span className="js">JS</span>
-                    <div>
-                      <h2>JavaScript Lab</h2>
-                      <p>
-                        {topics.length} {t.topics}
-                      </p>
-                    </div>
-                    <ArrowRight />
-                  </Link>
-                </>
-              }
-            />
+            <Route path="/" element={<Catalogue {...discovery} home />} />
+            <Route path="/labs" element={<Catalogue {...discovery} />} />
             <Route
               path={lab}
               element={
-                <>
-                  <div>
-                    <p className="label">{t.path}</p>
-                    <h1>JavaScript Lab</h1>
-                    <p className="lead">{t.overview}</p>
-                  </div>
-                  <Path t={t} />
-                </>
+                <Overview {...discovery} tour={tour} setTour={setTour} />
               }
             />
             <Route
@@ -239,6 +175,8 @@ export function App() {
                   t={t}
                   language={language}
                   completed={completed}
+                  last={last}
+                  onVisit={setLast}
                   onComplete={onComplete}
                 />
               }
