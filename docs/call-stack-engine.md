@@ -1,6 +1,8 @@
 # Call Stack simulator
 
-The [engine](../src/labs/javascript/engine/simulate.ts) is independent of the interface. M3 provides the trace and diagnostics for later playback. It does not connect the engine to lesson pages.
+The [engine](../src/labs/javascript/engine/simulate.ts) is independent of the interface. M4 uses its trace and diagnostics for [lesson playback](../README.md#try-the-call-stack-lesson).
+
+To add optional practice, append an example to the [structured lesson](../src/labs/javascript/lesson/basic.ts) with a unique ID, English and Hinglish names, supported source, expected console rows and required set to false. Run the [content checks](../src/labs/javascript/lesson/basic.test.ts) with pnpm test. The price example adds practice without changing the engine.
 
 ## Contract
 

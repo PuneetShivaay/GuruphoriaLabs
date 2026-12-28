@@ -1,4 +1,11 @@
-import { useLayoutEffect, useRef } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router";
 import {
   ArrowRight,
@@ -18,7 +25,13 @@ import {
 import { usePreferences } from "./preferences";
 
 import { Header, parent } from "./Header";
-type PageProps = { t: Copy; language: Language };
+const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
+type PageProps = {
+  t: Copy;
+  language: Language;
+  completed: boolean;
+  onComplete: () => void;
+};
 
 function Path({ t }: { t: Copy }) {
   return (
@@ -87,12 +100,24 @@ function Missing({ t }: { t: Copy }) {
   );
 }
 
-function Topic({ t, language }: PageProps) {
+function Topic({ t, language, completed, onComplete }: PageProps) {
   const { topic, lesson } = useParams();
   const index = topics.findIndex((item) => item.slug === topic);
   const current = topics[index];
   if (!current || (lesson && current.lesson !== lesson))
     return <Missing t={t} />;
+  const available = topic === "call-stack";
+  if (available && lesson)
+    return (
+      <Suspense fallback={<h1>{current.title[language]}</h1>}>
+        <Lesson
+          title={current.title[language]}
+          language={language}
+          completed={completed}
+          onComplete={onComplete}
+        />
+      </Suspense>
+    );
   const next = topics[index + 1],
     previous = topics[index - 1];
   return (
@@ -112,7 +137,7 @@ function Topic({ t, language }: PageProps) {
       </div>
       <section className="panel detail">
         <BookOpen />
-        <p className="label">{t.lesson}</p>
+        <p className="label">{available ? t.guided : t.lesson}</p>
         <h2>{current.title[language]}</h2>
         {lesson ? (
           <>
@@ -123,7 +148,7 @@ function Topic({ t, language }: PageProps) {
           </>
         ) : (
           <Link className="primary" to={lessonPath(current)}>
-            {t.lesson}
+            {available ? t.start : t.lesson}
             <ArrowRight size={18} />
           </Link>
         )}
@@ -133,6 +158,8 @@ function Topic({ t, language }: PageProps) {
 }
 
 export function App() {
+  const [completed, setCompleted] = useState(false);
+  const onComplete = useCallback(() => setCompleted(true), []);
   const { prefs, update, temporary } = usePreferences();
   const { language, theme } = prefs;
   const t = copy[language];
@@ -199,7 +226,14 @@ export function App() {
             />
             <Route
               path={lab + "/:topic/:lesson?"}
-              element={<Topic t={t} language={language} />}
+              element={
+                <Topic
+                  t={t}
+                  language={language}
+                  completed={completed}
+                  onComplete={onComplete}
+                />
+              }
             />
             <Route
               path="/progress"
@@ -211,7 +245,7 @@ export function App() {
                   </div>
                   <section className="panel detail">
                     <ChartNoAxesColumn />
-                    <h2>{t.empty}</h2>
+                    <h2>{completed ? t.completed : t.empty}</h2>
                     <Link className="primary" to="/labs">
                       {t.labs}
                       <ArrowRight size={18} />
