@@ -70,8 +70,22 @@ Codex updated the roadmap, brief, README and challenge checklist through Markdow
 
 This entry records planning approval only. No milestone has been completed, no version has been released and no implementation review has taken place. The challenge calendar remains unconfirmed. Exact message times, model identifier, effort and token usage were unavailable.
 
+## 28 December 2026 · M1 project initialization and automation (IST, UTC+05:30)
+
+The founder authorized M1 only and requested review before M2. The target version v0.1.0 also requires M2. No release tag was created.
+
+| Stage | Work and observed result |
+|---|---|
+| Build | [2d1b9de](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/2d1b9de) introduced a minimal React entry point, Vite, strict TypeScript, ESLint, Prettier, Vitest and the pnpm lockfile. The only visible content is the product heading. |
+| Test | Expected a clean checkout to install without changing the lockfile and pass every check. A separate Windows clone of c674d3f with Node 24.19.0 and pnpm 11.25.0 passed a frozen install and pnpm check. Formatting, lint, types, one server-rendered heading test and the production build passed. Git reported a clean checkout. Browser behaviour remains untested. |
+| Document | [c674d3f](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/c674d3f) added [setup](../README.md#local-setup), [contributor instructions](../CONTRIBUTING.md) and [agent guidance](../AGENTS.md). |
+| Automate | The [workflow](../.github/workflows/ci.yml) ran on Ubuntu. The [branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52313519019) and [pull request job](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52313656609) passed the frozen install and all quality steps for c674d3f. |
+| Review | Checked the changed file list and whitespace. [PR #1](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/1) is open for founder review. Record feedback and rechecks here after review. |
+
+Capabilities used include repository inspection, file editing, dependency management, Git, local test execution and GitHub workflow verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-Build, Test, Review, Document, Ship and Automate are pending. Planning files alone do not complete those stages.
+M1 provides initial Build, Test, Document and Automate evidence. Founder review and learner validation are pending. Capture feature-level checks and review outcomes throughout development. Ship requires a verified public release.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
