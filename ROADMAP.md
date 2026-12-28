@@ -1,6 +1,6 @@
 # GuruphoriaLabs development roadmap
 
-On 28 December 2026, the founder approved all 13 milestones, the version plan and review at each milestone. The sequence follows the [approved architecture](ARCHITECTURE.md) and [product requirements](REQUIREMENTS.md). M1 was approved and merged in [PR #1](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/1). M2 is in review. M3 awaits authorization. Calendar dates depend on the verified challenge window.
+On 28 December 2026, the founder approved all 13 milestones, the version plan and review at each milestone. The sequence follows the [approved architecture](ARCHITECTURE.md) and [product requirements](REQUIREMENTS.md). M1 and M2 were merged and tagged [v0.1.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.1.0). [M3](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/3) awaits founder review. M4 requires separate authorization. Calendar dates depend on the verified challenge window.
 
 ## Milestone reviews
 
