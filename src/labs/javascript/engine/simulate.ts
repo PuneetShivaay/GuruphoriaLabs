@@ -32,6 +32,7 @@ type Scope = {
   name: string;
   bindings: Map<string, Binding>;
   parent?: Scope;
+  task?: { id: number; resume: () => Run<void> };
 };
 type Run<T> = Generator<Step, T>;
 function lookup(scope: Scope, node: Identifier): Binding {
@@ -121,6 +122,36 @@ function* execute(source: string): Run<void> {
 
   function* expression(node: Expression, scope: Scope): Run<Value> {
     switch (node.type) {
+      case "AwaitExpression": {
+        if (!scope.task)
+          fail(
+            "unsupported",
+            "Place await inside an async function.",
+            range(node).start,
+          );
+        const value = yield* expression(node.argument, scope);
+        const ref = yield* loop.resolve(node, value);
+        loop.enqueue({
+          node,
+          from: ref.promiseId,
+          to: scope.task.id,
+          continuation: scope.name,
+          resume: scope.task.resume,
+        });
+        stack.pop();
+        yield snapshot(node, {
+          key: "suspend",
+          name: scope.name,
+          id: ref.promiseId,
+        });
+        stack.push(scope);
+        yield snapshot(node, {
+          key: "resume",
+          name: scope.name,
+          id: ref.promiseId,
+        });
+        return loop.value(ref);
+      }
       case "Literal":
         return node.value as Value;
       case "Identifier": {
@@ -272,11 +303,40 @@ function* execute(source: string): Run<void> {
       }),
     );
     stack.push(frame);
+    if (binding.definition.async) {
+      const promise = loop.pending();
+      const execution = bodySteps();
+      // Keep the interpreter cursor private. Nested awaits can suspend a child
+      // while this frame remains active, so stop only at our own suspension.
+      function* resume(): Run<void> {
+        while (true) {
+          const part = execution.next();
+          if (part.done) {
+            stack.pop();
+            yield* loop.fulfill(
+              part.value?.node ?? body,
+              promise.promiseId,
+              part.value?.value,
+            );
+            return;
+          }
+          yield part.value;
+          if (part.value.event.key === "suspend" && !stack.includes(frame))
+            return;
+        }
+      }
+      frame.task = { id: promise.promiseId, resume };
+      yield snapshot(node, { key: "call", name });
+      yield* resume();
+      return promise;
+    }
     yield snapshot(node, { key: "call", name });
-    const returned =
-      body.type === "BlockStatement"
+    function* bodySteps(): Run<{ node: Node; value: Value } | undefined> {
+      return body.type === "BlockStatement"
         ? yield* statements(body.body, frame)
         : { node: body, value: yield* expression(body, frame) };
+    }
+    const returned = yield* bodySteps();
     stack.pop();
     const value = returned?.value;
     yield snapshot(returned?.node ?? body, { key: "return", name, value });

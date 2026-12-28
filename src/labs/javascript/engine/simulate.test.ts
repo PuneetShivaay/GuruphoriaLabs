@@ -112,7 +112,7 @@ test.each([
   ['import "foo"', "unsupported"],
   ["function unused(){ {let x=3;} }", "unsupported"],
   ["function f(){return ()=>42;}", "unsupported"],
-  ["async function f(){}", "unsupported"],
+  ["await 1", "unsupported"],
   ["setTimeout(f,0)", "runtime"],
   ["setTimeout('bad',0)", "unsupported"],
   ['eval("bad")', "unsupported"],
