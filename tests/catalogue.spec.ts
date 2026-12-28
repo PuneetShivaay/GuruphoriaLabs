@@ -1,0 +1,50 @@
+import { test, expect } from "@playwright/test";
+test("featured trace plays, pauses and opens the original lesson without credit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const demo = page.getByRole("region", { name: "Interactive demo" });
+  await page.getByRole("button", { name: "Try Interactive Demo" }).click();
+  await demo.getByRole("button", { name: "Pause demo" }).click();
+  const next = demo.getByRole("button", { name: "Next step" });
+  for (let i = 0; i < 15 && (await next.isEnabled()); i++) await next.click();
+  await expect(next).toBeDisabled();
+  await expect(demo.locator(".demo-console code")).toHaveText([
+    "Start",
+    "End",
+    "Promise",
+    "Timer",
+  ]);
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "0");
+  await demo.getByRole("button", { name: "Replay demo" }).click();
+  await expect(demo.locator(".demo-console code")).toHaveCount(0);
+  await demo.getByRole("link").click();
+  await expect(page).toHaveURL(/promises\/resolution$/);
+  await expect(
+    page.getByRole("heading", { name: "Promise resolution" }),
+  ).toBeVisible();
+});
+test("catalogue previews, tour and in-session guided resume", async ({
+  page,
+}) => {
+  await page.goto("/labs");
+  await expect(page.getByText(/3 lessons · 15 min/)).toBeVisible();
+  const previews = page.getByRole("article").filter({ hasText: "Coming soon" });
+  await expect(previews).toHaveCount(2);
+  await expect(previews.locator("a,button")).toHaveCount(0);
+  await page.getByText("Start Lab").click();
+  await page.getByRole("button", { name: /Quick tour/ }).click();
+  await page.getByText("Show quick tour").click();
+  await expect(page.getByText(/Choose any topic below/)).toBeVisible();
+  await page.getByText("Start first lesson").click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Step 2 / 10")).toBeVisible();
+  await page.locator(".brand").click();
+  await page.getByRole("link", { name: "Continue", exact: true }).click();
+  await expect(page.getByText("Step 2 / 10")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Play", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Step 1 / 10")).toBeVisible();
+});

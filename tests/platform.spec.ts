@@ -16,10 +16,13 @@ test("keyboard and responsive navigation reach a reloadable lesson", async ({
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await expect(
-      page.getByRole("link", { name: "Explore Labs" }),
+      page.getByRole("navigation").getByRole("link", { name: "Explore Labs" }),
     ).toBeFocused();
   }
-  await page.getByRole("link", { name: "Explore Labs" }).press("Enter");
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Explore Labs" })
+    .press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   await page.getByRole("link", { name: /JavaScript Lab/ }).click();
   await page.getByRole("link", { name: /Event Loop/ }).click();
