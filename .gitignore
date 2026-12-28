@@ -12,3 +12,5 @@ coverage/
 Thumbs.db
 evidence/private/
 .netlify/
+test-results/
+playwright-report/

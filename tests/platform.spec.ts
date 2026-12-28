@@ -1,0 +1,76 @@
+import { test, expect } from "@playwright/test";
+test("keyboard and responsive navigation reach a reloadable lesson", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByText("Skip to content")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  if (info.project.name === "mobile") {
+    const menu = page.getByRole("button", { name: "Menu" });
+    await menu.tap();
+    await expect(page.getByRole("navigation")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("link", { name: "Explore Labs" }),
+    ).toBeFocused();
+  }
+  await page.getByRole("link", { name: "Explore Labs" }).press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  await page.getByRole("link", { name: /JavaScript Lab/ }).click();
+  await page.getByRole("link", { name: /Event Loop/ }).click();
+  await page.getByRole("link", { name: "Lesson preview" }).click();
+  await expect(page).toHaveURL(/event-loop\/zero-delay-timers$/);
+  await page.reload();
+  await expect(page.getByText("Zero-delay timers")).toBeVisible();
+  await page.goBack();
+  await expect(
+    page.getByRole("link", { name: "Lesson preview" }),
+  ).toBeVisible();
+});
+test("theme and Hinglish persist across routes and reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await page.getByRole("combobox").selectOption("hi-Latn");
+  await expect(page.getByText("Experiment karo.")).toBeVisible();
+  for (const path of [
+    "/",
+    "/labs",
+    "/labs/javascript",
+    "/labs/javascript/call-stack/basic-execution",
+    "/progress",
+    "/missing",
+  ]) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "hi-Latn");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.getByText("Home par jaayein").click();
+  await page.getByRole("button", { name: "Light theme lagayein" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+test("storage failure keeps the current session usable", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new Error("blocked");
+      },
+    }),
+  );
+  await page.goto("/progress");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page.getByText("No lessons completed yet")).toBeVisible();
+});
