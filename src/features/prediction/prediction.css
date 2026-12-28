@@ -1,0 +1,127 @@
+.prediction,
+.comparison,
+.quiz-grid pre {
+  padding: 18px 20px;
+  line-height: 1.55;
+  background: var(--card);
+  border-radius: 16px;
+}
+.prediction {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.prediction button,
+.modes button {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--primary);
+}
+.prediction button:hover,
+.modes button:hover {
+  background: var(--soft);
+}
+.prediction button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--primary);
+}
+.prediction button.submit-answer,
+.modes button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--inverse);
+}
+.prediction button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.choices,
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.prediction .choices button {
+  position: relative;
+  font-family: monospace;
+  min-width: 70px;
+  justify-content: center;
+  padding: 0 10px;
+}
+.choices b {
+  position: absolute;
+  top: -10px;
+  left: -4px;
+  background: var(--primary);
+  color: var(--inverse);
+  padding: 0 6px;
+  border-radius: 50%;
+}
+.choices button:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.prediction .submit-answer {
+  margin-right: 8px;
+}
+.prediction-score,
+.experiment-note {
+  color: var(--muted);
+  font-size: 0.87rem;
+  margin: 8px 0 12px;
+  line-height: 1.6;
+}
+.quiz-grid,
+.comparison {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.quiz-grid:has(pre),
+.comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.quiz-grid .prediction,
+.comparison {
+  border: 1px solid var(--border);
+}
+.quiz-grid pre {
+  background: #0b1d2d;
+  color: #edf7ff;
+  margin: 0;
+  overflow: auto;
+  font-size: 0.92rem;
+}
+.comparison {
+  margin-top: 16px;
+  order: 10;
+}
+.comparison pre {
+  overflow: auto;
+  max-height: 170px;
+}
+@media (max-width: 720px) {
+  .quiz-grid:has(pre) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-grid pre {
+    font-size: 0.79rem;
+  }
+  .modes button {
+    padding: 0 10px;
+  }
+  .prediction {
+    padding: 14px;
+  }
+  .comparison {
+    padding: 12px;
+  }
+}

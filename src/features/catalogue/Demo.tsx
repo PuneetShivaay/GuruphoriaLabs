@@ -14,6 +14,8 @@ import type { Step } from "../../labs/javascript/engine/model";
 import { explain } from "../../labs/javascript/lesson/guide";
 import { usePlayback } from "../playback/usePlayback";
 import { featuredFor, featuredSlug, words } from "./catalogue";
+import { Prediction } from "../prediction/Prediction";
+import { questionFor } from "../../labs/javascript/lesson/questions";
 
 const { topic, example } = featuredFor(featuredSlug);
 const lines = example.source.split("\n");
@@ -40,6 +42,7 @@ function code(line: string) {
 }
 export function Demo({ language }: { language: Language }) {
   const t = words[language];
+  const [revealed, setRevealed] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]);
   const [error, setError] = useState(false);
   const panel = useRef<HTMLElement>(null);
@@ -118,8 +121,11 @@ export function Demo({ language }: { language: Language }) {
             className="primary"
             disabled={!current}
             onClick={() => {
-              toggle();
-              panel.current?.focus({ preventScroll: true });
+              if (revealed) toggle();
+              const target = panel.current?.querySelector<HTMLButtonElement>(
+                revealed ? ".demo-play" : ".choices button",
+              );
+              target?.focus({ preventScroll: true });
               panel.current?.scrollIntoView({ block: "nearest" });
             }}
           >
@@ -151,49 +157,64 @@ export function Demo({ language }: { language: Language }) {
             </div>
           ))}
         </div>
-        <div className="demo-console">
-          <Terminal size={16} />
-          Console{" "}
-          <div>
-            {current?.output.length
-              ? current.output.map((row, i) => (
-                  <code key={i}>{row.join(" ")}</code>
-                ))
-              : "—"}
-          </div>
-        </div>
-        <div className="demo-bottom">
-          <p role="status">{hint}</p>
-          <div className="demo-controls">
-            <button
-              aria-label={t.prev}
-              disabled={!index}
-              onClick={() => seek(index - 1)}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              className="demo-play"
-              aria-label={running ? t.pause : last ? t.again : t.play}
-              disabled={!current}
-              onClick={toggle}
-            >
-              <Icon size={16} />
-            </button>
-            <button
-              aria-label={t.next}
-              disabled={!current || last}
-              onClick={() => seek(index + 1)}
-            >
-              <ChevronRight size={18} />
-            </button>
-            <span>{current ? `${index + 1} / ${steps.length}` : "…"}</span>
-            <Link to={topic.url}>
-              {t.open}
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        </div>
+        {!error && (
+          <Prediction
+            question={questionFor(example)}
+            language={language}
+            reveal={(show) => {
+              seek(0);
+              setRevealed(show);
+              if (show && current) play();
+            }}
+          />
+        )}
+        {(revealed || error) && (
+          <>
+            <div className="demo-console">
+              <Terminal size={16} />
+              Console{" "}
+              <div>
+                {current?.output.length
+                  ? current.output.map((row, i) => (
+                      <code key={i}>{row.join(" ")}</code>
+                    ))
+                  : "—"}
+              </div>
+            </div>
+            <div className="demo-bottom">
+              <p role="status">{hint}</p>
+              <div className="demo-controls">
+                <button
+                  aria-label={t.prev}
+                  disabled={!index}
+                  onClick={() => seek(index - 1)}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  className="demo-play"
+                  aria-label={running ? t.pause : last ? t.again : t.play}
+                  disabled={!current}
+                  onClick={toggle}
+                >
+                  <Icon size={16} />
+                </button>
+                <button
+                  aria-label={t.next}
+                  disabled={!current || last}
+                  onClick={() => seek(index + 1)}
+                >
+                  <ChevronRight size={18} />
+                </button>
+                <span>{current ? `${index + 1} / ${steps.length}` : "…"}</span>
+                <Link to={topic.url}>
+                  {t.open}
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </>
+        )}
       </section>
     </div>
   );
