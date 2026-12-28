@@ -13,8 +13,9 @@ Run `pnpm check` before requesting review. To diagnose a failure, run each step 
 | `pnpm typecheck` | Strict TypeScript checks without emitting files |
 | `pnpm test` | Vitest tests in a single run |
 | `pnpm build` | Type safety and a production Vite bundle in `dist/` |
+| `pnpm test:browser` | Separate Playwright checks after the build. Requires Google Chrome and a free local port 4175. |
 
-The [quality workflow](.github/workflows/ci.yml) installs from the frozen lockfile on Linux and runs these checks on pull requests to main and pushes to main or feat branches. If the lockfile check fails, reconcile dependency changes locally before committing.
+The [quality workflow](.github/workflows/ci.yml) installs from the frozen lockfile on Linux and runs these checks on pull requests to main and pushes to main or feat branches. For navigation changes, run `pnpm check` followed by `pnpm test:browser` locally. If the lockfile check fails, reconcile dependency changes locally before committing.
 
 ## Review
 
