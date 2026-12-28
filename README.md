@@ -1,6 +1,8 @@
 # GuruphoriaLabs
 
-Free interactive lessons for technical learners and teachers. Milestone 1 establishes the development environment. The app currently renders only the GuruphoriaLabs heading.
+Free interactive lessons for technical learners and teachers. The platform preview includes responsive navigation, English and Hinglish, light and dark themes and four JavaScript topic previews. Interactive execution and learner progress are upcoming.
+
+Try `/labs/javascript/event-loop/zero-delay-timers` directly or choose a topic from the learning path. Theme and language preferences use local browser storage. When storage is blocked, changes last for the current session.
 
 ## Local setup
 

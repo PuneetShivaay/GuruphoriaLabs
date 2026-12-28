@@ -2,9 +2,9 @@
 
 *See it. Experiment with it. Understand it.*
 
-**Project brief · Milestone 1**
+**Project brief · Milestone 2**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Only the foundation and automation milestone is underway.
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The platform foundation is in review.
 
 ### Brand and product identity
 

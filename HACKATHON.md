@@ -2,7 +2,7 @@
 
 [Public repository](https://github.com/PuneetShivaay/GuruphoriaLabs) · [Lifecycle evidence](evidence/EVIDENCE-PACK.md)
 
-Milestone 1 is awaiting founder review in [PR #1](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/1). The workshop date, submission cutoff and accepted evidence format still need verification.
+Milestone 1 was approved and merged in [PR #1](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/1). Milestone 2 covers navigation and platform preferences. The workshop date, submission cutoff and accepted evidence format still need verification.
 
 Use the [architecture record](ARCHITECTURE.md) and [roadmap](ROADMAP.md) to track delivery. Capture a reviewed feature pull request, a successful automated run and a verified release when available.
 

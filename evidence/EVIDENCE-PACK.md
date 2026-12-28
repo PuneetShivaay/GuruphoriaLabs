@@ -80,12 +80,26 @@ The founder authorized M1 only and requested review before M2. The target versio
 | Test | Expected a clean checkout to install without changing the lockfile and pass every check. A separate Windows clone of c674d3f with Node 24.19.0 and pnpm 11.25.0 passed a frozen install and pnpm check. Formatting, lint, types, one server-rendered heading test and the production build passed. Git reported a clean checkout. Browser behaviour remains untested. |
 | Document | [c674d3f](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/c674d3f) added [setup](../README.md#local-setup), [contributor instructions](../CONTRIBUTING.md) and [agent guidance](../AGENTS.md). |
 | Automate | The [workflow](../.github/workflows/ci.yml) ran on Ubuntu. The [branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52313519019) and [pull request job](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52313656609) passed the frozen install and all quality steps for c674d3f. |
-| Review | Checked the changed file list and whitespace. [PR #1](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/1) is open for founder review. Record feedback and rechecks here after review. |
+| Review | The founder reviewed the local preview, approved M1 and authorized the merge. [PR #1](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/1) merged at [b1d6a87](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/b1d6a87). |
 
 Capabilities used include repository inspection, file editing, dependency management, Git, local test execution and GitHub workflow verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
 
+## 28 December 2026 · M2 platform foundation (IST, UTC+05:30)
+
+The founder requested the existing Guruphoria branding and review before M3. Codex inspected the parent header and CSS and verified identical file hashes for the copied logo and favicon. The parent repository was left untouched.
+
+| Stage | Work and observed result |
+|---|---|
+| Build | [8afbe6e](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/8afbe6e) connects responsive navigation, theme and language controls, four topic previews, direct lesson routes and recovery pages. Small preference values use local storage with an in-memory fallback. Learner records remain planned for IndexedDB in M10. |
+| Test | [f4bc0c7](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/f4bc0c7) adds production browser checks. Six Vitest cases and six Chrome checks passed locally. At 1280×800 and 360×800, keyboard navigation reached the timer lesson, refresh kept its URL, theme and language survived navigation, and blocked storage left the app usable. Mobile tests used a touch-enabled viewport on desktop Chrome. |
+| Review | Desktop and mobile screenshots revealed a low-contrast logo on the dark header. Added a white backing in dark mode and rechecked the 360px lesson preview. [PR #2](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/2) awaits founder review. |
+| Document | README explains preview scope and the deep link. Contributor instructions explain how to run the browser suite. |
+| Automate | The [branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52332928618) and [PR run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52332936923) passed for f4bc0c7, including the production browser checks. |
+
+Capabilities used include source review, React and CSS authoring, browser automation, screenshot inspection, Git and GitHub Actions verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M1 provides initial Build, Test, Document and Automate evidence. Founder review and learner validation are pending. Capture feature-level checks and review outcomes throughout development. Ship requires a verified public release.
+M2 founder review and learner validation remain pending. M3 has not started. Ship requires a verified public release. No release tag or deployment was created.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
