@@ -41,8 +41,54 @@ The homepage summarizes active lab progress, recent lessons, bookmarks and the n
 | A · Async/await | Identify where a function suspends, what continues and when it resumes. |
 | B additions · Execution context, scope, hoisting and closures | Explain where bindings exist, when they become accessible and how functions retain access to outer bindings. |
 
-The full target B includes A. Prioritize A for the hackathon. Support constrained editing of examples with clear feedback for unsupported syntax. The [project brief](PROJECT-BRIEF.md) proposes a demonstration, modes and playback controls for review.
+The founder approved the functional scope on 28 December 2026. The full target B includes A. The hackathon target is 15 lessons across A, subject to the verified time window.
+
+### Curriculum
+
+| Recommended order | Lessons | Planned coverage |
+|---|---:|---|
+| Call Stack | 3 | Basic synchronous execution, nested calls, return order |
+| Event Loop | 4 | Synchronous versus asynchronous work, setTimeout, callback scheduling, zero-delay timers |
+| Promises | 4 | Resolution, microtasks, Promise versus timer, chaining |
+| Async/await | 4 | Async functions, suspension at await, continuation order, combined examples |
+
+Start the path with basic Call Stack execution. Use the [timer and Promise demonstration](PROJECT-BRIEF.md#first-lesson-and-flagship-demonstration) on the homepage and for judges. Link to relevant YouTube classes externally.
+
+### Learning and presentation
+
+- **Learn** guides learners through examples. Highlight the next statement. Explain what happened, why and what comes next in English and Hinglish. Preserve source code and API names across languages.
+- **Experiment** validates edits, lets learners rerun and compare output, and supports drafts, named saves and original example restoration.
+- **Predict** hides answers until submission. Record the prediction, reveal the trace, explain the first difference and allow retries. Prioritize output ordering and multiple choice for the challenge. Add typed answers progressively. Defer standalone Challenge Mode until the core modes work reliably.
+- **Teacher Mode** works across modes with fullscreen, adjustable text, keyboard playback, restart, speed, prepared example switching, explicit saves and direct links. Independently hide explanations and console output, then reveal output step by step. Keep answers hidden during navigation until the teacher reveals them.
+- **Sharing** supports lesson links first and edited experiments subject to the challenge window. Share only the selected example and edits. Warn about sensitive code, exclude learner history and validate incoming examples before simulation.
+
+### Playback and simulation
+
+Show only relevant views from source, console, stack, Web APIs, event loop, task queue, microtasks and Promise state/result. A single statement may produce several meaningful steps. Keep all views and explanations synchronized across Run, Play, Pause, Next, Previous, Reset, Replay and timeline jumps. Support fullscreen and speeds of 0.25×, 0.5×, 1×, 1.5× and 2×. Reset rewinds the current example. Restore Code discards edits after confirmation.
+
+Use simulated elapsed time for multiple timers. Distinguish registration, eligibility, queueing and execution. Playback speed changes presentation only. Show simulated time explicitly and avoid implying exact browser timing.
+
+### Editing limits
+
+| Scope | Supported constructs or boundaries |
+|---|---|
+| A | Console logging, strings, numbers, booleans, basic variables, arithmetic and comparisons, function declarations, arrow functions, nested calls, returns, setTimeout, Promise.resolve, then chains and async/await |
+| B expansion | Conditionals, rejection and catch, closures and bounded recursion |
+| Deferred or excluded | Loops, DOM manipulation, real network calls and third-party libraries |
+
+Simulate only supported constructs. Never run arbitrary source directly. Identify invalid or unsupported syntax at its source location and explain how to proceed. Preserve the editable draft.
+
+### Acceptance cases
+
+These checks are planned. No test results are claimed.
+
+1. Step into two nested calls. The inner call returns first. Stepping backward reconstructs the prior stack, console, source position and explanation.
+2. The flagship example produces **Start → End → Timer**. Adding a resolved Promise produces **Start → End → Promise → Timer**. Rewind and replay at different speeds preserve both orders.
+3. Pause at an await. The caller continues before the suspended function resumes. Promise handlers in a chain receive the preceding results.
+4. Submit an incorrect prediction. The first difference is explained in the selected language. A successful retry preserves first-attempt accuracy.
+5. Resume an edited example paused at the saved step. A teacher demonstration leaves that session and its statistics intact.
+6. An unsupported edit or malformed shared example receives actionable feedback without executing it or overwriting existing work. A valid edited link reproduces the shared example in a fresh browser.
 
 ## Still to confirm
 
-Agree on the first lesson, editable syntax, prediction and completion behaviour for individual experiments, teacher controls and acceptance tests. Confirm the event window before committing to release scope. Detailed How It Works and footer content remain delegated, subject to the parent link requirement.
+Confirm the event window, architecture and exact release coverage. Define the completion event for each guided experiment when authoring its content. Detailed How It Works and footer content remain delegated, subject to the parent link requirement.

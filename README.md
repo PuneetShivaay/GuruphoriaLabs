@@ -17,4 +17,4 @@ These images predate the final naming and branding decisions. They illustrate po
 
 These are static design proposals. The Live badge represents the intended launch state. Remove Open lab actions from unavailable cards. In the lesson, highlight the next line and keep timer status distinct from the queued callback. The predicted console order is Start, End, Timer.
 
-The hackathon priority is call stack, event loop, Promises and async/await. The full JavaScript target also includes execution context, scope, hoisting and closures. Before coding, confirm the challenge window and agree on the first lesson and editing limits.
+The [JavaScript Lab requirements](REQUIREMENTS.md#javascript-lab) target 15 lessons across call stack, event loop, Promises and async/await. Start learning with Call Stack. The homepage demo pairs a zero-delay timer with a Promise. The broader curriculum adds execution context, scope, hoisting and closures. Architecture and the challenge window remain open.

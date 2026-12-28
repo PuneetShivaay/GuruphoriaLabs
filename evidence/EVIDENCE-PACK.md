@@ -40,6 +40,18 @@ These entries summarize the founder’s requests and Codex’s responses in the 
 
 Capabilities used include requirements analysis, Markdown editing and Git version control. This is a sanitized discussion summary. Exact message times, model, effort and token usage were unavailable. No implementation or learner testing occurred. Pending items include learner validation, the workshop cutoff, first lesson, timer label and editing limits.
 
+## 28 December 2026 · JavaScript Lab approval (IST, UTC+05:30)
+
+**Plan** — Following the [homepage and curriculum baseline](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/b8ee691468e8862dcb45382262b5b4a7901d0fff), the founder selected 1A, 2C, 3B, 4B, 5B, 6B, 7B, 8B, 9D, 10B, 11A and 12B.
+
+- Decisions 1–4 establish Call Stack first, a 15-lesson target, Learn/Experiment/Predict and topic-dependent visualization.
+- Decisions 5–8 establish timeline playback, English and Hinglish, constrained JavaScript editing and simulated time.
+- Decisions 9–12 establish progressive prediction formats, full teacher controls, external class links and lesson plus edited experiment sharing. Edited links remain schedule-dependent.
+
+Codex consolidated the [functional requirements and planned checks](../REQUIREMENTS.md#javascript-lab), aligned the brief and README and expanded the challenge checklist. Codex used “Timer” for the output label to match the original mockup. The first lesson and flagship demo serve different purposes. The workshop cutoff and learner validation remain pending.
+
+Capabilities used include requirements analysis, Markdown editing and Git version control. This planning session produced no application code or test results. Exact message times, model identifier, effort and token usage were unavailable.
+
 ## Remaining evidence
 
 Build, Test, Review, Document, Ship and Automate are pending. Planning files alone do not complete those stages.

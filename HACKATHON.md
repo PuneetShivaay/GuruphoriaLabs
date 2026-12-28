@@ -6,6 +6,13 @@ Planning is underway. The workshop date, submission cutoff and accepted evidence
 
 The [approved curriculum](REQUIREMENTS.md) targets eight JavaScript topics. Prioritize call stack, event loop, Promises and async/await for the challenge. Validate a complete learner and teacher journey before expanding coverage. Record any deferred requirements and the reasons in the evidence pack.
 
+### Planned demo checks
+
+- [ ] Report delivered lessons against the 15-lesson target. Check both languages and both navigation paths.
+- [ ] Demonstrate nested calls, then predict the timer output before and after adding a Promise. Verify rewind and replay against the [acceptance cases](REQUIREMENTS.md#acceptance-cases).
+- [ ] Verify paused guest restoration and teacher presentation without changing learner history.
+- [ ] Open a lesson link in a clean browser. Record whether modified experiment sharing and each prediction format shipped.
+
 [Organizer](https://www.geeksforgeeks.org/build-with-codex) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform)
 
 Based on the form supplied by the participant. Workshop attendance date and exact cutoff are unconfirmed. Start and submit within one month of attendance. Verify dates before implementation.

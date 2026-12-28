@@ -18,13 +18,15 @@ GuruphoriaLabs is a free interactive website where learners predict how a techni
 
 The first audience is students following [Guruphoria](https://guruphoria.netlify.app/) technical classes in English or Hinglish. Puneet can teach from the same visualizations during an OBS recording or YouTube Live session. A link in the video description takes learners directly to the experiment without requiring an account.
 
-### First demonstration
+### First lesson and flagship demonstration
 
-1. Ask learners to predict the output of an example that logs **Start**, schedules **Timeout** with a zero-millisecond timer, then logs **End**.
+The first curriculum lesson introduces the Call Stack through basic synchronous execution. The homepage and hackathon demonstration use the following Event Loop experiment. See the [finalized functional requirements](REQUIREMENTS.md#javascript-lab) for the 15-lesson target and editing boundaries.
+
+1. Ask learners to predict the output of an example that logs **Start**, schedules a zero-millisecond timer that logs **Timer**, then logs **End**.
 2. Step through the highlighted lines. Show the call stack, timer, task queue and console side by side. Explain why the timer callback waits even with a zero delay.
-3. Reveal **Start → End → Timeout**. Let the learner rewind to the moment the timer was scheduled.
+3. Reveal **Start → End → Timer**. Let the learner rewind to the moment the timer was scheduled.
 4. Add a resolved Promise with a handler that logs **Promise**. Ask for a new prediction before playing the trace.
-5. Reveal **Start → End → Promise → Timeout**. Show the microtask queue draining before the timer task runs. Share the modified experiment for practice.
+5. Reveal **Start → End → Promise → Timer**. Show the microtask queue draining before the timer task runs. Share the modified experiment for practice when custom sharing is available.
 
 **Learning goal** — The learner can explain the order in a new example, including why the Promise handler runs before the timer callback.
 
@@ -37,7 +39,7 @@ The first audience is students following [Guruphoria](https://guruphoria.netlify
 | Predict | Commit to an output order before revealing the trace. Explain the first difference between the prediction and the result. | Core |
 | Teacher | Full-screen layout, large labels, keyboard controls and a way to hide answers until the class is ready. Designed for OBS and live teaching. | Core |
 | Challenge | Short exercises with expected results, hints, retries and locally saved progress. | After the core works |
-| Share | Open a particular experiment from a URL. Begin with lesson links, then support edited examples if time permits. | Core lesson links, optional custom links |
+| Share | Open a lesson or a supported edited experiment from a URL. | Lesson links first. Edited links are in scope, subject to time. |
 
 **Shared controls** — Play, pause, previous step, next step, reset and adjustable speed. Show the current step and preserve a readable text explanation when motion is reduced. Provide keyboard navigation, visible focus and labels that do not rely on colour alone.
 
@@ -149,4 +151,4 @@ Adjust these to the confirmed time remaining.
 
 **Success check** — Can a learner open a lesson without signing in, predict the output, step back to explain a mistake and correctly predict a changed example? Can Puneet teach the same lesson on screen without revealing the answer early?
 
-**Before development** — Confirm the workshop date, choose the first lesson and agree how much editing the first version should allow.
+**Before development** — Confirm the workshop date and cutoff, review the architecture and validate the planned examples with learners.
