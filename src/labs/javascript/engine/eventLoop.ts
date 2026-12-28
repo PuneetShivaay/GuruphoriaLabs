@@ -17,7 +17,10 @@ type Timer<C> = {
   node: Node;
   callback: C;
 };
-type Reaction<C> = { from: number; to: number; node: Node; callback: C };
+type Reaction<C> = { from: number; to: number; node: Node } & (
+  | { callback: C }
+  | { continuation: string; resume: () => Generator<Step, void> }
+);
 type PromiseRecord<C> = {
   state: "pending" | "fulfilled";
   value: Primitive;
@@ -48,7 +51,11 @@ export class EventLoop<C> {
         eligible,
       })),
       tasks: this.tasks.map((t) => t.id),
-      microtasks: this.microtasks.map(({ from, to }) => ({ from, to })),
+      microtasks: this.microtasks.map((r) => ({
+        from: r.from,
+        to: r.to,
+        ...("continuation" in r ? { continuation: r.continuation } : {}),
+      })),
       promises: this.promises.map(({ state, value }, i) => ({
         id: i + 1,
         state,
@@ -97,17 +104,39 @@ export class EventLoop<C> {
     yield this.snapshot(node, { key: "resolved", id });
     return Object.freeze({ promiseId: id });
   }
-  *then(node: Node, parent: PromiseRef, callback: C) {
-    const from = parent.promiseId;
-    const record = this.promises[from - 1]!;
-    const to = this.promises.push({
+  pending() {
+    const promiseId = this.promises.push({
       state: "pending",
       value: undefined,
       handlers: [],
     });
-    const reaction = { node, from, to, callback };
+    return Object.freeze({ promiseId });
+  }
+  value(ref: PromiseRef) {
+    return this.promises[ref.promiseId - 1]!.value;
+  }
+  enqueue(reaction: Reaction<C>) {
+    const record = this.promises[reaction.from - 1]!;
     if (record.state === "fulfilled") this.microtasks.push(reaction);
     else record.handlers.push(reaction);
+  }
+  *fulfill(node: Node, to: number, result: Value) {
+    if (typeof result === "object")
+      fail(
+        "unsupported",
+        "Return a plain value. Promise adoption is outside this lesson.",
+        range(node).start,
+      );
+    const child = this.promises[to - 1]!;
+    child.state = "fulfilled";
+    child.value = result;
+    this.microtasks.push(...child.handlers);
+    child.handlers = [];
+    yield this.snapshot(node, { key: "resolved", id: to });
+  }
+  *then(node: Node, parent: PromiseRef, callback: C) {
+    const to = this.pending().promiseId;
+    this.enqueue({ node, from: parent.promiseId, to, callback });
     yield this.snapshot(node, { key: "pending", id: to });
     return Object.freeze({ promiseId: to });
   }
@@ -120,23 +149,16 @@ export class EventLoop<C> {
     while (this.microtasks.length || this.tasks.length || this.timers.length) {
       const reaction = this.microtasks.shift();
       if (reaction) {
+        if ("resume" in reaction) {
+          yield* reaction.resume();
+          continue;
+        }
         const { from, to, node, callback } = reaction;
         yield this.snapshot(node, { key: "microtask", id: to });
         const result = yield* invoke(node, callback, [
           this.promises[from - 1]!.value,
         ]);
-        if (typeof result === "object")
-          fail(
-            "unsupported",
-            "Return a plain value from the handler. Promise adoption is outside this lesson.",
-            range(node).start,
-          );
-        const child = this.promises[to - 1]!;
-        child.state = "fulfilled";
-        child.value = result;
-        this.microtasks.push(...child.handlers);
-        child.handlers = [];
-        yield this.snapshot(node, { key: "resolved", id: to });
+        yield* this.fulfill(node, to, result);
         continue;
       }
       if (!this.tasks.length) {

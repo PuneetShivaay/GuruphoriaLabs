@@ -77,8 +77,8 @@ function validate(
     case "FunctionDeclaration":
     case "FunctionExpression":
     case "ArrowFunctionExpression":
-      if (node.async || node.generator)
-        reject(node, "Use a synchronous function or a Promise handler.");
+      if (node.generator)
+        reject(node, "Use a regular or async function without yield.");
       if (
         node.type === "FunctionExpression" &&
         (context !== "callback" || node.id)
@@ -102,6 +102,9 @@ function validate(
       return;
     case "ReturnStatement":
       if (node.argument) visit(node.argument);
+      return;
+    case "AwaitExpression":
+      visit(node.argument);
       return;
     case "UnaryExpression":
       if (!["!", "-", "+"].includes(node.operator))

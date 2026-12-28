@@ -1,12 +1,20 @@
 # GuruphoriaLabs
 
+Returning to this project? Start with the [development handoff](HANDOFF.md) for current work, approved decisions and the next review gate.
+
 Free interactive lessons for technical learners and teachers. The first JavaScript lesson connects the [Call Stack simulator](docs/call-stack-engine.md) to an editable example with bilingual guidance.
 
 ## Review the homepage and catalogue
 
 1. At `/`, choose **Try Interactive Demo**, select each line in the order you expect and choose **Check prediction**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo records predictions without awarding lesson credit.
 2. Choose **Open full lesson** to work with the original example. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The guided example should reopen paused at the same step. Reloading clears progress. Edited code and optional examples do not resume.
-3. At `/labs`, check the three published JavaScript lessons (15 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. Async / Await is a preview. React and AI have no launch controls.
+3. At `/labs`, check the four published JavaScript lessons (21 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. React and AI have no launch controls.
+
+## Review async functions
+
+Open `/labs/javascript/async-await/async-functions`. Predict Loading → Caller → Ready. Step until **load pauses at await**. The script is back on top and the microtask lane shows P2 → load. Step until **load resumes**. Caller has already printed. Rewind to the pause to see only Loading again.
+
+Choose **Await a chain** to compare a pending input with an already fulfilled one. The handler doubles 5, the async function adds 1 and its caller logs 11 before the timer. Expect Start → 11 → Timer. In Experiment, change 5 to 7 and check for 15. The optional example does not grant completion.
 
 To change the demo, set `featuredSlug` in [catalogue.ts](src/features/catalogue/catalogue.ts) to a published topic such as `event-loop`. The demo uses its required example and links to its lesson. Update the featured output assertion in [the browser test](tests/catalogue.spec.ts) and rerun the checks before publishing.
 

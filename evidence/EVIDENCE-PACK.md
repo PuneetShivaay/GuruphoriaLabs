@@ -174,8 +174,25 @@ The founder approved and merged [PR #6](https://github.com/PuneetShivaay/Gurupho
 
 Codex used Git tagging, TypeScript and React development, browser tests, screenshot review and GitHub Actions. Exact model identifier, effort, usage and message timestamps were unavailable.
 
+## 28 December 2026 · M7 merge and M8 (IST, UTC+05:30)
+
+The founder asked to advance one milestone and document enough context to resume without repeating planning discussions. Codex verified [PR #7](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/7) merged into main at [7cea69a](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/7cea69a).
+
+| Stage | Evidence |
+|---|---|
+| Understand | Show what happens to the caller while an async function waits and how the original frame returns. |
+| Plan | Reuse the interpreter and FIFO microtask queue. Show suspension and resumption in both languages. Cover a fulfilled Promise and a pending chain. |
+| Build | [8a148e6](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/8a148e6) adds continuation scheduling and bounds tests. [a74de40](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/a74de40) publishes the guided lesson, predictions, bilingual queue guidance and optional timer practice. |
+| Test | A trusted Chrome fixture and simulator matched Loading → Caller → Ready. Rewind restored the script, pending continuation and Loading alone. Practice printed Start → 11 → Timer. Unit cases covered repeated waits, nested calls, retained locals, FIFO and unsupported inputs. |
+| Review | All four priority topics now have one lesson each, 21 minutes total. Top-level await, rejection and Promise adoption remain unsupported. [PR #8](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8) awaits founder review. |
+| Document | Added the [handoff](../HANDOFF.md), [review walkthrough](../README.md#review-async-functions) and [engine scope](../docs/call-stack-engine.md#async-functions). |
+| Ship | Published the review branch. The last verified tag remains v0.4.0. Release v0.5.0 covers M7 and M8 after approval and merge. |
+| Automate | Formatting, lint, TypeScript, 83 unit tests and build passed. The first browser run passed 39/40 with one desktop Call Stack autoplay timeout. All 40 passed on an unchanged desktop and emulated touch rerun. See [branch workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52349560618) and [latest PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8/checks). |
+
+Codex used Git, TypeScript and React, Chrome comparisons, Playwright and GitHub Actions. Exact model identifier, reasoning effort, token use and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M7 founder review and learner validation remain pending. M8 has not started. Source tags alone do not establish a verified public deployment.
+M8 founder review and learner validation remain pending. M9 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

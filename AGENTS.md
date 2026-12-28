@@ -1,5 +1,7 @@
 # Working on GuruphoriaLabs
 
+Start returning sessions with [HANDOFF.md](HANDOFF.md). Verify the branch, merge and tag status against GitHub. Refresh the handoff at each milestone review.
+
 Read the [roadmap](ROADMAP.md), [requirements](REQUIREMENTS.md) and [architecture](ARCHITECTURE.md) before changing the application. Work within the authorized milestone. Stop at its review and present results, risks and outstanding decisions to the founder.
 
 - Use the pinned Node and pnpm versions. Keep the lockfile in sync. Follow [contributor checks](CONTRIBUTING.md).

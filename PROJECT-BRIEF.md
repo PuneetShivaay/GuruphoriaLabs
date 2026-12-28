@@ -2,9 +2,9 @@
 
 *See it. Experiment with it. Understand it.*
 
-**Project brief · Milestone 7**
+**Project brief · Milestone 8**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The founder approved the homepage and catalogue. Predict and Experiment are in review across the three published JavaScript lessons.
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Predict and Experiment are merged. The fourth JavaScript lesson, Async functions, is in review. See the [development handoff](HANDOFF.md).
 
 ### Brand and product identity
 

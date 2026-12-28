@@ -42,11 +42,12 @@ export type LoopState = {
   now: number;
   timers: { id: number; due: number; eligible: boolean }[];
   tasks: number[];
-  microtasks: { from: number; to: number }[];
+  microtasks: { from: number; to: number; continuation?: string }[];
   promises: { id: number; state: "pending" | "fulfilled"; value: Primitive }[];
 };
 export type Frame = { id: number; name: string; locals: Record<string, Value> };
 export type Event =
+  | { key: "suspend" | "resume"; name: string; id: number }
   | { key: "scriptEnd" | "advance" }
   | {
       key:

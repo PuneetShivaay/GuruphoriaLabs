@@ -28,7 +28,9 @@ export function Queues({
     {
       title: "Microtasks",
       icon: Workflow,
-      items: state?.microtasks.map((m) => `P${m.from} → P${m.to}`),
+      items: state?.microtasks.map(
+        (m) => `P${m.from} → ${m.continuation ?? "P" + m.to}`,
+      ),
     },
     {
       title: "Promises",
