@@ -2,9 +2,9 @@
 
 *See it. Experiment with it. Understand it.*
 
-**Project brief · Milestone 6**
+**Project brief · Milestone 7**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The founder approved Event Loop and Promises. The homepage and catalogue are in review with three published JavaScript lessons and two upcoming labs.
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The founder approved the homepage and catalogue. Predict and Experiment are in review across the three published JavaScript lessons.
 
 ### Brand and product identity
 

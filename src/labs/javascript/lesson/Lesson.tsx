@@ -29,6 +29,8 @@ import type { LessonContent } from "./lessons";
 import { Queues } from "./Queues";
 import { labels, explain, nextLine, show } from "./guide";
 import "./lesson.css";
+import { Prediction } from "../../../features/prediction/Prediction";
+import { questionFor } from "./questions";
 
 const Editor = lazy(() => import("./Editor"));
 
@@ -128,6 +130,9 @@ export default function Lesson({
 }: Props) {
   const t = labels[language];
   const [choice, setChoice] = useState(0);
+  const [mode, setMode] = useState<"Learn" | "Predict" | "Experiment">("Learn");
+  const [revealed, setRevealed] = useState(false);
+  const en = language === "en";
   const example = content.examples[choice]!;
   const [source, setSource] = useState(example.source);
   const [revision, setRevision] = useState(0);
@@ -153,6 +158,7 @@ export default function Lesson({
   const guide = step ? explain(step, language) : null;
 
   const edit = useCallback((code: string) => {
+    setMode("Experiment");
     job.current?.abort();
     setBusy(false);
     setSource(code);
@@ -196,6 +202,8 @@ export default function Lesson({
     seek(0);
     const next = content.examples[id]!;
     edit(next.source);
+    setMode("Learn");
+    setRevealed(false);
     setRevision((v) => v + 1);
     if (choice === id) void prepare(next.source);
     else setChoice(id);
@@ -265,95 +273,164 @@ export default function Lesson({
           )}
         </div>
       </div>
-      <div className="work-grid">
-        <section className="code-pane" aria-label={t.editor}>
-          <div className="file-bar">
-            <b>JS</b>main.js
-            <button
-              disabled={original}
-              title={t.restore}
-              aria-label={t.restore}
-              onClick={() => resetCode(choice)}
-            >
-              <Undo2 size={17} />
-            </button>
-            <button className="run" onClick={run} disabled={!source.trim()}>
-              {!busy && <Play size={14} fill="currentColor" />}
-              {busy ? t.cancel : t.run}
-            </button>
-          </div>
-          <Suspense
-            fallback={<pre className="editor-loading">{example.source}</pre>}
+      <div className="modes">
+        {(["Learn", "Predict", "Experiment"] as const).map((name) => (
+          <button
+            key={name}
+            aria-pressed={mode === name}
+            disabled={name !== "Experiment" && !original}
+            onClick={() => {
+              if (mode === name) return;
+              seek(0);
+              setRevealed(false);
+              setMode(name);
+              if (!result && !busy) void prepare(example.source);
+            }}
           >
-            <Editor
-              key={example.id + revision}
-              initial={example.source}
-              line={error?.at.line ?? line}
-              invalid={!!error}
-              onEdit={edit}
-            />
-          </Suspense>
-          <div className="line-info">
-            {line ? (
-              <>
-                <ArrowRight size={15} />
-                {t.instruction} · {line}
-              </>
-            ) : error ? (
-              t.error
-            ) : busy ? (
-              t.loading
-            ) : finished ? (
-              t.done
-            ) : step ? (
-              step.loop ? (
-                "Event loop"
-              ) : (
-                t.ending
-              )
-            ) : (
-              t.edit
-            )}
-          </div>
-        </section>
-        <StatePanels language={language} step={step} />
+            {name}
+          </button>
+        ))}
       </div>
-      {(topic.slug !== "call-stack" || steps.at(-1)?.loop) && (
-        <Queues language={language} state={step?.loop} />
+      {mode === "Experiment" && (
+        <p className="experiment-note">
+          {en
+            ? "Edit the code and run to the end to compare outputs. Restore code to return to Learn or Predict."
+            : "Code badlo aur output compare karne ke liye end tak chalao. Learn ya Predict ke liye original code restore karo."}
+        </p>
       )}
-      <div
-        className={"guide" + (error ? " invalid" : "")}
-        role={error ? "alert" : "status"}
-        aria-live="polite"
-      >
-        <Lightbulb size={22} />
-        <div>
-          {error ? (
-            <>
-              <strong>
-                {t.error} · {t.line} {error.at.line}, {t.column}{" "}
-                {error.at.column}
-              </strong>
-              <p>{error.message}</p>
-            </>
-          ) : guide ? (
-            <>
-              <strong>{finished && guided ? t.complete : guide[0]}</strong>
-              <p>
-                {step?.event.key === "start" && original
-                  ? content.goal[language]
-                  : guide[1]}{" "}
-                {finished && !guided && !completed ? t.finish : ""}
-              </p>
-            </>
-          ) : (
-            <strong>
-              {busy ? t.loading : source.trim() ? t.edit : t.noCode}
-            </strong>
-          )}
+      {mode === "Predict" && (
+        <div className="quiz-grid">
+          {!revealed && <pre tabIndex={0}>{example.source}</pre>}
+          <Prediction
+            key={example.id}
+            question={questionFor(example)}
+            language={language}
+            reveal={(show) => {
+              seek(0);
+              setRevealed(show);
+            }}
+          />
         </div>
-      </div>
-      <Controls player={player} length={steps.length} t={t} />
+      )}
+      {(mode !== "Predict" || revealed) && (
+        <>
+          <div className="work-grid">
+            <section className="code-pane" aria-label={t.editor}>
+              <div className="file-bar">
+                <b>JS</b>main.js
+                <button
+                  disabled={original}
+                  title={t.restore}
+                  aria-label={t.restore}
+                  onClick={() => resetCode(choice)}
+                >
+                  <Undo2 size={17} />
+                </button>
+                <button className="run" onClick={run} disabled={!source.trim()}>
+                  {!busy && <Play size={14} fill="currentColor" />}
+                  {busy ? t.cancel : t.run}
+                </button>
+              </div>
+              <Suspense
+                fallback={
+                  <pre className="editor-loading">{example.source}</pre>
+                }
+              >
+                <Editor
+                  key={example.id + revision}
+                  initial={example.source}
+                  line={error?.at.line ?? line}
+                  invalid={!!error}
+                  onEdit={edit}
+                />
+              </Suspense>
+              <div className="line-info">
+                {line ? (
+                  <>
+                    <ArrowRight size={15} />
+                    {t.instruction} · {line}
+                  </>
+                ) : error ? (
+                  t.error
+                ) : busy ? (
+                  t.loading
+                ) : finished ? (
+                  t.done
+                ) : step ? (
+                  step.loop ? (
+                    "Event loop"
+                  ) : (
+                    t.ending
+                  )
+                ) : (
+                  t.edit
+                )}
+              </div>
+            </section>
+            <StatePanels language={language} step={step} />
+          </div>
+          {(topic.slug !== "call-stack" || steps.at(-1)?.loop) && (
+            <Queues language={language} state={step?.loop} />
+          )}
+          <div
+            className={"guide" + (error ? " invalid" : "")}
+            role={error ? "alert" : "status"}
+            aria-live="polite"
+          >
+            <Lightbulb size={22} />
+            <div>
+              {error ? (
+                <>
+                  <strong>
+                    {t.error} · {t.line} {error.at.line}, {t.column}{" "}
+                    {error.at.column}
+                  </strong>
+                  <p>{error.message}</p>
+                </>
+              ) : guide ? (
+                <>
+                  <strong>{finished && guided ? t.complete : guide[0]}</strong>
+                  <p>
+                    {step?.event.key === "start" && original
+                      ? content.goal[language]
+                      : guide[1]}{" "}
+                    {finished && !guided && !completed ? t.finish : ""}
+                  </p>
+                </>
+              ) : (
+                <strong>
+                  {busy ? t.loading : source.trim() ? t.edit : t.noCode}
+                </strong>
+              )}
+            </div>
+          </div>
+          <Controls player={player} length={steps.length} t={t} />
+          {finished && !original && (
+            <section className="comparison">
+              <div>
+                <strong>{en ? "Original output" : "Original ka output"}</strong>
+                <pre>
+                  {example.expected.map((row) => row.join(" ")).join("\n")}
+                </pre>
+              </div>
+              <div>
+                <strong>{en ? "Edited output" : "Badle code ka output"}</strong>
+                <pre>
+                  {step.output
+                    .map((row) =>
+                      row
+                        .map((v) =>
+                          typeof v === "object" ? show(v) : String(v),
+                        )
+                        .join(" "),
+                    )
+                    .join("\n") || "—"}
+                </pre>
+              </div>
+            </section>
+          )}
+        </>
+      )}
     </article>
   );
 }

@@ -5,6 +5,11 @@ test("featured trace plays, pauses and opens the original lesson without credit"
   await page.goto("/");
   const demo = page.getByRole("region", { name: "Interactive demo" });
   await page.getByRole("button", { name: "Try Interactive Demo" }).click();
+  await expect(demo.locator(".choices button").first()).toBeFocused();
+  await expect(demo.locator(".demo-console")).toHaveCount(0);
+  for (const name of ["Start", "End", "Promise", "Timer"])
+    await demo.getByRole("button", { name, exact: true }).click();
+  await demo.getByText("Check prediction").click();
   await demo.getByRole("button", { name: "Pause demo" }).click();
   const next = demo.getByRole("button", { name: "Next step" });
   for (let i = 0; i < 15 && (await next.isEnabled()); i++) await next.click();

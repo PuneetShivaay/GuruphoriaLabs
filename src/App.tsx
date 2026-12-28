@@ -24,6 +24,7 @@ import {
 import { usePreferences } from "./preferences";
 
 import { Header, parent } from "./Header";
+import { Predictions, Score } from "./features/prediction/Prediction";
 import { Catalogue, Overview } from "./features/catalogue/Discovery";
 import { journey, type Visit } from "./features/catalogue/catalogue";
 import { lessons } from "./labs/javascript/lesson/lessons";
@@ -157,66 +158,69 @@ export function App() {
       </a>
       <Header key={location.key} t={t} prefs={prefs} update={update} />
       {temporary && <p role="status">{t.storage}</p>}
-      <main tabIndex={-1} id="main" ref={main}>
-        <div className="wrap layout">
-          <Routes>
-            <Route path="/" element={<Catalogue {...discovery} home />} />
-            <Route path="/labs" element={<Catalogue {...discovery} />} />
-            <Route
-              path={lab}
-              element={
-                <Overview {...discovery} tour={tour} setTour={setTour} />
-              }
-            />
-            <Route
-              path={lab + "/:topic/:lesson?"}
-              element={
-                <Topic
-                  t={t}
-                  language={language}
-                  completed={completed}
-                  last={last}
-                  onVisit={setLast}
-                  onComplete={onComplete}
-                />
-              }
-            />
-            <Route
-              path="/progress"
-              element={
-                <>
-                  <div>
-                    <h1>{t.progress}</h1>
-                    <p className="lead">{t.local}</p>
-                  </div>
-                  <section className="panel detail">
-                    <ChartNoAxesColumn />
-                    {completed.length ? (
-                      topics
-                        .filter((topic) =>
-                          completed.includes(lessons[topic.slug]?.id ?? ""),
-                        )
-                        .map((topic) => (
-                          <h2 key={topic.slug}>
-                            {topic.title[language]}{" "}
-                            {language === "en" ? "completed" : "poora hua"}
-                          </h2>
-                        ))
-                    ) : (
-                      <h2>{t.empty}</h2>
-                    )}
-                    <Link className="primary" to="/labs">
-                      {t.labs}
-                      <ArrowRight size={18} />
-                    </Link>
-                  </section>
-                </>
-              }
-            />
-            <Route path="*" element={<Missing t={t} />} />
-          </Routes>
-        </div>
-      </main>
+      <Predictions>
+        <main tabIndex={-1} id="main" ref={main}>
+          <div className="wrap layout">
+            <Routes>
+              <Route path="/" element={<Catalogue {...discovery} home />} />
+              <Route path="/labs" element={<Catalogue {...discovery} />} />
+              <Route
+                path={lab}
+                element={
+                  <Overview {...discovery} tour={tour} setTour={setTour} />
+                }
+              />
+              <Route
+                path={lab + "/:topic/:lesson?"}
+                element={
+                  <Topic
+                    t={t}
+                    language={language}
+                    completed={completed}
+                    last={last}
+                    onVisit={setLast}
+                    onComplete={onComplete}
+                  />
+                }
+              />
+              <Route
+                path="/progress"
+                element={
+                  <>
+                    <div>
+                      <h1>{t.progress}</h1>
+                      <p className="lead">{t.local}</p>
+                    </div>
+                    <section className="panel detail">
+                      <ChartNoAxesColumn />
+                      <Score language={language} />
+                      {completed.length ? (
+                        topics
+                          .filter((topic) =>
+                            completed.includes(lessons[topic.slug]?.id ?? ""),
+                          )
+                          .map((topic) => (
+                            <h2 key={topic.slug}>
+                              {topic.title[language]}{" "}
+                              {language === "en" ? "completed" : "poora hua"}
+                            </h2>
+                          ))
+                      ) : (
+                        <h2>{t.empty}</h2>
+                      )}
+                      <Link className="primary" to="/labs">
+                        {t.labs}
+                        <ArrowRight size={18} />
+                      </Link>
+                    </section>
+                  </>
+                }
+              />
+              <Route path="*" element={<Missing t={t} />} />
+            </Routes>
+          </div>
+        </main>
+      </Predictions>
       <footer>
         <div className="wrap">
           <span>{t.free}</span>

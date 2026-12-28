@@ -157,8 +157,25 @@ The founder approved and merged [PR #5](https://github.com/PuneetShivaay/Gurupho
 
 Codex used Git, TypeScript, browser testing, screenshot review and GitHub Actions verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
 
+## 28 December 2026 · M6 approval, v0.4.0 and M7 (IST, UTC+05:30)
+
+The founder approved and merged [PR #6](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/6), requested v0.4.0 and authorized Predict and Experiment through founder review. Codex verified the remote annotated [v0.4.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.4.0) resolves to [24872cd](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/24872cdd8dab2e87b5172bc9bdd49acba09b78fa).
+
+| Stage | Evidence |
+|---|---|
+| Understand | Learners need to commit to a prediction before seeing the trace and understand where an answer first diverges. Incorrect answers must allow further practice. |
+| Plan | Share first-attempt history by example ID across routes. Use authored questions for original examples and the existing interpreter for edits. Defer saved drafts and named experiments to M10. |
+| Design | Retain the existing brand and lesson controls. Use numbered output selections for ordering, single choices for greetings and prices, and a paired original and edited console comparison after playback. |
+| Build | [923c25b](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/923c25b) separates reusable scoring and React state from JavaScript question content. |
+| Test | [7d7a593](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/7d7a593) verifies the first mismatch at output 3 in English and Hinglish. A correct lesson retry after a wrong demo answer kept first attempts at 0/1 and retries at 1/1. The edited example yielded 42 alongside the original greeting without lesson credit. |
+| Review | Inspected the desktop homepage in Chrome. Moved demo focus to the first option and kept numbered choices from shifting during selection. [PR #7](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/7) awaits founder review. |
+| Document | Updated [review steps](../README.md#review-predict-and-experiment) and [question and scoring boundaries](../ARCHITECTURE.md#prediction-and-experiment-boundaries). Refresh clears attempts. Leaving a lesson loses unsaved edits. |
+| Automate | [2feca8f](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/2feca8f) fixes Windows CSS checkout consistency after Prettier flagged line endings. Local formatting, lint, type checks, 73 unit tests, production build and 36 desktop and emulated mobile browser cases passed. See [branch automation](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52346850886) and [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/7/checks). |
+
+Codex used Git tagging, TypeScript and React development, browser tests, screenshot review and GitHub Actions. Exact model identifier, effort, usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M6 founder review and learner validation remain pending. M7 has not started. Source tags alone do not establish a verified public deployment.
+M7 founder review and learner validation remain pending. M8 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

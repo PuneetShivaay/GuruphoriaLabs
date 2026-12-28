@@ -4,5 +4,6 @@
 *.js text eol=lf
 *.json text eol=lf
 *.html text eol=lf
+*.css text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
