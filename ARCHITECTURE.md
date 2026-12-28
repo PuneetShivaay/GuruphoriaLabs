@@ -51,4 +51,12 @@ The [catalogue](src/features/catalogue/catalogue.ts) joins ordered topic metadat
 
 The app keeps the latest unfinished guided position and completed lesson IDs in memory. Navigation restores the original guided example paused. The recommendation falls back to the first unfinished lesson, then review. M10 covers durable guest progress and drafts.
 
+### Prediction and experiment boundaries
+
+The [JavaScript question adapter](src/labs/javascript/lesson/questions.ts) supplies choices, expected console lines and bilingual explanations for the curated examples. Keep example IDs unique across distinct questions. Reusing an example intentionally shares its history. Current ordering questions require distinct output lines. Single-line questions use authored distractors.
+
+The [shared scoring module](src/features/prediction/scoring.ts) validates a complete selection and finds the first differing position. The app retains submissions in memory across internal routes. Accuracy uses one first attempt per example. The remaining submissions count separately as retries. Predict omits the trace and guidance from the interface until submission. This is practice with client-side answers.
+
+Experiment uses the existing bounded interpreter. Only finished edits display the comparison with the authored output. Restore the original before predicting again so the question and code agree. Edited output cannot complete a guided lesson.
+
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.

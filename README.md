@@ -4,11 +4,19 @@ Free interactive lessons for technical learners and teachers. The first JavaScri
 
 ## Review the homepage and catalogue
 
-1. At `/`, predict whether the Promise handler or timer runs first. Choose **Try Interactive Demo**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo awards no lesson credit.
+1. At `/`, choose **Try Interactive Demo**, select each line in the order you expect and choose **Check prediction**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo records predictions without awarding lesson credit.
 2. Choose **Open full lesson** to work with the original example. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The guided example should reopen paused at the same step. Reloading clears progress. Edited code and optional examples do not resume.
 3. At `/labs`, check the three published JavaScript lessons (15 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. Async / Await is a preview. React and AI have no launch controls.
 
 To change the demo, set `featuredSlug` in [catalogue.ts](src/features/catalogue/catalogue.ts) to a published topic such as `event-loop`. The demo uses its required example and links to its lesson. Update the featured output assertion in [the browser test](tests/catalogue.spec.ts) and rerun the checks before publishing.
+
+## Review Predict and Experiment
+
+1. On a fresh visit, try Start → End → Timer → Promise. Check the explanation for output 3 in English and Hinglish. Choose **Try again** and put Promise before Timer. My Progress should show 0/1 first attempts and 1/1 retries.
+2. In the Call Stack lesson, choose **Predict**. Select one greeting and submit. Step through the trace even if your answer was wrong. Retry to hide the trace again.
+3. Choose **Experiment**, change Asha to Mira and run to the end. Compare the original and edited greetings. Try an unsupported call and check that the editor keeps your code. **Restore code** requires confirmation before discarding changes.
+
+The same example shares a score across pages. Refresh clears attempts and lesson progress. Leaving a lesson loses unsaved edits. Drafts and named saves are scheduled for M10.
 
 ## Try the Call Stack lesson
 
