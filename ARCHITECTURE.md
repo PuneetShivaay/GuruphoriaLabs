@@ -1,6 +1,6 @@
 # GuruphoriaLabs technical architecture
 
-Approved on 28 December 2026. Milestone 1 establishes the React toolchain and quality workflow. Hosting and lab functionality remain pending.
+Approved on 28 December 2026. The first interactive lesson uses the React toolchain and quality workflow. Hosting remains pending.
 
 ## Decision record
 
@@ -40,5 +40,7 @@ Keep teacher activity separate from learner writes except for explicit saves. If
 Use focused commits explaining the change and its purpose. Each implementation pull request should link requirements, checks, review findings and evidence. Run automated checks through GitHub Actions, verify a preview, then verify the approved release in a clean browser. Document the release revision and rollback procedure.
 
 ## Implementation choices to validate
+
+M4 loads the lesson and CodeMirror separately. [Shared playback](src/features/playback/usePlayback.ts) controls a trace index and speed. The [JavaScript lesson](src/labs/javascript/lesson/Lesson.tsx) derives the stack, output, next line and localized guidance from that position. Source changes cancel any pending simulation and invalidate playback. The app keeps one temporary completion flag until the M10 storage work.
 
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.

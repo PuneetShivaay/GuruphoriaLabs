@@ -1,8 +1,14 @@
 # GuruphoriaLabs
 
-Free interactive lessons for technical learners and teachers. The [v0.1.0 platform](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.1.0) includes responsive navigation, English and Hinglish, light and dark themes and four JavaScript topic previews. The [Call Stack engine](docs/call-stack-engine.md) is tested independently. The interactive lesson and learner progress are upcoming.
+Free interactive lessons for technical learners and teachers. The first JavaScript lesson connects the [Call Stack simulator](docs/call-stack-engine.md) to an editable example with bilingual guidance.
 
-Try `/labs/javascript/event-loop/zero-delay-timers` directly or choose a topic from the learning path. Theme and language preferences use local browser storage. When storage is blocked, changes last for the current session.
+## Try the Call Stack lesson
+
+Open `/labs/javascript/call-stack/basic-execution` after starting the development server. Choose Next three times. At step 4, greet runs while welcome waits. Advance once to see the return value. Choose Previous to restore the original frames. Play to the end and check the console for **Hello, Asha!**
+
+Change Asha in the editor and choose Run. Reset rewinds the current code. Restore code asks before discarding edits. Choose the optional Return values example to see how a caller uses a result. Other topics remain previews.
+
+Reaching the final step of the unmodified guided example marks this lesson complete for the current app visit, including navigation to My Progress. Refresh clears completion. Leaving the lesson discards drafts. Theme and language preferences use local browser storage when available.
 
 ## Local setup
 

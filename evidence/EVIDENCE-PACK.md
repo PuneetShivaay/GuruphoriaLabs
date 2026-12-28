@@ -112,8 +112,22 @@ The founder merged [PR #2](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/
 
 Capabilities used include version control, TypeScript authoring, parser integration, automated testing, documentation and CI verification. Exact model, effort, token usage and message timestamps were unavailable.
 
+## 28 December 2026 · M4 first interactive lesson (IST, UTC+05:30)
+
+The founder approved and merged [PR #3](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/3) at [8610417](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/8610417), then authorized M4 and requested review before M5.
+
+| Stage | Evidence and result |
+|---|---|
+| Build | [b20f7de](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/b20f7de) connects CodeMirror, shared playback, stack frames, console and bilingual guidance to the M3 trace. A second example uses the same engine without modifications. |
+| Test | [661393c](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/661393c) checks both examples. At step 4 the active frame was greet above welcome and script. The next step returned the greeting. Previous restored the frame and next source line. Guided output was Hello, Asha! and the practice output was 120. Both matched expectations. |
+| Review | Phone-size inspection found controls covering stack frames. Moved the toolbar above the mobile stack and rechecked three visible frames in dark mode at 360px. Checked desktop light mode at 1280px. Split the initial 542 kB lesson bundle into separate editor and lesson imports and rebuilt. [PR #4](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/4) awaits founder review. |
+| Document | [Review instructions](../README.md#try-the-call-stack-lesson) explain playback, editing and temporary completion. [Content guidance](../docs/call-stack-engine.md) describes adding a practice example. |
+| Automate | The [branch](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52337170705) and [pull request](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52337179139) runs passed at 661393c. Local checks passed formatting, lint, strict typing, 40 Vitest cases, production build and 18 Playwright cases, including autoplay, fullscreen, restore confirmation and invalid edits. Mobile checks used touch-enabled Chrome emulation. |
+
+Codex capabilities included repository inspection, dependency integration, component and test authoring, visual inspection, Git and CI verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M3 founder review and learner validation remain pending. M4 has not started. The foundation tag alone does not establish a verified public deployment.
+M4 founder review and learner validation remain pending. M5 has not started. The foundation tag alone does not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
