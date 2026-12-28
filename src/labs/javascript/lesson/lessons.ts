@@ -29,6 +29,46 @@ export interface LessonContent {
   examples: readonly Example[];
 }
 export const lessons: Partial<Record<string, LessonContent>> = {
+  "async-await": {
+    id: "js-async-functions",
+    minutes: 6,
+    completion: "finish",
+    goal: {
+      en: "When load pauses at await, which line runs in the caller?",
+      "hi-Latn":
+        "Jab load await par rukta hai, caller ki kaunsi line chalti hai?",
+    },
+    examples: [
+      {
+        id: "await-resume",
+        required: true,
+        name: { en: "Pause and resume", "hi-Latn": "Rukna aur phir chalna" },
+        source: `async function load() {
+  console.log("Loading");
+  const message = await Promise.resolve("Ready");
+  console.log(message);
+}
+
+load();
+console.log("Caller");`,
+        expected: [["Loading"], ["Caller"], ["Ready"]],
+      },
+      {
+        id: "await-chain",
+        required: false,
+        name: { en: "Await a chain", "hi-Latn": "Chain ka wait" },
+        source: `async function total() {
+  const price = await Promise.resolve(5).then(n => n * 2);
+  return price + 1;
+}
+
+total().then(value => console.log(value));
+setTimeout(() => console.log("Timer"), 0);
+console.log("Start");`,
+        expected: [["Start"], [11], ["Timer"]],
+      },
+    ],
+  },
   "call-stack": basic,
   "event-loop": {
     id: "js-zero-delay-timers",

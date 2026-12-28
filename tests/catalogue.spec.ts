@@ -33,7 +33,7 @@ test("catalogue previews, tour and in-session guided resume", async ({
   page,
 }) => {
   await page.goto("/labs");
-  await expect(page.getByText(/3 lessons · 15 min/)).toBeVisible();
+  await expect(page.getByText(/4 lessons · 21 min/)).toBeVisible();
   const previews = page.getByRole("article").filter({ hasText: "Coming soon" });
   await expect(previews).toHaveCount(2);
   await expect(previews.locator("a,button")).toHaveCount(0);

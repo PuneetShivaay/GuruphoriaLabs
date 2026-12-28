@@ -2,6 +2,14 @@ import type { Example } from "./basic";
 import type { Question } from "../../../features/prediction/scoring";
 
 const hints: Record<string, [string, string]> = {
+  "await-resume": [
+    "load prints Loading immediately. Even with a fulfilled Promise, await yields to the caller. A microtask resumes load to print Ready.",
+    "load turant Loading print karta hai. Promise fulfill ho chuka hai, phir bhi await par caller ko control milta hai. Microtask mein load phir chalta hai aur Ready print karta hai.",
+  ],
+  "await-chain": [
+    "Start prints first. The handler doubles 5, then total resumes and adds 1. The result prints before the timer.",
+    "Pehle Start print hota hai. Handler 5 ko double karta hai, phir total 1 jodta hai. Timer se pehle result print hota hai.",
+  ],
   greeting: [
     "greet returns the greeting to welcome, which logs it once.",
     "greet se greeting welcome ko milti hai. welcome use ek baar log karta hai.",

@@ -96,6 +96,26 @@ export function explain(step: Step, language: Language) {
   const hi = language !== "en";
   const caller = step.stack.at(-1)?.name;
   switch (e.key) {
+    case "suspend":
+      return hi
+        ? [
+            `${e.name} await par ruka`,
+            `P${e.id} ka result microtask mein milega. ${caller ? caller + " ab aage chalega." : "Ab stack khaali hai."}`,
+          ]
+        : [
+            `${e.name} pauses at await`,
+            `A microtask will deliver the result of P${e.id}. ${caller ? caller + " continues now." : "The stack is now empty."}`,
+          ];
+    case "resume":
+      return hi
+        ? [
+            `${e.name} phir chala`,
+            `P${e.id} fulfill ho gaya. Microtask wahi frame aur uske locals wapas laata hai.`,
+          ]
+        : [
+            `${e.name} resumes`,
+            `P${e.id} is fulfilled. Its microtask restores the same frame and local variables.`,
+          ];
     case "timer":
       return hi
         ? [
