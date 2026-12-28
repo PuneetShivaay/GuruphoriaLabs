@@ -1,6 +1,6 @@
 # GuruphoriaLabs technical architecture
 
-Approved on 28 December 2026. These decisions guide implementation. No dependencies, hosting or automation have been configured.
+Approved on 28 December 2026. Milestone 1 establishes the React toolchain and quality workflow. Hosting and lab functionality remain pending.
 
 ## Decision record
 

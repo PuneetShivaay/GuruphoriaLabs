@@ -1,6 +1,6 @@
 # GuruphoriaLabs development roadmap
 
-On 28 December 2026, the founder approved all 13 milestones, the version plan and review at each milestone. The sequence follows the [approved architecture](ARCHITECTURE.md) and [product requirements](REQUIREMENTS.md). All milestones are pending. Calendar dates depend on the verified challenge window. Implementation remains on hold until explicitly authorized.
+On 28 December 2026, the founder approved all 13 milestones, the version plan and review at each milestone. The sequence follows the [approved architecture](ARCHITECTURE.md) and [product requirements](REQUIREMENTS.md). M1 is authorized for implementation and review. M2 awaits the founder’s approval. Calendar dates depend on the verified challenge window.
 
 ## Milestone reviews
 

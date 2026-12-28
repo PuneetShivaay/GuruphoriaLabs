@@ -2,9 +2,9 @@
 
 *See it. Experiment with it. Understand it.*
 
-**Project brief · Planning only**
+**Project brief · Milestone 1**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Development has not started.
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Only the foundation and automation milestone is underway.
 
 ### Brand and product identity
 
@@ -148,4 +148,4 @@ The founder approved [13 milestones and 10 planned versions](ROADMAP.md#approved
 
 **Success check** — Can a learner open a lesson without signing in, predict the output, step back to explain a mistake and correctly predict a changed example? Can Puneet teach the same lesson on screen without revealing the answer early?
 
-**Before development** — Confirm the workshop date and cutoff and validate the planned examples with learners.
+**Outstanding** — Confirm the workshop date and cutoff and validate the planned examples with learners.

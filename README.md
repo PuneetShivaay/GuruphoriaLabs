@@ -1,6 +1,24 @@
 # GuruphoriaLabs
 
-Free interactive lessons for technical learners and teachers. Planning only. No application has been implemented.
+Free interactive lessons for technical learners and teachers. Milestone 1 establishes the development environment. The app currently renders only the GuruphoriaLabs heading.
+
+## Local setup
+
+Use Node.js 24.19.0 and pnpm 11.25.0. If pnpm is missing, run `npm install --global pnpm@11.25.0` with Node 24 active.
+
+```sh
+git clone https://github.com/PuneetShivaay/GuruphoriaLabs.git
+cd GuruphoriaLabs
+pnpm install --frozen-lockfile
+pnpm check
+pnpm dev
+```
+
+For an unmerged pull request, switch to its branch before installing. Open the local URL printed by Vite. No credentials or environment files are required. To inspect the production bundle, run `pnpm build` followed by `pnpm preview`.
+
+See [contributor instructions](CONTRIBUTING.md) and [agent guidance](AGENTS.md) for verification and review.
+
+## Project documents
 
 - [Project brief](PROJECT-BRIEF.md) covers product scope, costs and milestones.
 - [Technical architecture](ARCHITECTURE.md) records the ten approved decisions and module responsibilities.

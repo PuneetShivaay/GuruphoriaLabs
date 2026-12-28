@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.pnpm-store/
+.env*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+evidence/private/
+.netlify/
