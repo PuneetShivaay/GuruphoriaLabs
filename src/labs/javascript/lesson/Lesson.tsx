@@ -25,7 +25,8 @@ import { lab, type Language } from "../../../content";
 import { usePlayback } from "../../../features/playback/usePlayback";
 import { simulate } from "../engine/simulate";
 import type { Result, Step } from "../engine/model";
-import { basic } from "./basic";
+import type { LessonContent } from "./lessons";
+import { Queues } from "./Queues";
 import { labels, explain, nextLine, show } from "./guide";
 import "./lesson.css";
 
@@ -35,7 +36,9 @@ type Props = {
   language: Language;
   title: string;
   completed: boolean;
-  onComplete: () => void;
+  content: LessonContent;
+  topic: { slug: string; name: string };
+  onComplete: (id: string) => void;
 };
 function StatePanels({
   step,
@@ -95,7 +98,11 @@ function StatePanels({
             step.output.map((row, i) => (
               <pre key={i}>
                 <span>› </span>
-                {row.map(String).join(" ")}
+                {row
+                  .map((value) =>
+                    typeof value === "object" ? show(value) : String(value),
+                  )
+                  .join(" ")}
               </pre>
             ))
           ) : (
@@ -108,6 +115,8 @@ function StatePanels({
 }
 
 export default function Lesson({
+  content,
+  topic,
   language,
   title,
   completed,
@@ -115,7 +124,7 @@ export default function Lesson({
 }: Props) {
   const t = labels[language];
   const [choice, setChoice] = useState(0);
-  const example = basic.examples[choice]!;
+  const example = content.examples[choice]!;
   const [source, setSource] = useState(example.source);
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<Result>();
@@ -129,7 +138,7 @@ export default function Lesson({
   const { index, seek, play } = player;
   const step = steps[index];
 
-  const finished = step?.event.key === basic.completion;
+  const finished = step?.event.key === content.completion;
   const original = source === example.source;
   const guided = original && example.required;
   const line = nextLine(steps[index + 1]);
@@ -164,8 +173,8 @@ export default function Lesson({
     };
   }, [example, prepare]);
   useEffect(() => {
-    if (finished && guided) onComplete();
-  }, [finished, guided, onComplete]);
+    if (finished && guided) onComplete(content.id);
+  }, [finished, guided, onComplete, content.id]);
   useEffect(() => {
     const change = () =>
       setFullscreen(document.fullscreenElement === workspace.current);
@@ -177,7 +186,7 @@ export default function Lesson({
     if (!original && !window.confirm(choice === id ? t.discard : t.switch))
       return;
     seek(0);
-    const next = basic.examples[id]!;
+    const next = content.examples[id]!;
     edit(next.source);
     setRevision((v) => v + 1);
     if (choice === id) void prepare(next.source);
@@ -203,7 +212,7 @@ export default function Lesson({
           <div className="trail">
             <Link to={lab}>JavaScript Lab</Link>
             <ChevronRight size={14} />
-            <Link to={lab + "/call-stack"}>Call Stack</Link>
+            <Link to={lab + "/" + topic.slug}>{topic.name}</Link>
           </div>
           <div className="heading">
             <h1>{title}</h1>
@@ -215,7 +224,7 @@ export default function Lesson({
             ) : (
               <span>
                 <Clock3 size={15} />
-                {basic.minutes} {t.time}
+                {content.minutes} {t.time}
               </span>
             )}
           </div>
@@ -226,7 +235,7 @@ export default function Lesson({
             aria-label={t.example}
             onChange={(e) => resetCode(Number(e.target.value))}
           >
-            {basic.examples.map((item, i) => (
+            {content.examples.map((item, i) => (
               <option key={item.id} value={i}>
                 {item.required ? t.required : t.optional} ·{" "}
                 {item.name[language]}
@@ -289,7 +298,11 @@ export default function Lesson({
             ) : finished ? (
               t.done
             ) : step ? (
-              t.ending
+              step.loop ? (
+                "Event loop"
+              ) : (
+                t.ending
+              )
             ) : (
               t.edit
             )}
@@ -297,6 +310,9 @@ export default function Lesson({
         </section>
         <StatePanels language={language} step={step} />
       </div>
+      {(topic.slug !== "call-stack" || steps.at(-1)?.loop) && (
+        <Queues language={language} state={step?.loop} />
+      )}
       <div
         className={"guide" + (error ? " invalid" : "")}
         role={error ? "alert" : "status"}
@@ -317,7 +333,7 @@ export default function Lesson({
               <strong>{finished && guided ? t.complete : guide[0]}</strong>
               <p>
                 {step?.event.key === "start" && original
-                  ? basic.goal[language]
+                  ? content.goal[language]
                   : guide[1]}{" "}
                 {finished && !guided && !completed ? t.finish : ""}
               </p>

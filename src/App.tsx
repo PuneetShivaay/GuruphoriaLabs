@@ -25,12 +25,13 @@ import {
 import { usePreferences } from "./preferences";
 
 import { Header, parent } from "./Header";
+import { lessons } from "./labs/javascript/lesson/lessons";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
 type PageProps = {
   t: Copy;
   language: Language;
-  completed: boolean;
-  onComplete: () => void;
+  completed: string[];
+  onComplete: (id: string) => void;
 };
 
 function Path({ t }: { t: Copy }) {
@@ -106,14 +107,17 @@ function Topic({ t, language, completed, onComplete }: PageProps) {
   const current = topics[index];
   if (!current || (lesson && current.lesson !== lesson))
     return <Missing t={t} />;
-  const available = topic === "call-stack";
+  const available = lessons[current.slug];
   if (available && lesson)
     return (
       <Suspense fallback={<h1>{current.title[language]}</h1>}>
         <Lesson
+          key={available.id}
+          content={available}
+          topic={current}
           title={current.title[language]}
           language={language}
-          completed={completed}
+          completed={completed.includes(available.id)}
           onComplete={onComplete}
         />
       </Suspense>
@@ -158,8 +162,12 @@ function Topic({ t, language, completed, onComplete }: PageProps) {
 }
 
 export function App() {
-  const [completed, setCompleted] = useState(false);
-  const onComplete = useCallback(() => setCompleted(true), []);
+  const [completed, setCompleted] = useState<string[]>([]);
+  const onComplete = useCallback(
+    (id: string) =>
+      setCompleted((ids) => (ids.includes(id) ? ids : [...ids, id])),
+    [],
+  );
   const { prefs, update, temporary } = usePreferences();
   const { language, theme } = prefs;
   const t = copy[language];
@@ -245,7 +253,20 @@ export function App() {
                   </div>
                   <section className="panel detail">
                     <ChartNoAxesColumn />
-                    <h2>{completed ? t.completed : t.empty}</h2>
+                    {completed.length ? (
+                      topics
+                        .filter((topic) =>
+                          completed.includes(lessons[topic.slug]?.id ?? ""),
+                        )
+                        .map((topic) => (
+                          <h2 key={topic.slug}>
+                            {topic.title[language]}{" "}
+                            {language === "en" ? "completed" : "poora hua"}
+                          </h2>
+                        ))
+                    ) : (
+                      <h2>{t.empty}</h2>
+                    )}
                     <Link className="primary" to="/labs">
                       {t.labs}
                       <ArrowRight size={18} />

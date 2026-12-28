@@ -527,3 +527,102 @@ main:has(.workbench) {
     font-size: 0.73rem;
   }
 }
+.queue-board {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr 1fr 1fr 1.55fr;
+  margin-top: 14px;
+}
+.workbench:has(.queue-board) .state-panels {
+  grid-template-rows: minmax(0, 1fr) 158px;
+}
+.workbench:has(.queue-board) .output {
+  padding-block: 7px;
+}
+.workbench:has(.queue-board) .output pre {
+  line-height: 1.4;
+}
+@media (max-width: 740px) {
+  .workbench:has(.queue-board) .state-panels {
+    grid-template-rows: 170px 150px;
+  }
+}
+.clock,
+.lane {
+  min-width: 0;
+  padding: 13px 15px;
+  border-right: var(--edge);
+}
+.clock {
+  background: var(--soft);
+  color: var(--primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+.clock b {
+  font: 600 1.2rem Poppins;
+}
+.lane:last-child {
+  border: none;
+}
+.lane strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+.lane svg {
+  color: var(--primary);
+}
+.jobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+  max-height: 65px;
+  min-height: 26px;
+  overflow: auto;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.jobs code {
+  padding: 4px 7px;
+  overflow-wrap: anywhere;
+  color: var(--primary);
+  background: var(--soft);
+  border-radius: 6px;
+  align-self: start;
+}
+.workbench:has(.queue-board) .source .cm-editor {
+  height: clamp(255px, 31vh, 365px);
+}
+@media (max-width: 930px) {
+  .queue-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clock {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+  }
+  .clock b {
+    font-size: 0.9rem;
+  }
+  .lane {
+    padding: 9px;
+    border-top: var(--edge);
+  }
+}
+@media (max-width: 740px) {
+  .queue-board {
+    order: 3;
+  }
+  .workbench:has(.queue-board) .guide {
+    order: 4;
+  }
+}
