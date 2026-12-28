@@ -52,6 +52,24 @@ Codex consolidated the [functional requirements and planned checks](../REQUIREME
 
 Capabilities used include requirements analysis, Markdown editing and Git version control. This planning session produced no application code or test results. Exact message times, model identifier, effort and token usage were unavailable.
 
+## 28 December 2026 · Architecture and roadmap (IST, UTC+05:30)
+
+**Plan** — After the [JavaScript Lab requirements](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/0159963140245f2e218aa07ee1e9f3e5d595b473), the founder approved 1A, 2A, 3B, 4A, 5A, 6A, 7A, 8A, 9A and 10A. Codex recorded the [ten decisions](../ARCHITECTURE.md) and reconciled the brief, requirements, README and challenge checklist.
+
+The selected approach combines React and Vite, one modular application, CodeMirror 6, a deterministic simulator, IndexedDB with Dexie and structured lessons. Delivery uses pnpm, feature branches and pull requests, with Netlify preferred and ₹0 monthly targeted.
+
+Codex organized the [roadmap](../ROADMAP.md) into 13 milestones with checkable outcomes. The first complete Call Stack lesson validates the platform before expanding to the flagship example. Scheduling awaits the workshop window. No implementation, deployment or automated run is claimed.
+
+Capabilities used include architecture analysis, milestone planning and Markdown editing. Exact message times, model identifier, effort and token usage were unavailable.
+
+## 28 December 2026 · Roadmap approval (IST, UTC+05:30)
+
+**Plan** — The founder approved all 13 milestones and the [ten planned versions](../ROADMAP.md#approved-version-plan) from v0.1.0 through v1.0.0. The founder selected development autonomy option B and explicitly kept implementation on hold.
+
+Codex updated the roadmap, brief, README and challenge checklist through Markdown editing. Once development is authorized, Codex will handle routine technical decisions and present evidence for founder review after every milestone. For example, M1 and M2 each have a review even though both contribute to v0.1.0.
+
+This entry records planning approval only. No milestone has been completed, no version has been released and no implementation review has taken place. The challenge calendar remains unconfirmed. Exact message times, model identifier, effort and token usage were unavailable.
+
 ## Remaining evidence
 
 Build, Test, Review, Document, Ship and Automate are pending. Planning files alone do not complete those stages.

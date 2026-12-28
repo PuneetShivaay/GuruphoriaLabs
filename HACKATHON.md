@@ -4,6 +4,10 @@
 
 Planning is underway. The workshop date, submission cutoff and accepted evidence format still need verification.
 
+Use the [architecture record](ARCHITECTURE.md) and [roadmap](ROADMAP.md) to track delivery. Capture a reviewed feature pull request, a successful automated run and a verified release when available.
+
+At each [milestone review](ROADMAP.md#milestone-reviews), record the planned version, actual results, founder feedback and follow-up checks. Link published tags only after verifying them.
+
 The [approved curriculum](REQUIREMENTS.md) targets eight JavaScript topics. Prioritize call stack, event loop, Promises and async/await for the challenge. Validate a complete learner and teacher journey before expanding coverage. Record any deferred requirements and the reasons in the evidence pack.
 
 ### Planned demo checks

@@ -1,0 +1,44 @@
+# GuruphoriaLabs technical architecture
+
+Approved on 28 December 2026. These decisions guide implementation. No dependencies, hosting or automation have been configured.
+
+## Decision record
+
+| Choice | Decision | Reason and constraint |
+|---|---|---|
+| 1A | React + Vite, using TypeScript | Run learning interactions in the browser. Serve direct lesson routes on refresh. |
+| 2A | Modular monolith | One repository and deployment. Keep lab rules independent of platform features. |
+| 3B | CodeMirror 6 | Load the editor when needed. Verify mobile editing, keyboard navigation and source highlighting. |
+| 4A | Custom deterministic simulator | Reconstruct any step from the same trace. Explicitly limit the supported language. |
+| 5A | IndexedDB through Dexie | Keep guest work local. Plan schema migrations, backups and recovery. |
+| 6A | Structured lesson files | Let mentors add examples using existing capabilities without editing the engine. |
+| 7A | Netlify preferred | Verify current quotas, routing and deployment settings before release. |
+| 8A | Feature branches and pull requests | Review focused changes and automated checks before merging to main. |
+| 9A | pnpm | Pin the tool version at setup and commit the lockfile for reproducible installs. |
+| 10A | ₹0 monthly operating target | No required paid services, hosted database or runtime AI. Reassess before incurring costs. |
+
+## Responsibilities
+
+- **Application** owns routes, themes, language selection and error recovery. Load only the selected lab and its assets.
+- **Learning platform** owns navigation, playback, predictions, completion, bookmarks and teacher sessions. It consumes steps without interpreting JavaScript syntax.
+- **Each lab** owns its supported inputs, validation, execution rules, visualizations and assessments. New labs supply their own state and explanations while reusing navigation and playback.
+- **Content** uses stable IDs for labs, modules, lessons and experiments. Record prerequisites, localized explanations, source examples, expected results, completion events, duration and optional resources. Check missing translations, duplicate IDs and broken references before publication.
+- **Storage** owns persistence and migrations. Keep preferences, learner progress, attempt history, drafts and named saves separate. A future account provider can use the same learner operations.
+
+## Execution and playback
+
+1. Parse source and reject unsupported operations with source locations. Treat links and imported files as untrusted. Never evaluate learner source as native JavaScript.
+2. Interpret the allowed subset with a virtual clock. Bound source size, execution steps, call depth and trace memory. Support cancellation and preserve the last valid draft on failure. A worker can isolate computation from rendering.
+3. Generate ordered steps containing a source location, explanation key and the lab state needed for playback. Include stack, timer eligibility, tasks, microtasks, Promise results and output as applicable.
+4. Derive every view from the selected step. Changing language, playback speed or motion settings leaves the trace intact. Editing invalidates the old trace. Compare trusted examples with browser results during testing.
+5. Save the source, lesson and engine versions, mode and step. On resume, regenerate a compatible trace and open paused. If incompatible, retain the source, explain the change and offer a restart.
+
+## Data and delivery
+
+Keep teacher activity separate from learner writes except for explicit saves. If browser storage fails, preserve the active session in memory and explain that it may be lost. Validate backups and preview conflicts before merge or replacement. Share only selected source and lesson identity. Never silently include personal history.
+
+Use focused commits explaining the change and its purpose. Each implementation pull request should link requirements, checks, review findings and evidence. Run automated checks through GitHub Actions, verify a preview, then verify the approved release in a clean browser. Document the release revision and rollback procedure.
+
+## Implementation choices to validate
+
+Parser, state management, styling, localization, testing libraries and exact versions remain implementation choices. Evaluate them against the first complete lesson. Record consequential changes here with rationale and verification.

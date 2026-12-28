@@ -4,7 +4,7 @@
 
 **Project brief · Planning only**
 
-The [product requirements](REQUIREMENTS.md) distinguish approved decisions from open questions. The stack and timeline remain proposals for the Build with Codex One-Month Challenge. Development has not started.
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Development has not started.
 
 ### Brand and product identity
 
@@ -79,19 +79,21 @@ Focus on one polished **JavaScript Lab**. These topics share an execution model 
 
 Each new lab can support a YouTube lesson, a shareable experiment and a follow-up challenge. A future address such as `labs.guruphoria.com` depends on domain ownership. A free hosting address is sufficient for launch.
 
-## 5. Proposed technology stack and cost
+## 5. Architecture and cost
 
-| Area | Candidate | Purpose |
+| Area | Direction | Purpose |
 |---|---|---|
 | Application | React, TypeScript, Vite | Shared interface, typed execution states and static builds |
 | Styling | Tailwind CSS | Responsive learner and presentation layouts |
 | Animation | Motion | Animate transitions while keeping playback logic independent |
-| Code editor | Monaco Editor | Editable examples and current-line highlighting. Evaluate load time and mobile usability before committing. |
+| Code editor | CodeMirror 6 | Editable examples and current-line highlighting. Verify mobile usability and load time. |
 | Diagrams | React Flow | Optional for later interactive node diagrams. Simple queues can use ordinary HTML and CSS. |
 | Simulation | Browser-side TypeScript | Generate deterministic traces for the supported subset. Parser choice remains open. |
-| Progress | Browser storage | Save preferences, attempts and lesson progress on the current device |
+| Progress | IndexedDB with Dexie | Save preferences, attempts and lesson progress on the current device |
 | Testing | Vitest and Playwright | Verify execution rules, playback, keyboard interaction and complete user journeys |
-| Delivery | Public GitHub repository, GitHub Actions and static hosting such as Cloudflare Pages | Version history, automated checks and a public demo |
+| Delivery | pnpm, GitHub feature branches and pull requests, GitHub Actions, Netlify preferred | Reproducible installs, review, automated checks and a public demo |
+
+Use one modular application, structured lesson files and a custom deterministic engine. The [decision record](ARCHITECTURE.md) identifies the approved choices. Styling, animation, diagram and test libraries above remain candidates.
 
 **Operating target** — ₹0 per month within free-tier limits. The proposed first release needs no paid AI API, dedicated backend, cloud database, video hosting or purchased domain. Check current quotas before deployment. Codex supports development. The learning experience can run entirely in the browser.
 
@@ -140,15 +142,10 @@ Pull requests with `@codex review`, scheduled tasks, skills and GitHub Actions a
 
 Keep a private session log from the first project conversation, including planning. Preserve relevant chats, timestamps, prompts, responses, model names, effort settings, token counts and capabilities where available. Mark unavailable metadata honestly. Link evidence to decisions and outcomes. Redact private details and verify the upload format and size before submission.
 
-## 7. Suggested milestones
+## 7. Development roadmap
 
-Adjust these to the confirmed time remaining.
-
-1. **Week 1** — Validate the lesson with learners. Define the supported syntax and expected traces. Sketch learner and teacher screens. Plan the repository and evidence log.
-2. **Week 2** — Build the first complete timer and Promise demonstration, including playback and prediction. Test the execution model.
-3. **Week 3** — Add async/await, teacher presentation, lesson links and bilingual explanations. Try the lab in an OBS recording and collect student feedback.
-4. **Week 4** — Fix issues, run accessibility and browser checks, review documentation, deploy and verify the evidence pack. Leave time for submission.
+The founder approved [13 milestones and 10 planned versions](ROADMAP.md#approved-version-plan), from v0.1.0 to v1.0.0. Once implementation is authorized, Codex handles routine technical decisions and the founder reviews each milestone. Schedule the work against the confirmed challenge window.
 
 **Success check** — Can a learner open a lesson without signing in, predict the output, step back to explain a mistake and correctly predict a changed example? Can Puneet teach the same lesson on screen without revealing the answer early?
 
-**Before development** — Confirm the workshop date and cutoff, review the architecture and validate the planned examples with learners.
+**Before development** — Confirm the workshop date and cutoff and validate the planned examples with learners.

@@ -91,4 +91,4 @@ These checks are planned. No test results are claimed.
 
 ## Still to confirm
 
-Confirm the event window, architecture and exact release coverage. Define the completion event for each guided experiment when authoring its content. Detailed How It Works and footer content remain delegated, subject to the parent link requirement.
+The [architecture](ARCHITECTURE.md) is approved. Confirm the event window and exact release coverage against the [roadmap](ROADMAP.md). Define the completion event for each guided experiment when authoring its content. Detailed How It Works and footer content remain delegated, subject to the parent link requirement.
