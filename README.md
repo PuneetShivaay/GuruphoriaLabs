@@ -2,6 +2,14 @@
 
 Free interactive lessons for technical learners and teachers. The first JavaScript lesson connects the [Call Stack simulator](docs/call-stack-engine.md) to an editable example with bilingual guidance.
 
+## Review the homepage and catalogue
+
+1. At `/`, predict whether the Promise handler or timer runs first. Choose **Try Interactive Demo**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo awards no lesson credit.
+2. Choose **Open full lesson** to work with the original example. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The guided example should reopen paused at the same step. Reloading clears progress. Edited code and optional examples do not resume.
+3. At `/labs`, check the three published JavaScript lessons (15 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. Async / Await is a preview. React and AI have no launch controls.
+
+To change the demo, set `featuredSlug` in [catalogue.ts](src/features/catalogue/catalogue.ts) to a published topic such as `event-loop`. The demo uses its required example and links to its lesson. Update the featured output assertion in [the browser test](tests/catalogue.spec.ts) and rerun the checks before publishing.
+
 ## Try the Call Stack lesson
 
 Open `/labs/javascript/call-stack/basic-execution` after starting the development server. Choose Next three times. At step 4, greet runs while welcome waits. Advance once to see the return value. Choose Previous to restore the original frames. Play to the end and check the console for **Hello, Asha!**

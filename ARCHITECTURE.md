@@ -45,4 +45,10 @@ M4 loads the lesson and CodeMirror separately. [Shared playback](src/features/pl
 
 M5 adds a per-run [virtual scheduler](src/labs/javascript/engine/eventLoop.ts). Only the interpreter retains executable callback definitions and scope bindings. Snapshot consumers receive IDs, virtual deadlines, queue order and Promise results. Changing playback speed leaves the underlying simulation unchanged.
 
+### Homepage and catalogue
+
+The [catalogue](src/features/catalogue/catalogue.ts) joins ordered topic metadata with published lessons. Preview topics and upcoming labs contribute no minutes or completion credit. The [homepage player](src/features/catalogue/Demo.tsx) requests a trace from the same simulator as the lesson and presents selected snapshots. Its playback and completion state stay separate from lesson progress.
+
+The app keeps the latest unfinished guided position and completed lesson IDs in memory. Navigation restores the original guided example paused. The recommendation falls back to the first unfinished lesson, then review. M10 covers durable guest progress and drafts.
+
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.
