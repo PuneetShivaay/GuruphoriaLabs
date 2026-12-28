@@ -35,15 +35,37 @@ export function fail(
 ): never {
   throw new SimulationError({ kind, message, at });
 }
-export type Value = number | string | boolean | undefined;
+export type Primitive = number | string | boolean | undefined;
+export type PromiseRef = Readonly<{ promiseId: number }>;
+export type Value = Primitive | PromiseRef;
+export type LoopState = {
+  now: number;
+  timers: { id: number; due: number; eligible: boolean }[];
+  tasks: number[];
+  microtasks: { from: number; to: number }[];
+  promises: { id: number; state: "pending" | "fulfilled"; value: Primitive }[];
+};
 export type Frame = { id: number; name: string; locals: Record<string, Value> };
 export type Event =
+  | { key: "scriptEnd" | "advance" }
+  | {
+      key:
+        | "timer"
+        | "eligible"
+        | "queued"
+        | "task"
+        | "resolved"
+        | "pending"
+        | "microtask";
+      id: number;
+    }
   | { key: "start" | "finish" | "evaluate" }
   | { key: "call"; name: string }
   | { key: "return"; name: string; value: Value }
   | { key: "bind"; name: string; value: Value }
   | { key: "log"; values: Value[] };
 export type Step = {
+  loop?: LoopState;
   source: Range;
   event: Event;
   stack: Frame[];

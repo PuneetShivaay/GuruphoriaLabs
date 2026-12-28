@@ -113,7 +113,8 @@ test.each([
   ["function unused(){ {let x=3;} }", "unsupported"],
   ["function f(){return ()=>42;}", "unsupported"],
   ["async function f(){}", "unsupported"],
-  ["setTimeout(f,0)", "unsupported"],
+  ["setTimeout(f,0)", "runtime"],
+  ["setTimeout('bad',0)", "unsupported"],
   ['eval("bad")', "unsupported"],
   ["console.log(/ab/)", "unsupported"],
 ])("rejects %s without returning a partial trace", async (source, kind) => {
