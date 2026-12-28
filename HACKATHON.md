@@ -2,7 +2,7 @@
 
 [Public repository](https://github.com/PuneetShivaay/GuruphoriaLabs) · [Lifecycle evidence](evidence/EVIDENCE-PACK.md)
 
-The [v0.1.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.1.0) covers M1 and M2. M3 is merged and [M4](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/4) is in review. The workshop date, submission cutoff and accepted evidence format still need verification.
+The [v0.2.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.2.0) covers M1 through M4. [M5](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/5) is in review. The workshop date, submission cutoff and accepted evidence format still need verification.
 
 Use the [architecture record](ARCHITECTURE.md) and [roadmap](ROADMAP.md) to track delivery. Capture a reviewed feature pull request, a successful automated run and a verified release when available.
 
