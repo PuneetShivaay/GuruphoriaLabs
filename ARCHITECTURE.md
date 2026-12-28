@@ -41,4 +41,4 @@ Use focused commits explaining the change and its purpose. Each implementation p
 
 ## Implementation choices to validate
 
-Parser, state management, styling, localization, testing libraries and exact versions remain implementation choices. Evaluate them against the first complete lesson. Record consequential changes here with rationale and verification.
+M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.

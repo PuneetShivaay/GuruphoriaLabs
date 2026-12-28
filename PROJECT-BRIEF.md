@@ -2,9 +2,9 @@
 
 *See it. Experiment with it. Understand it.*
 
-**Project brief · Milestone 2**
+**Project brief · Milestone 3**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The platform foundation is in review.
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The standalone Call Stack engine is in review.
 
 ### Brand and product identity
 
@@ -88,7 +88,7 @@ Each new lab can support a YouTube lesson, a shareable experiment and a follow-u
 | Animation | Motion | Animate transitions while keeping playback logic independent |
 | Code editor | CodeMirror 6 | Editable examples and current-line highlighting. Verify mobile usability and load time. |
 | Diagrams | React Flow | Optional for later interactive node diagrams. Simple queues can use ordinary HTML and CSS. |
-| Simulation | Browser-side TypeScript | Generate deterministic traces for the supported subset. Parser choice remains open. |
+| Simulation | Acorn and TypeScript | Validate the [supported subset](docs/call-stack-engine.md) and generate deterministic traces. |
 | Progress | IndexedDB with Dexie | Save preferences, attempts and lesson progress on the current device |
 | Testing | Vitest and Playwright | Verify execution rules, playback, keyboard interaction and complete user journeys |
 | Delivery | pnpm, GitHub feature branches and pull requests, GitHub Actions, Netlify preferred | Reproducible installs, review, automated checks and a public demo |

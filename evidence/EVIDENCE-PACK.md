@@ -98,8 +98,22 @@ The founder requested the existing Guruphoria branding and review before M3. Cod
 
 Capabilities used include source review, React and CSS authoring, browser automation, screenshot inspection, Git and GitHub Actions verification. Exact model identifier, effort, token usage and message timestamps were unavailable.
 
+## 28 December 2026 · Foundation tag and M3 (IST, UTC+05:30)
+
+The founder merged [PR #2](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/2) and requested the foundation tag and standalone Call Stack engine. Codex published the annotated [v0.1.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.1.0) and verified its remote target against [e774356](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/e7743569be4fe5244169c2e634c3c8c4f0b73039). The tag contains M1 and M2 only.
+
+| Stage | Evidence and outcome |
+|---|---|
+| Build | [6d1306c](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/6d1306c) parses and validates the synchronous subset, then captures stack frames, local values, return values, source ranges and console rows. Runs support cancellation and resource limits. |
+| Test | [9dbffd2](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/9dbffd2) verifies nested returns, deterministic replay, unsupported input, cancellation and limits. Expected inner return 4, outer return 8 and logged values 3 then 8. The trace matched those expectations. Native Chrome logged 3 then 8 for the same fixed fixture. |
+| Review | Type checking exposed broader parser types than the supported grammar. Added validation and reran checks. Plain JSON omitted undefined locals from size estimates. Added accounting and a regression test. [PR #3](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/3) awaits founder review. |
+| Document | [Engine contract](../docs/call-stack-engine.md) explains the subset, diagnostics, limits and verification steps. |
+| Automate | [Branch](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52334984522) and [PR](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52334994347) checks passed at 9dbffd2. Local formatting, lint, strict types, 37 Vitest cases, production build and eight Playwright checks passed. The two browser profiles use desktop Chrome, one with mobile emulation. |
+
+Capabilities used include version control, TypeScript authoring, parser integration, automated testing, documentation and CI verification. Exact model, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-M2 founder review and learner validation remain pending. M3 has not started. Ship requires a verified public release. No release tag or deployment was created.
+M3 founder review and learner validation remain pending. M4 has not started. The foundation tag alone does not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
