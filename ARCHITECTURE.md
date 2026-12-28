@@ -59,4 +59,8 @@ The [shared scoring module](src/features/prediction/scoring.ts) validates a comp
 
 Experiment uses the existing bounded interpreter. Only finished edits display the comparison with the authored output. Restore the original before predicting again so the question and code agree. Edited output cannot complete a guided lesson.
 
+### Async continuation ownership
+
+The [interpreter](src/labs/javascript/engine/simulate.ts) owns each suspended generator and lexical frame. The [scheduler](src/labs/javascript/engine/eventLoop.ts) orders its continuation alongside Promise handlers. Only names, IDs and snapshot data cross into the interface. Seeking reads recorded steps without running a continuation again. See [supported semantics](docs/call-stack-engine.md#async-functions).
+
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.
