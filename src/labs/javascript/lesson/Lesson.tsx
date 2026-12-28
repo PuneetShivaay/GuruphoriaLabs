@@ -38,6 +38,8 @@ type Props = {
   completed: boolean;
   content: LessonContent;
   topic: { slug: string; name: string };
+  initialStep: number;
+  onVisit: (visit: { id: string; step: number }) => void;
   onComplete: (id: string) => void;
 };
 function StatePanels({
@@ -120,6 +122,8 @@ export default function Lesson({
   language,
   title,
   completed,
+  initialStep,
+  onVisit,
   onComplete,
 }: Props) {
   const t = labels[language];
@@ -134,13 +138,17 @@ export default function Lesson({
   const workspace = useRef<HTMLElement>(null);
   const steps = result?.ok ? result.steps : [];
   const error = result && !result.ok ? result.error : undefined;
-  const player = usePlayback(steps.length);
+  const player = usePlayback(steps.length, initialStep);
   const { index, seek, play } = player;
   const step = steps[index];
 
   const finished = step?.event.key === content.completion;
   const original = source === example.source;
   const guided = original && example.required;
+  useEffect(() => {
+    if (step && guided && !completed && !finished)
+      onVisit({ id: content.id, step: index });
+  }, [step, guided, completed, finished, onVisit, content.id, index]);
   const line = nextLine(steps[index + 1]);
   const guide = step ? explain(step, language) : null;
 
