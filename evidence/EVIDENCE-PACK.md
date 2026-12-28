@@ -27,7 +27,18 @@ These entries summarize the founder’s requests and Codex’s responses in the 
 
 **Planning artifacts** — [README](../README.md), [challenge checklist](../HACKATHON.md), this log and the brief are collected in the initial planning commit with the two pre-existing [homepage](../design/homepage.png) and [lesson](../design/javascript-lab.png) concepts. The images retain their original placeholder branding. No new visuals or application code were created during this review.
 
-**Open decisions** — Confirm workshop attendance and the cutoff, validate the lesson with learners, agree on the first example and editing limits, and resolve the timer label discrepancy (`Timer` in the mockup and `Timeout` in the brief). The founder offered to provide a logo. The asset and tagline are pending.
+**Baseline** — [Initial planning commit](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/f1f8fa86993d37ff86186fa5063f27074b7c723c). The subsequent discussion resolved the logo and tagline.
+
+## 28 December 2026 · Requirements discussion (IST, UTC+05:30)
+
+| Stage | Conversation reference | Decision and evidence |
+|---|---|---|
+| Understand | Founder selected 1C, 2C, 3B, 4C, 5A and asked how guests resume learning. | Codex compared local progress, anonymous cloud access and registered accounts. The founder chose automatic local guest access with manual backup, classroom and independent use, constrained edits and both learning routes. |
+| Plan | Homepage sections 1–2 and branding option B | Confirmed the existing icon and two-blue wordmark, product tagline, optional walkthrough, featured experiment and personalized return visits. |
+| Plan | Explore Labs choices 1B, 2B, 3C, 4B, 5B, 6B, 7A, 8A and approval of progress recommendations | Recorded catalogue behaviour, shared progress across paths, completion rules, saved work, backup and teacher isolation in [requirements](../REQUIREMENTS.md). |
+| Plan | Founder selected JavaScript target B with A first for the challenge. | Codex separated the eight-topic product goal from the four-topic priority in the [brief](../PROJECT-BRIEF.md), [README](../README.md) and [challenge checklist](../HACKATHON.md). |
+
+Capabilities used include requirements analysis, Markdown editing and Git version control. This is a sanitized discussion summary. Exact message times, model, effort and token usage were unavailable. No implementation or learner testing occurred. Pending items include learner validation, the workshop cutoff, first lesson, timer label and editing limits.
 
 ## Remaining evidence
 

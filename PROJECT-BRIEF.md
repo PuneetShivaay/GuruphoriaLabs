@@ -4,11 +4,11 @@
 
 **Project brief · Planning only**
 
-The product name is final. The scope, tools and timeline below are proposals for the Build with Codex One-Month Challenge. Development has not started.
+The [product requirements](REQUIREMENTS.md) distinguish approved decisions from open questions. The stack and timeline remain proposals for the Build with Codex One-Month Challenge. Development has not started.
 
 ### Brand and product identity
 
-Use **GuruphoriaLabs** as one word in product copy and documentation. Follow the [live Guruphoria website](https://guruphoria.netlify.app/) and its [source styles](https://github.com/PuneetShivaay/Guruphoria/blob/5efc22a/src/app/globals.css). Preserve the existing blue palette, Poppins headings, Inter body text, theme behaviour and logo identity. The founder may supply a dedicated GuruphoriaLabs logo. The final asset and tagline remain open.
+Use the existing Guruphoria icon followed by **GuruphoriaLabs** as one word, with Guruphoria in primary blue and Labs in accent blue. Follow the [live Guruphoria website](https://guruphoria.netlify.app/) and its [source styles](https://github.com/PuneetShivaay/Guruphoria/blob/5efc22a/src/app/globals.css). Preserve Poppins headings, Inter body text and both themes. The product tagline is “See it. Experiment with it. Understand it.”
 
 The early mockups are interaction references only. They predate these decisions. Keep the parent website and this project independent.
 
@@ -54,7 +54,7 @@ Focus on one polished **JavaScript Lab**. These topics share an execution model 
 | Promises and microtasks | How settled Promise handlers enter the microtask queue and when it drains |
 | Async/await | Where a function suspends, what continues running and when execution resumes |
 
-**Stretch topics** — Closures, lexical scope and hoisting. Add these only after the core examples are accurate and the experience works in a real class.
+**Approved product target (B)** includes all four priority topics above (A) plus execution context, scope, hoisting and closures. Prioritize A for the hackathon. Expand to the remaining topics only after A is accurate, usable in class and tested, if the confirmed window permits. Keep outstanding topics on the product roadmap.
 
 ### Proposed simulation boundaries
 

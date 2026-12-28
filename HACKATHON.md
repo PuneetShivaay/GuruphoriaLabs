@@ -4,6 +4,8 @@
 
 Planning is underway. The workshop date, submission cutoff and accepted evidence format still need verification.
 
+The [approved curriculum](REQUIREMENTS.md) targets eight JavaScript topics. Prioritize call stack, event loop, Promises and async/await for the challenge. Validate a complete learner and teacher journey before expanding coverage. Record any deferred requirements and the reasons in the evidence pack.
+
 [Organizer](https://www.geeksforgeeks.org/build-with-codex) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform)
 
 Based on the form supplied by the participant. Workshop attendance date and exact cutoff are unconfirmed. Start and submit within one month of attendance. Verify dates before implementation.
