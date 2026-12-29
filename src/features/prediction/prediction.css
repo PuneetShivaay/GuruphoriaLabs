@@ -1,3 +1,27 @@
+.typed-lines,
+.typed-lines label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.typed-lines {
+  margin-block: 1rem;
+}
+.typed-lines input {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.5rem;
+  width: 12rem;
+  max-width: 100%;
+}
+.prediction > strong + button {
+  margin: 0.25rem 0.5rem;
+}
 .prediction,
 .comparison,
 .quiz-grid pre {

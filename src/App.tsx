@@ -1,14 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router";
-import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
-import {
-  copy,
-  lab,
-  lessonPath,
-  topics,
-  type Copy,
-  type Language,
-} from "./content";
+import { ArrowUpRight, BookOpen } from "lucide-react";
+import { copy, lab, topics, type Copy, type Language } from "./content";
 import { usePreferences } from "./preferences";
 
 import { Header, parent } from "./Header";
@@ -16,8 +9,7 @@ import { Predictions } from "./features/prediction/Prediction";
 import { useGuest, recordAttempt, changeGuest } from "./features/history/store";
 import { Progress } from "./features/history/Progress";
 import { Catalogue, Overview } from "./features/catalogue/Discovery";
-import { journey } from "./features/catalogue/catalogue";
-import { lessons } from "./labs/javascript/lesson/lessons";
+import { journey, published } from "./features/catalogue/catalogue";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
 type PageProps = {
   t: Copy;
@@ -40,19 +32,20 @@ function Topic({ t, language, completed }: PageProps) {
   const { topic, lesson } = useParams();
   const index = topics.findIndex((item) => item.slug === topic);
   const current = topics[index];
-  if (!current || (lesson && current.lesson !== lesson))
-    return <Missing t={t} />;
-  const available = lessons[current.slug];
+  const { hash } = useLocation();
+  const group = published.filter((p) => p.slug === topic);
+  const available = group.find((p) => p.lesson === lesson);
+  if (!current || (lesson && !available)) return <Missing t={t} />;
   if (available && lesson)
     return (
-      <Suspense fallback={<h1>{current.title[language]}</h1>}>
+      <Suspense fallback={<h1>{available.title[language]}</h1>}>
         <Lesson
-          key={available.id}
-          content={available}
-          topic={current}
-          title={current.title[language]}
+          key={available.content.id + (hash.startsWith("#share") ? hash : "")}
+          content={available.content}
+          topic={available}
+          title={available.title[language]}
           language={language}
-          completed={completed.includes(available.id)}
+          completed={completed.includes(available.content.id)}
         />
       </Suspense>
     );
@@ -73,23 +66,23 @@ function Topic({ t, language, completed }: PageProps) {
           {next && <Link to={lab + "/" + next.slug}>{t.next} →</Link>}
         </div>
       </div>
-      <section className="panel detail">
+      <section className="panel syllabus">
         <BookOpen />
-        <p className="label">{available ? t.guided : t.lesson}</p>
-        <h2>{current.title[language]}</h2>
-        {lesson ? (
-          <>
-            <p>{t.soon}</p>
-            <Link className="primary" to={lab}>
-              {t.path}
-            </Link>
-          </>
-        ) : (
-          <Link className="primary" to={lessonPath(current)}>
-            {available ? t.start : t.lesson}
-            <ArrowRight size={18} />
-          </Link>
-        )}
+        <h2>{language === "en" ? "Choose a lesson" : "Lesson chunein"}</h2>
+        <ol>
+          {group.map((p, i) => (
+            <li key={p.key}>
+              <Link to={p.url}>
+                <span className="number">0{i + 1}</span>
+                {p.title[language]}
+                <small>
+                  {completed.includes(p.content.id) ? "✓ · " : ""}
+                  {p.content.minutes} min
+                </small>
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
     </>
   );
@@ -123,7 +116,14 @@ export function App() {
   }, [language, theme, location]);
   return (
     <>
-      <a className="skip" href="#main">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
         {t.skip}
       </a>
       <Header key={location.key} t={t} prefs={prefs} update={update} />

@@ -19,6 +19,7 @@ const mark = z
   .refine((m) => m.example === null || !!exampleFor(m.lesson, m.example));
 const selection = z.array(z.string().max(256)).max(32);
 const answer = z.strictObject({
+  typed: z.boolean().optional(),
   id: example,
   selection,
   difference: z.int().min(-1).max(31),
@@ -27,7 +28,9 @@ function validAnswer(id: string, a: z.infer<typeof answer>) {
   const item = exampleFor(id, a.id);
   if (!item) return false;
   try {
-    return grade(questionFor(item), a.selection).difference === a.difference;
+    return (
+      grade(questionFor(item), a.selection, a.typed).difference === a.difference
+    );
   } catch {
     return false;
   }

@@ -31,7 +31,7 @@ test("featured trace plays, pauses and opens the original lesson without credit"
 });
 test("catalogue previews, tour and durable guided resume", async ({ page }) => {
   await page.goto("/labs");
-  await expect(page.getByText(/4 lessons · 21 min/)).toBeVisible();
+  await expect(page.getByText(/15 lessons · 77 min/)).toBeVisible();
   const previews = page.getByRole("article").filter({ hasText: "Coming soon" });
   await expect(previews).toHaveCount(2);
   await expect(previews.locator("a,button")).toHaveCount(0);

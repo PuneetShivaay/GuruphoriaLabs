@@ -1,0 +1,32 @@
+.lesson-path,
+.path-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.lesson-path {
+  margin: 0.75rem 0;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.path-links a,
+.lesson-path summary {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.lesson-path details[open] {
+  width: 100%;
+}
+.lesson-path input {
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.5rem;
+  width: 12rem;
+  max-width: 100%;
+}
