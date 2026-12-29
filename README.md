@@ -1,6 +1,6 @@
 # GuruphoriaLabs
 
-[Live demo](https://guruphorialabs.netlify.app/) · [Verified release candidate](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.9.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
+[Live demo](https://guruphorialabs.netlify.app/) · [Verified release](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
 
 Predict what JavaScript will print, follow each call and callback, then edit the code. Explore 15 lessons in English or Hinglish. Guests can resume in the same browser. Teachers can hide answers without changing learner history.
 
