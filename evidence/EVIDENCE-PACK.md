@@ -210,6 +210,8 @@ After merging [PR #9](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/9), t
 | Ship | Opened [PR #10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10) for founder review. v0.6.0 remains pending. |
 | Automate | Formatting, lint, TypeScript, 83 unit tests, production build and 46 desktop and emulated mobile Chrome cases passed locally. The [branch workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52422669567) and [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52422675219) passed at 499e43f. |
 
+The [branch run at e1d8998](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52422939725) missed focus on the first Tab while the [parallel PR run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52422944449) passed. The navigation test now waits for the skip link to mount before sending Tab. The focus assertion and timeout are unchanged. The local quality suite and all 18 repeated desktop and mobile platform cases passed. See [current PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10/checks).
+
 ### OBS rehearsal
 
 An isolated portable OBS Studio 32.1.2 scene loaded the local production bundle in a 1920 × 1080 Browser Source. A temporary browser harness advanced the Promise example to the end and reported no console rows or guidance before reveal, exactly one row containing Start after reveal, and Hinglish completion guidance after switching language. Document and viewport dimensions matched. No recording or stream was started. The temporary scene and portable copy were removed. This verifies the scripted presentation path. A live teaching session remains untested.
