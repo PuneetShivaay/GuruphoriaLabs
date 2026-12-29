@@ -4,16 +4,16 @@ Updated 29 December 2026, IST. Start here in a new conversation. Check the live 
 
 ## Where we stopped
 
-- M1–M9 are merged. [PR #10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10) merged at 0118f91, the verified target of [v0.6.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.6.0).
-- M10 Guest Learning History is on `feat/m10-guest-history` in [PR #11](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11). Await founder review. See [review steps](README.md#review-guest-history) and [evidence](evidence/EVIDENCE-PACK.md). M11 has not started.
-- If the PR remains open, address review feedback there. After approval, verified merge and authorization, tag the M10 merge v0.7.0 and verify its remote target. Branch from updated main for M11. Stop before M12 for review.
+- M1–M10 are merged. [PR #11](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11) merged at 76ccf01, the verified remote target of [v0.7.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.7.0).
+- M11 Curriculum and Sharing is on `feat/m11-curriculum-sharing` in [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12). Await founder review. See the [walkthrough](README.md#review-curriculum-and-sharing) and [evidence](evidence/EVIDENCE-PACK.md).
+- Address feedback on this branch. Only after approval, verified merge and authorization, tag the M11 merge v0.8.0 and verify its remote target. M12 has not started. Start from updated main when authorized and stop before M13.
 - If the founder has already merged or tagged, verify the remote and avoid duplicating work. Never move a published tag.
 
 ## Decisions to carry forward
 
 Use **GuruphoriaLabs** as one word, the existing Guruphoria icon, blue palette, Poppins headings and Inter body. Preserve desktop, touch, light, dark, English and Hinglish support. Leave the separate Guruphoria reference repository alone. Use [BRAND.md](BRAND.md) for the reusable identity and [requirements](REQUIREMENTS.md) for the approved journeys. Keep the existing design unless the founder requests a change.
 
-Guests start without sign-up. Both learning paths use the same lesson IDs. Four JavaScript lessons total 21 minutes. React and AI are informational. The catalogue derives duration and published counts from content. The approved expansion target is 15 total JavaScript lessons across the four priority topics. Guest history and submitted attempts use IndexedDB. Language and theme use localStorage. Playback resumes paused. An unsubmitted prediction selection is temporary. Required original examples grant completion once. Wrong answers, edited runs and optional practice never grant credit by themselves. Preserve the first attempt when retrying across routes.
+Guests start without sign-up. Both learning paths use the same lesson IDs. The 15 JavaScript lessons total an estimated 77 minutes. React and AI are informational. The catalogue derives duration and published counts from content. Guest history and submitted attempts use IndexedDB. Language and theme use localStorage. Playback resumes paused. An unsubmitted prediction selection is temporary. Required original examples grant completion once. Wrong answers, edited runs and optional practice never grant credit by themselves. Preserve the first attempt when retrying across routes.
 
 ## Code and verification
 
@@ -32,14 +32,21 @@ Local M9 checks passed with 83 unit tests and 46 Chrome desktop and emulated mob
 
 - Use the same origin and browser profile for resume checks. Wait for **Draft saved locally** before reloading. One automatic draft per lesson and example keeps code, mode, step, speed, version and submitted prediction. Named saves are independent. The homepage lists recent work and bookmarks.
 - Dexie stores a guest profile with a revision check. A stale tab or blocked IndexedDB switches to memory with a warning. Export unsynced work before reloading. Use disposable profiles for replacement and reset tests. Keep backup files private.
-- See the [merge policy](ARCHITECTURE.md#guest-backup-conflict-policy-m10). During curriculum expansion preserve existing lesson, example and question IDs and accepted answers. Version and migrate old data before renaming or removing them. The four current lessons each have one required example. Revisit the completion rule before authoring a lesson with multiple required examples.
+- See the [merge policy](ARCHITECTURE.md#guest-backup-conflict-policy-m10). During curriculum expansion preserve existing lesson, example and question IDs and accepted answers. Version and migrate old data before renaming or removing them. The 15 current lessons each have one required example. Revisit the completion rule before authoring a lesson with multiple required examples.
 - Local M10 checks passed with 87 unit tests and 56 desktop and emulated mobile Chrome cases. Mobile CI exposed a restore race. My Progress now displays settled data after the transaction finishes. All 20 repeated local recovery cases passed. Review [history tests](tests/history.spec.ts) before changing storage or introducing edited links. Links must never carry guest history.
 
-## Remaining work after M10
+## Curriculum and sharing handoff
+
+- The four original lessons retain their routes and history IDs. Additional bilingual units live in `src/labs/javascript/lesson/curriculum.ts`. The catalogue orders the path, with Zero-delay timers last in Event Loop. The teacher selector uses a unique lesson key.
+- Typed predictions use the same first-attempt score as selection. Old backups omit the optional typed flag. Preserve answer validation during imports.
+- Test links using [curriculum browser cases](tests/curriculum.spec.ts). Previews isolate predictions, completion and drafts. Verify real hosting and long-link handling in M12. Lessons link to Guruphoria’s verified [JavaScript Course](https://www.youtube.com/playlist?list=PLdQ4nlY2CkwXzTQIgraKSwNSa1i_xm0eO). Vite warns about the entry chunk exceeding 500 kB. Measure real load performance before deciding how to split it.
+
+- Local checks passed with 123 unit tests and 60 desktop and mobile browser cases. The final topic card adjustment passed pnpm check and 14 focused Chrome cases. Verify [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12/checks) on the current head before merging.
+
+## Remaining work after M11
 
 | Milestone | Next acceptance checks |
 |---|---|
-| M11 · Curriculum | Check the 3 + 4 + 4 + 4 lesson target, both paths, links and deferred prediction formats. |
 | M12 · Release verification | Check correctness, accessibility, performance, hosting, deep links, release revision and rollback. |
 | M13 · Submission | Verify challenge dates and rules, public access, clean setup, CI, evidence format, redaction, upload size and submission confirmation. |
 

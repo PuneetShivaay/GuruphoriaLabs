@@ -73,6 +73,16 @@ Experiment uses the existing bounded interpreter. Only finished edits display th
 
 The [interpreter](src/labs/javascript/engine/simulate.ts) owns each suspended generator and lexical frame. The [scheduler](src/labs/javascript/engine/eventLoop.ts) orders its continuation alongside Promise handlers. Only names, IDs and snapshot data cross into the interface. Seeking reads recorded steps without running a continuation again. See [supported semantics](docs/call-stack-engine.md#async-functions).
 
+### Curriculum, predictions and shared previews (M11)
+
+The [catalogue](src/features/catalogue/catalogue.ts) resolves a topic and lesson slug together. Path navigation, topic lists, guest records and the classroom selector reference the same published content. The four original routes and IDs remain stable. Each lesson awards completion on the finish event of its single required, unedited trace in a learner workspace.
+
+Typed predictions reuse the question ID and first-attempt history. A typed flag permits repeated or novel lines. Check the line count and 256-character limit, then compare trimmed lines in order. Guest imports recompute the first mismatch. Older records default to choice validation.
+
+An ordinary lesson URL resumes local work. The [share parser](src/labs/javascript/lesson/shareLink.ts) accepts a versioned, percent-encoded JSON fragment containing an example ID and optional source. Cap the fragment before decoding, reject extra fields and unknown examples, and enforce the engine source limit. Only successful edited traces enable copying. Fragments are visible to recipients and browser history. Never include guest data or credentials.
+
+A shared preview owns its workspace and prediction provider. The regular simulator validates syntax and the allowed subset before interpreting source. Errors preserve the incoming text for correction. Preview actions bypass draft reads, writes and completion. Returning to the clean route restores the learner workspace. Mixed teacher and shared links are rejected.
+
 ### Classroom isolation
 
 Entering Teacher Mode pauses playback and keeps the learner workspace mounted and hidden. A separate workspace owns its editor, trace, settings and [prediction history](src/features/prediction/Prediction.tsx). It receives no-op visit and completion callbacks. Direct classroom links resolve only published lessons and known example IDs. An unknown example falls back to the guided example. The class language is selected locally. Exiting an in-page demonstration restores the paused learner workspace.

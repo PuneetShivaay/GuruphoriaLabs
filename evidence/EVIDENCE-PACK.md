@@ -237,8 +237,29 @@ The initial [PR run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/run
 
 Codex used Git, TypeScript, React, IndexedDB, Playwright, screenshot review and GitHub Actions. Exact model identifier, effort, token counts and message timestamps were unavailable. No real guest backup or learner source was included.
 
+## M10 release and M11 Curriculum and Sharing · 29 December 2026 IST
+
+The founder confirmed merging [PR #11](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11) and requested the M10 tag, curriculum and sharing work, evidence and handoff. Verified the remote annotated [v0.7.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.7.0) resolves to [76ccf01](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/76ccf01). Started M11 from that merge.
+
+| Stage | Observed decision or result |
+|---|---|
+| Understand | Learners need an ordered path and direct topic access without losing their four existing lessons, drafts or scores. Sharing must protect the recipient’s work. |
+| Plan | Keep published IDs and example answers stable. Add 11 bilingual lessons, reuse the bounded interpreter and isolate incoming previews. Follow [BRAND.md](../BRAND.md). |
+| Build | [e51b1c5](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/e51b1c5) connects 3 Call Stack, 4 Event Loop, 4 Promises and 4 Async / Await lessons, estimated at 77 minutes. Both routes and Teacher Mode use the catalogue. Verified the official [JavaScript Course](https://www.youtube.com/playlist?list=PLdQ4nlY2CkwXzTQIgraKSwNSa1i_xm0eO) playlist title and link. |
+| Test | Content checks compared simulated output to each authored expectation and exercised both languages. [Browser tests](../tests/curriculum.spec.ts) exercised path and topic navigation, typed retries after reload, classroom switching, fresh-browser reproduction, unsupported code, malformed links and draft preservation. |
+| Review | Strict TypeScript caught a Windows module casing conflict. Renamed the parser to shareLink.ts. Reviewed Chrome at 1280 and 360 px. [2054bc3](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/2054bc3) corrected the mobile heading and wrapped duration. Rechecked visually and reran 14 affected Chrome cases successfully. |
+| Document | Updated [architecture](../ARCHITECTURE.md), [walkthrough](../README.md#review-curriculum-and-sharing), brief, challenge notes, roadmap and [handoff](../HANDOFF.md). |
+| Ship | Published [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12) for founder review. The v0.8.0 tag and M12 await approval and merge. |
+| Automate | Local pnpm check passed formatting, lint, strict types, 123 unit tests and the production build. All 60 desktop and emulated mobile Chrome cases passed. Vite warned about the 506.71 kB entry chunk. Review load performance in M12. The [implementation branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52429182291) passed. See [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12/checks). |
+
+**Typed predictions** shipped on the review branch alongside selection and ordering. First attempts and retries share a question ID. Imported answers are graded again.
+
+**Edited links** shipped separately from plain lesson and original example links. A successful run enables copying. Recipients can read the source, including through browser history. A preview has no learner persistence. Long links can be truncated in transit.
+
+Codex used Git, React, TypeScript, Vitest, Playwright, Chrome, GitHub Actions and public playlist metadata. Only synthetic examples were used for review. Session usage, exact model variant and effort were unavailable.
+
 ## Remaining evidence
 
-M10 founder review and learner validation remain pending. M11 has not started. Source tags alone do not establish a verified public deployment.
+M11 founder review and learner validation remain pending. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
