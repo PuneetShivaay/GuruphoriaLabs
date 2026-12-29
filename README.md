@@ -10,7 +10,15 @@ Free interactive lessons for technical learners and teachers. The first JavaScri
 
 1. At `/`, choose **Try Interactive Demo**, select each line in the order you expect and choose **Check prediction**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo records predictions without awarding lesson credit.
 2. Choose **Open full lesson**. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The example should reopen paused at the same step. The homepage also links to recent work and bookmarks.
-3. At `/labs`, check the four published JavaScript lessons (21 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. React and AI have no launch controls.
+3. At `/labs`, check the 15 published JavaScript lessons (77 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. React and AI have no launch controls.
+
+## Review curriculum and sharing
+
+1. Open `/labs/javascript`. Follow the path from Basic execution through Nested calls to Return order. Open Event Loop by topic and pick any lesson. Both routes use the same saved progress.
+2. In Nested calls choose **Predict** and **Type answer**. Enter Outer, Inner and Back on separate lines without quotes. Check the result, retry and reload after saving. Answer matching is case-sensitive and ignores surrounding whitespace.
+3. Under **Share**, copy a lesson link to open the recipient’s regular workspace. Copy an original example to preview that example independently of their draft.
+4. Edit an example to `console.log(42);`, run it and copy the edited link. Open it in a private window and step to the end. Check for 42. **Return to your lesson** leaves preview changes behind. Try a truncated link ending in `#share=%ZZ` and verify the recovery link.
+5. Only share synthetic examples. Edited links expose source to anyone who obtains the URL, including through browser history. Long links may be truncated by messaging apps. Keep backups private.
 
 ## Review guest history
 

@@ -29,14 +29,16 @@ test("keyboard and responsive navigation reach a reloadable lesson", async ({
   await expect(page.getByRole("main")).toBeFocused();
   await page.getByRole("link", { name: /JavaScript Lab/ }).click();
   await page.getByRole("link", { name: /Event Loop/ }).click();
-  await page.getByRole("link", { name: "Start lesson" }).click();
+  await page.getByRole("link", { name: /Zero-delay timers/ }).click();
   await expect(page).toHaveURL(/event-loop\/zero-delay-timers$/);
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Zero-delay timers" }),
   ).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole("link", { name: "Start lesson" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Zero-delay timers/ }),
+  ).toBeVisible();
 });
 test("theme and Hinglish persist across routes and reload", async ({
   page,

@@ -5,16 +5,31 @@ export type Question = {
   options: string[];
   why: Record<Language, string>;
 };
-export type Attempt = { id: string; selection: string[]; difference: number };
-export function grade(question: Question, selection: string[]): Attempt {
+export type Attempt = {
+  typed?: boolean | undefined;
+  id: string;
+  selection: string[];
+  difference: number;
+};
+export function grade(
+  question: Question,
+  selection: string[],
+  typed = false,
+): Attempt {
   const { answer, options, id } = question;
   if (
     selection.length !== answer.length ||
-    new Set(selection).size !== selection.length ||
-    selection.some((value) => !options.includes(value))
+    (typed
+      ? selection.some(
+          (value) =>
+            typeof value !== "string" || !value.trim() || value.length > 256,
+        )
+      : new Set(selection).size !== selection.length ||
+        selection.some((value) => !options.includes(value)))
   )
     throw new Error("Incomplete or invalid selection");
   return {
+    ...(typed ? { typed } : {}),
     id,
     selection: [...selection],
     difference: answer.findIndex((value, index) => value !== selection[index]),

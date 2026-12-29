@@ -58,6 +58,7 @@ export function Prediction({
   reveal: (show: boolean, attempt?: Attempt) => void;
 }) {
   const { record } = useContext(History)!;
+  const [typed, setTyped] = useState(previous?.typed ?? false);
   const [selection, setSelection] = useState<string[]>(
     previous?.selection ?? [],
   );
@@ -117,37 +118,86 @@ export function Prediction({
       ) : (
         <>
           <strong>
-            {order
+            {typed
               ? en
-                ? "Select each line in console order"
-                : "Console ke order mein har line chuno"
-              : en
-                ? "What will the console print?"
-                : "Console mein kya print hoga?"}
+                ? "Type each console line without quotes"
+                : "Har line bina quotes ke likho"
+              : order
+                ? en
+                  ? "Select each line in console order"
+                  : "Console ke order mein har line chuno"
+                : en
+                  ? "What will the console print?"
+                  : "Console mein kya print hoga?"}
           </strong>
-          <div className="choices">
-            {options.map((value) => {
-              const pos = selection.indexOf(value);
-              return (
-                <button
-                  key={value}
-                  aria-label={
-                    order && pos >= 0 ? `${pos + 1}. ${value}` : value
-                  }
-                  aria-pressed={pos >= 0}
-                  onClick={() => choose(value)}
-                >
-                  {order && pos >= 0 && <b>{pos + 1}</b>}
-                  {value}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            aria-pressed={typed}
+            onClick={() => {
+              setTyped(!typed);
+              setSelection([]);
+            }}
+          >
+            {typed
+              ? en
+                ? "Show choices"
+                : "Options dekho"
+              : en
+                ? "Type answer"
+                : "Jawab likho"}
+          </button>
+          {typed ? (
+            <div className="typed-lines">
+              {answer.map((_, i) => (
+                <label key={i}>
+                  Output {i + 1}
+                  <input
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={256}
+                    value={selection[i] ?? ""}
+                    onChange={(e) =>
+                      setSelection(
+                        answer.map((_, j) =>
+                          j === i ? e.target.value : (selection[j] ?? ""),
+                        ),
+                      )
+                    }
+                  />
+                </label>
+              ))}
+            </div>
+          ) : (
+            <div className="choices">
+              {options.map((value) => {
+                const pos = selection.indexOf(value);
+                return (
+                  <button
+                    key={value}
+                    aria-label={
+                      order && pos >= 0 ? `${pos + 1}. ${value}` : value
+                    }
+                    aria-pressed={pos >= 0}
+                    onClick={() => choose(value)}
+                  >
+                    {order && pos >= 0 && <b>{pos + 1}</b>}
+                    {value}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <button
             className="submit-answer"
-            disabled={selection.length !== answer.length}
+            disabled={
+              selection.length !== answer.length ||
+              selection.some((v) => !v.trim())
+            }
             onClick={() => {
-              const attempt = grade(question, selection);
+              const attempt = grade(
+                question,
+                typed ? selection.map((v) => v.trim()) : selection,
+                typed,
+              );
               record(lesson, attempt);
               setResult(attempt);
               reveal(true, attempt);

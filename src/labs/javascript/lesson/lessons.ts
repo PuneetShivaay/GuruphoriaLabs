@@ -1,3 +1,4 @@
+import { units } from "./curriculum";
 import { basic, type Example } from "./basic";
 export const timerSource = `console.log("Start");
 
@@ -29,6 +30,7 @@ export interface LessonContent {
   examples: readonly Example[];
 }
 export const lessons: Partial<Record<string, LessonContent>> = {
+  ...Object.fromEntries(units.map((u) => [u.lesson, u.content])),
   "async-await": {
     id: "js-async-functions",
     minutes: 6,

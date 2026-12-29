@@ -1,10 +1,26 @@
+import { units } from "../../labs/javascript/lesson/curriculum";
 import { topics, lessonPath, type Language } from "../../content";
 import { lessons } from "../../labs/javascript/lesson/lessons";
 
 export type Visit = { id: string; step: number };
 export const published = topics.flatMap((topic) => {
   const lesson = lessons[topic.slug];
-  return lesson ? [{ ...topic, content: lesson, url: lessonPath(topic) }] : [];
+  const first = lesson
+    ? [{ ...topic, key: topic.slug, content: lesson, url: lessonPath(topic) }]
+    : [];
+  const rest = units
+    .filter((u) => u.topic === topic.slug)
+    .map(({ lesson, title, content }) => ({
+      ...topic,
+      lesson,
+      title,
+      content,
+      key: lesson,
+      url: lessonPath({ ...topic, lesson }),
+    }));
+  return topic.slug === "event-loop"
+    ? [...rest, ...first]
+    : [...first, ...rest];
 });
 export const minutes = published.reduce(
   (sum, topic) => sum + topic.content.minutes,
@@ -14,7 +30,7 @@ export const minutes = published.reduce(
 // Change this slug to feature another published lesson's guided example.
 export const featuredSlug = "promises";
 export function featuredFor(slug: string) {
-  const topic = published.find((item) => item.slug === slug);
+  const topic = published.find((item) => item.key === slug);
   const example = topic?.content.examples.find((item) => item.required);
   if (!topic || !example)
     throw new Error("Choose a published lesson with a guided example.");

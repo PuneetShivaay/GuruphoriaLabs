@@ -9,6 +9,8 @@ import {
   lessonVersion,
   type Draft,
 } from "../../../features/history/model";
+import { Sharing } from "./Sharing";
+import { readShare } from "./shareLink";
 import { LessonActions } from "../../../features/history/Progress";
 import type { Attempt } from "../../../features/prediction/scoring";
 import { Controls } from "../../../features/playback/Controls";
@@ -59,7 +61,7 @@ type Props = {
   title: string;
   completed: boolean;
   content: LessonContent;
-  topic: { slug: string; name: string };
+  topic: { key: string; slug: string; name: string };
 };
 function StatePanels({
   step,
@@ -160,7 +162,7 @@ export default function Lesson(props: Props) {
   const params = new URLSearchParams(location.search);
   const direct = params.has("teach");
   const [teaching, setTeaching] = useState(direct);
-  const [slug, setSlug] = useState(props.topic.slug);
+  const [slug, setSlug] = useState(props.topic.key);
   const [language, setLanguage] = useState<Language>(
     direct && params.get("lang") === "hi-Latn"
       ? "hi-Latn"
@@ -169,9 +171,9 @@ export default function Lesson(props: Props) {
         : props.language,
   );
   const [scale, setScale] = useState(100);
-  const lesson = published.find((topic) => topic.slug === slug)!;
+  const lesson = published.find((topic) => topic.key === slug)!;
   const choice =
-    slug === props.topic.slug
+    slug === props.topic.key
       ? Math.max(
           0,
           lesson.content.examples.findIndex(
@@ -179,6 +181,29 @@ export default function Lesson(props: Props) {
           ),
         )
       : 0;
+  if (location.hash.startsWith("#share")) {
+    const shared = direct ? undefined : readShare(location.hash, props.content);
+    const en = props.language === "en";
+    return (
+      <Predictions>
+        <div className="lesson-path">
+          <span role={shared ? undefined : "alert"}>
+            {shared
+              ? en
+                ? "Shared preview · Changes stay here and won’t replace your draft."
+                : "Shared preview · Aapka draft nahi badlega."
+              : en
+                ? "Invalid shared link. Ask for a new link."
+                : "Link sahi nahi hai. Naya link maango."}
+          </span>
+          <Link to={location.pathname}>
+            {en ? "Return to your lesson" : "Lesson par waapas jao"}
+          </Link>
+        </div>
+        {shared && <Workspace {...props} completed={false} shared={shared} />}
+      </Predictions>
+    );
+  }
   function exit() {
     setTeaching(false);
     if (direct) void navigate(location.pathname, { replace: true });
@@ -192,7 +217,7 @@ export default function Lesson(props: Props) {
             inactive={teaching}
             enter={() => {
               setLanguage(props.language);
-              setSlug(props.topic.slug);
+              setSlug(props.topic.key);
               setTeaching(true);
             }}
           />
@@ -231,21 +256,25 @@ function Workspace({
   title,
   completed,
   enter,
+  shared,
   classroom,
   inactive = false,
 }: Props & {
   enter?: () => void;
+  shared?: { choice: number; source: string };
   classroom?: ClassSession;
   inactive?: boolean;
 }) {
   const t = labels[language];
   const { history } = useGuest();
+  const isolated = !!classroom || !!shared;
   const [resumed] = useState(() =>
-    classroom ? undefined : history.drafts.find((d) => d.lesson === content.id),
+    isolated ? undefined : history.drafts.find((d) => d.lesson === content.id),
   );
   const [choice, setChoice] = useState(
     () =>
       classroom?.choice ??
+      shared?.choice ??
       Math.max(
         0,
         content.examples.findIndex((e) => e.id === resumed?.example),
@@ -254,7 +283,7 @@ function Workspace({
   const example = content.examples[choice]!;
   const [stale, setStale] = useState(!!resumed && !compatible(resumed));
   const [seed, setSeed] = useState({
-    code: resumed?.source ?? example.source,
+    code: shared?.source ?? resumed?.source ?? example.source,
     manual: stale,
   });
   const [mode, setMode] = useState<Draft["mode"]>(
@@ -309,7 +338,7 @@ function Workspace({
   const lesson = content.id;
   const exampleId = example.id;
   useEffect(() => {
-    if (presenting || busy || stale) return;
+    if (isolated || busy || stale) return;
     storeDraft({
       lesson,
       example: exampleId,
@@ -323,7 +352,7 @@ function Workspace({
       at: Date.now(),
     });
   }, [
-    presenting,
+    isolated,
     busy,
     stale,
     lesson,
@@ -373,9 +402,9 @@ function Workspace({
     };
   }, [prepare, seed]);
   useEffect(() => {
-    if (!presenting && !inactive && finished && guided && !stale)
+    if (!isolated && !inactive && finished && guided && !stale)
       complete(lesson);
-  }, [presenting, inactive, finished, guided, lesson, stale]);
+  }, [isolated, inactive, finished, guided, lesson, stale]);
   useEffect(() => {
     const change = () =>
       setFullscreen(!!document.fullscreenElement?.contains(workspace.current));
@@ -386,13 +415,13 @@ function Workspace({
   function resetCode(id: number) {
     if (
       !original &&
-      (classroom || choice === id) &&
+      (isolated || choice === id) &&
       !window.confirm(choice === id ? t.discard : t.switch)
     )
       return;
     const next = content.examples[id]!;
     const prior =
-      classroom || choice === id
+      isolated || choice === id
         ? undefined
         : history.drafts.find(
             (d) => d.lesson === lesson && d.example === next.id,
@@ -506,15 +535,15 @@ function Workspace({
           {classroom && (
             <select
               aria-label={en ? "Class topic" : "Class ka topic"}
-              value={topic.slug}
+              value={topic.key}
               onChange={(e) => {
                 if (original || window.confirm(t.switch))
                   classroom.select(e.target.value);
               }}
             >
               {published.map((item) => (
-                <option key={item.slug} value={item.slug}>
-                  {item.name}
+                <option key={item.key} value={item.key}>
+                  {item.name} · {item.title[language]}
                 </option>
               ))}
             </select>
@@ -549,7 +578,7 @@ function Workspace({
           )}
         </div>
       </div>
-      {!presenting && (
+      {!isolated && (
         <LessonActions
           key={example.id}
           language={language}
@@ -557,6 +586,16 @@ function Workspace({
           example={example.id}
           busy={busy}
           stale={stale}
+        />
+      )}
+      {!isolated && (
+        <Sharing
+          key={example.id + revision + String(!!result)}
+          en={en}
+          id={lesson}
+          example={example.id}
+          edited={original ? undefined : source}
+          valid={!!result?.ok && !busy && !!source.trim()}
         />
       )}
       {stale && (
@@ -693,15 +732,13 @@ function Workspace({
                 ) : guide ? (
                   <>
                     <strong>
-                      {finished && guided && !presenting
-                        ? t.complete
-                        : guide[0]}
+                      {finished && guided && !isolated ? t.complete : guide[0]}
                     </strong>
                     <p>
                       {step?.event.key === "start" && original
                         ? content.goal[language]
                         : guide[1]}{" "}
-                      {finished && !guided && !completed && !presenting
+                      {finished && !guided && !completed && !isolated
                         ? t.finish
                         : ""}
                     </p>

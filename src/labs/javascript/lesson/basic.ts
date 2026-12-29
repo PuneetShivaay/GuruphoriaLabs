@@ -8,6 +8,7 @@ export interface Example {
   source: string;
   expected: Value[][];
   required: boolean;
+  why?: Localized;
 }
 export const basic = {
   id: "js-call-stack-basic-execution",

@@ -5,6 +5,12 @@ import { grade, scores } from "./scoring";
 const examples = Object.values(lessons).flatMap(
   (lesson) => lesson?.examples ?? [],
 );
+test("typed lines preserve repetitions and reject blank or oversized answers", () => {
+  const q = questionFor(examples.find((e) => e.id === "nested-calls")!);
+  expect(grade(q, ["Outer", "Outer", "Back"], true).difference).toBe(1);
+  for (const bad of [" ", "x".repeat(257)])
+    expect(() => grade(q, ["Outer", bad, "Back"], true)).toThrow();
+});
 test.each(examples)(
   "$id offers a solvable choice or ordering question",
   (example) => {

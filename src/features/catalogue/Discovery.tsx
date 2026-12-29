@@ -59,7 +59,7 @@ export function Catalogue({
             </small>
             <p>{t.js}</p>
             <div className="tags">
-              {published.map((item) => (
+              {topics.map((item) => (
                 <span key={item.slug}>{item.name}</span>
               ))}
             </div>
@@ -142,7 +142,7 @@ export function Overview({
           {progress.done
             ? t.revisitLesson
             : progress.started
-              ? t.active + " · " + progress.next.name
+              ? t.active + " · " + progress.next.title[language]
               : t.startLesson}
           <ArrowRight size={17} />
         </Link>
@@ -165,9 +165,10 @@ export function Overview({
         </div>
         <ol>
           {topics.map(({ icon: Icon, name, slug }, i) => {
-            const lesson = published.find(
-              (item) => item.slug === slug,
-            )?.content;
+            const group = published.filter((p) => p.slug === slug);
+            const done = group.filter((p) =>
+              completed.includes(p.content.id),
+            ).length;
             return (
               <li key={slug}>
                 <Link to={lab + "/" + slug}>
@@ -177,15 +178,12 @@ export function Overview({
                   </span>
                   {name}
                   <small>
-                    {lesson ? (
-                      completed.includes(lesson.id) ? (
-                        <CheckCircle2 aria-label={t.finished} size={18} />
-                      ) : (
-                        lesson.minutes + " min"
-                      )
+                    {done === group.length ? (
+                      <CheckCircle2 aria-label={t.finished} size={18} />
                     ) : (
-                      t.preview
-                    )}
+                      done + "/" + group.length
+                    )}{" "}
+                    · {group.reduce((sum, p) => sum + p.content.minutes, 0)} min
                   </small>
                   <ChevronRight size={16} />
                 </Link>

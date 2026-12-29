@@ -43,7 +43,9 @@ export function questionFor(example: Example): Question {
       : example.id === "greeting"
         ? ["Hello, name!", "Hello, Asha", "Hello, Asha!"]
         : [...answer].sort();
-  const hint = hints[example.id];
+  const hint = example.why
+    ? ([example.why.en, example.why["hi-Latn"]] as const)
+    : hints[example.id];
   if (!hint) throw new Error("Missing prediction explanation");
   return {
     id: example.id,
