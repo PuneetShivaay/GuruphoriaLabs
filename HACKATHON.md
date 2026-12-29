@@ -2,7 +2,7 @@
 
 [Public repository](https://github.com/PuneetShivaay/GuruphoriaLabs) · [Lifecycle evidence](evidence/EVIDENCE-PACK.md)
 
-The [v0.5.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.5.0) covers M1 through M8. [M9](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10) is in review. Follow the [Teacher Mode walkthrough](README.md#review-teacher-mode), [async lesson](README.md#review-async-functions) and [practice walkthrough](README.md#review-predict-and-experiment). The workshop date, submission cutoff and accepted evidence format still need verification.
+The [v0.6.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.6.0) covers M1 through M9. [M10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11) is in review. Use a disposable profile for the [guest history walkthrough](README.md#review-guest-history). Keep real backup files out of the evidence pack. Follow the [Teacher Mode walkthrough](README.md#review-teacher-mode), [async lesson](README.md#review-async-functions) and [practice walkthrough](README.md#review-predict-and-experiment). The workshop date, submission cutoff and accepted evidence format still need verification.
 
 Use the [architecture record](ARCHITECTURE.md) and [roadmap](ROADMAP.md) to track delivery. Capture a reviewed feature pull request, a successful automated run and a verified release when available.
 

@@ -9,8 +9,18 @@ Free interactive lessons for technical learners and teachers. The first JavaScri
 ## Review the homepage and catalogue
 
 1. At `/`, choose **Try Interactive Demo**, select each line in the order you expect and choose **Check prediction**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo records predictions without awarding lesson credit.
-2. Choose **Open full lesson** to work with the original example. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The guided example should reopen paused at the same step. Reloading clears progress. Edited code and optional examples do not resume.
+2. Choose **Open full lesson**. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The example should reopen paused at the same step. The homepage also links to recent work and bookmarks.
 3. At `/labs`, check the four published JavaScript lessons (21 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. React and AI have no launch controls.
+
+## Review guest history
+
+Use the same site, port and browser profile throughout the walkthrough. No login is required. Private windows, clearing site data and storage restrictions can remove guest work. There is no automatic sync.
+
+1. Open Call Stack, select Return values and edit the code. Run, pause and choose a speed. Bookmark the lesson and the example. Wait for **Draft saved locally** and refresh. Verify the selected example, code, mode, speed and paused position.
+2. Choose **Save experiment**, enter a name, then edit again. The automatic draft changes independently. In **My Progress**, reopen or rename the saved copy. Confirm before replacing a different draft or deleting a save.
+3. Complete an original guided example and try Predict twice. Check that completion counts once and the first attempt stays separate. Enter Teacher Mode, demonstrate another example and exit. Reload and verify that learner work and scores are intact.
+4. In **My Progress**, export a JSON backup and keep it private. It includes code and prediction history. Preview the file before importing. Merge retains local drafts, matching records and preferences. Replace requires confirmation. Invalid or unsupported files leave current work untouched.
+5. Use a disposable browser profile for reset checks. Lesson, lab and all-progress resets keep named experiments and bookmarks. **Clear all data** also clears those copies and resets preferences. If another tab saves first, export unsynced work before reloading the older tab.
 
 ## Review Teacher Mode
 
@@ -43,7 +53,7 @@ To change the demo, set `featuredSlug` in [catalogue.ts](src/features/catalogue/
 2. In the Call Stack lesson, choose **Predict**. Select one greeting and submit. Step through the trace even if your answer was wrong. Retry to hide the trace again.
 3. Choose **Experiment**, change Asha to Mira and run to the end. Compare the original and edited greetings. Try an unsupported call and check that the editor keeps your code. **Restore code** requires confirmation before discarding changes.
 
-The same example shares a score across pages. Refresh clears attempts and lesson progress. Leaving a lesson loses unsaved edits. Drafts and named saves are scheduled for M10.
+The same example shares a score across pages. Submitted predictions, attempts and lesson progress stay in this browser when storage is available.
 
 ## Try the Call Stack lesson
 
@@ -57,7 +67,7 @@ Change Asha in the editor and choose Run. Reset rewinds the current code. Restor
 2. Open `/labs/javascript/promises/resolution`. At step 13 the script has finished. The task queue holds T1 and the microtask queue holds the reaction from P1 to P2. Step through to see Start → End → Promise → Timer. Rewind to inspect both queues again.
 3. Choose Two timers in the first lesson to see virtual time jump to 100 and 500 ms. Choose Chaining values in the second to follow 3 → 4 → 8. See the [simulation boundaries](docs/call-stack-engine.md#event-loop-and-promises) before editing.
 
-Reaching the final step of the unmodified guided example marks this lesson complete for the current app visit, including navigation to My Progress. Refresh clears completion. Leaving the lesson discards drafts. Theme and language preferences use local browser storage when available.
+Reaching the final step of the unmodified guided example marks this lesson complete. My Progress lists completion and drafts. Theme and language preferences use local browser storage when available.
 
 ## Local setup
 
