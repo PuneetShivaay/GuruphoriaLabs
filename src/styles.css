@@ -111,18 +111,14 @@ header {
 nav,
 .tools,
 .language,
-footer .wrap,
 .panelHead,
 .catalogue,
 .siblings {
   display: flex;
   align-items: center;
 }
-.bar,
-footer .wrap {
-  justify-content: space-between;
-}
 .bar {
+  justify-content: space-between;
   height: 80px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -403,13 +399,37 @@ li a > svg,
 }
 footer {
   border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 75%, var(--soft));
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-footer .wrap {
-  padding: 22px 0;
-  gap: 14px;
-  flex-wrap: wrap;
+.footer-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 0;
+}
+.footer-strip > :last-child {
+  text-align: right;
+}
+.footer-strip a {
+  vertical-align: bottom;
+  color: var(--ink);
+}
+@media (max-width: 1000px) {
+  .footer-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 0;
+  }
+  .footer-strip,
+  .footer-strip > :last-child {
+    text-align: center;
+  }
 }
 footer a:hover,
 .crumb:hover,
@@ -513,9 +533,6 @@ h2 a:hover {
   }
   option {
     color: var(--ink);
-  }
-  footer .wrap {
-    font-size: 0.77rem;
   }
 }
 @media (max-width: 355px) {
