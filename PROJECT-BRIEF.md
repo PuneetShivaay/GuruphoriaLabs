@@ -4,11 +4,11 @@
 
 **Project brief · Milestone 8**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Predict and Experiment are merged. The fourth JavaScript lesson, Async functions, is in review. See the [development handoff](HANDOFF.md).
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. Predict and Experiment are merged. The fourth JavaScript lesson, Async functions, is merged. See the [development handoff](HANDOFF.md).
 
 ### Brand and product identity
 
-Use the existing Guruphoria icon followed by **GuruphoriaLabs** as one word, with Guruphoria in primary blue and Labs in accent blue. Follow the [live Guruphoria website](https://guruphoria.netlify.app/) and its [source styles](https://github.com/PuneetShivaay/Guruphoria/blob/5efc22a/src/app/globals.css). Preserve Poppins headings, Inter body text and both themes. The product tagline is “See it. Experiment with it. Understand it.”
+Follow [BRAND.md](BRAND.md) for cross-project identity. Use the existing Guruphoria icon followed by **GuruphoriaLabs** as one word, with Guruphoria in primary blue and Labs in accent blue. Follow the [live Guruphoria website](https://guruphoria.netlify.app/) and its [source styles](https://github.com/PuneetShivaay/Guruphoria/blob/5efc22a/src/app/globals.css). Preserve Poppins headings, Inter body text and both themes. The product tagline is “See it. Experiment with it. Understand it.”
 
 The early mockups are interaction references only. They predate these decisions. Keep the parent website and this project independent.
 

@@ -191,8 +191,12 @@ The founder asked to advance one milestone and document enough context to resume
 
 Codex used Git, TypeScript and React, Chrome comparisons, Playwright and GitHub Actions. Exact model identifier, reasoning effort, token use and message timestamps were unavailable.
 
+## 29 December 2026 · M8 merge and brand reference (IST, UTC+05:30)
+
+Verified [PR #8](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8) merged at 13cfbdd. The [branch](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52349688732) and [PR](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52349701045) checks passed at 7c819c6. The founder supplied the Guruphoria palette, type weights, logo guidance and voice for reuse across projects. Codex consolidated these in [BRAND.md](../BRAND.md) with a reusable CSS example. Dark overrides reflect the existing app. No runtime styling was changed.
+
 ## Remaining evidence
 
-M8 founder review and learner validation remain pending. M9 has not started. Source tags alone do not establish a verified public deployment.
+Learner validation remains pending. M9 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
