@@ -1,5 +1,7 @@
 # GuruphoriaLabs
 
+[Guruphoria brand guide](BRAND.md) · Reusable colours, typography, logo, voice and CSS variables.
+
 Returning to this project? Start with the [development handoff](HANDOFF.md) for current work, approved decisions and the next review gate.
 
 Free interactive lessons for technical learners and teachers. The first JavaScript lesson connects the [Call Stack simulator](docs/call-stack-engine.md) to an editable example with bilingual guidance.
