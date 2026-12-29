@@ -11,7 +11,7 @@ export function BackupTools({
   update: (p: Backup["preferences"], clear?: boolean) => void;
   resetAll: () => void;
 }) {
-  const { history, temporary } = useGuest();
+  const { settled: history, temporary, pending } = useGuest();
   const [preview, setPreview] = useState<Backup>();
   const [notice, setNotice] = useState("");
   const en = prefs.language === "en";
@@ -83,7 +83,7 @@ export function BackupTools({
           : "Backup mein personal code, attempts, bookmarks, saves aur settings hain. File private rakho."}
       </p>
       <div className="save-form">
-        <button onClick={download}>
+        <button disabled={pending} onClick={download}>
           {en ? "Export backup" : "Backup download karo"}
         </button>
         <label>
@@ -99,7 +99,16 @@ export function BackupTools({
           />
         </label>
       </div>
-      {notice && <p role="status">{notice}</p>}
+      {pending ? (
+        <p role="status">{en ? "Saving changes…" : "Save ho raha hai…"}</p>
+      ) : (
+        notice && (
+          <p role="status">
+            {temporary ? (en ? "Session only. " : "Sirf session mein. ") : ""}
+            {notice}
+          </p>
+        )
+      )}
       {preview && incoming && (
         <div className="preview-backup">
           <h3>
@@ -119,10 +128,10 @@ export function BackupTools({
               : "draft conflicts. Merge mein local drafts, settings aur matching IDs rahenge. Naye saves aur attempts judenge. Replace se local data hatega."}
           </p>
           <div className="save-form">
-            <button onClick={() => apply(false)}>
+            <button disabled={pending} onClick={() => apply(false)}>
               {en ? "Merge" : "Merge karo"}
             </button>
-            <button onClick={() => apply(true)}>
+            <button disabled={pending} onClick={() => apply(true)}>
               {en ? "Replace" : "Replace karo"}
             </button>
             <button onClick={() => setPreview(undefined)}>Cancel</button>
@@ -130,11 +139,11 @@ export function BackupTools({
         </div>
       )}
       <div className="save-form destructive">
-        <button onClick={resetAll}>
+        <button disabled={pending} onClick={resetAll}>
           {en ? "Reset all progress" : "Progress reset karo"}
         </button>
         <button
-          disabled={temporary}
+          disabled={temporary || pending}
           onClick={() => {
             if (
               confirm(

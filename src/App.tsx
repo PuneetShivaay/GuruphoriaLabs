@@ -96,7 +96,7 @@ function Topic({ t, language, completed }: PageProps) {
 }
 
 export function App() {
-  const { history, temporary: memory, full } = useGuest();
+  const { history, settled, temporary: memory, full } = useGuest();
   const { completed, tour } = history;
   const latest = history.drafts[0];
   const last = latest ? { id: latest.lesson, step: latest.step } : undefined;
@@ -143,7 +143,13 @@ export function App() {
         </p>
       )}
       <Predictions
-        learner={{ attempts: history.attempts, record: recordAttempt }}
+        learner={{
+          attempts:
+            location.pathname === "/progress"
+              ? settled.attempts
+              : history.attempts,
+          record: recordAttempt,
+        }}
       >
         <main tabIndex={-1} id="main" ref={main}>
           <div className="wrap layout">

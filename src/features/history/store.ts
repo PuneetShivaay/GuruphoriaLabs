@@ -20,6 +20,7 @@ const id = "guest";
 let revision = 0;
 let snapshot = {
   history: empty(),
+  settled: empty(),
   temporary: false,
   pending: false,
   full: false,
@@ -43,7 +44,8 @@ export async function loadGuest() {
     const row = await profiles.get(id);
     if (row) {
       revision = row.revision;
-      publish({ history: historySchema.parse(row.history) });
+      const history = historySchema.parse(row.history);
+      publish({ history, settled: history });
     }
   } catch {
     publish({ temporary: true });
@@ -51,7 +53,6 @@ export async function loadGuest() {
 }
 // Coalesce edits while an IndexedDB transaction is running. Never overwrite a newer tab.
 async function flush() {
-  publish({ pending: true });
   try {
     let written: History;
     do {
@@ -67,7 +68,8 @@ async function flush() {
   } catch {
     publish({ temporary: true });
   } finally {
-    publish({ pending: false });
+    // Progress and backup confirmation must never advertise a pending write.
+    publish({ pending: false, settled: snapshot.history });
   }
 }
 export function changeGuest(update: (h: History) => History) {
@@ -77,8 +79,14 @@ export function changeGuest(update: (h: History) => History) {
     publish({ full: true });
     return false;
   }
-  publish({ history: next, full: false });
-  if (!snapshot.pending && !snapshot.temporary) void flush();
+  const start = !snapshot.pending && !snapshot.temporary;
+  publish({
+    history: next,
+    full: false,
+    pending: !snapshot.temporary,
+    ...(snapshot.temporary ? { settled: next } : {}),
+  });
+  if (start) void flush();
   return true;
 }
 export function recordAttempt(lesson: string, attempt: Attempt) {

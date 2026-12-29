@@ -255,7 +255,7 @@ type Props = {
   update: (prefs: Backup["preferences"], clear?: boolean) => void;
 };
 export function Progress({ prefs, update }: Props) {
-  const { history: h } = useGuest();
+  const { settled: h, pending } = useGuest();
   const [editing, setEditing] = useState("");
   const language = prefs.language,
     en = language === "en",
@@ -271,7 +271,7 @@ export function Progress({ prefs, update }: Props) {
       changeGuest((old) => reset(old, ids));
   }
   return (
-    <div className="guest progress-page">
+    <div className="guest progress-page" aria-busy={pending}>
       <div>
         <p className="label">
           {en ? "Guest · This browser" : "Guest · Isi browser mein"}
