@@ -159,6 +159,7 @@ export function Demo({ language }: { language: Language }) {
         </div>
         {!error && (
           <Prediction
+            lesson={topic.content.id}
             question={questionFor(example)}
             language={language}
             reveal={(show) => {

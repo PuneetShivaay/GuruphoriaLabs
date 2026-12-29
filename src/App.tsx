@@ -1,18 +1,6 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  ChartNoAxesColumn,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import {
   copy,
   lab,
@@ -24,18 +12,17 @@ import {
 import { usePreferences } from "./preferences";
 
 import { Header, parent } from "./Header";
-import { Predictions, Score } from "./features/prediction/Prediction";
+import { Predictions } from "./features/prediction/Prediction";
+import { useGuest, recordAttempt, changeGuest } from "./features/history/store";
+import { Progress } from "./features/history/Progress";
 import { Catalogue, Overview } from "./features/catalogue/Discovery";
-import { journey, type Visit } from "./features/catalogue/catalogue";
+import { journey } from "./features/catalogue/catalogue";
 import { lessons } from "./labs/javascript/lesson/lessons";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
 type PageProps = {
-  last: Visit | undefined;
-  onVisit: (visit: Visit) => void;
   t: Copy;
   language: Language;
   completed: string[];
-  onComplete: (id: string) => void;
 };
 
 function Missing({ t }: { t: Copy }) {
@@ -49,14 +36,7 @@ function Missing({ t }: { t: Copy }) {
   );
 }
 
-function Topic({
-  t,
-  language,
-  completed,
-  onComplete,
-  last,
-  onVisit,
-}: PageProps) {
+function Topic({ t, language, completed }: PageProps) {
   const { topic, lesson } = useParams();
   const index = topics.findIndex((item) => item.slug === topic);
   const current = topics[index];
@@ -68,18 +48,11 @@ function Topic({
       <Suspense fallback={<h1>{current.title[language]}</h1>}>
         <Lesson
           key={available.id}
-          onVisit={onVisit}
-          initialStep={
-            last?.id === available.id && !completed.includes(available.id)
-              ? last.step
-              : 0
-          }
           content={available}
           topic={current}
           title={current.title[language]}
           language={language}
           completed={completed.includes(available.id)}
-          onComplete={onComplete}
         />
       </Suspense>
     );
@@ -123,17 +96,14 @@ function Topic({
 }
 
 export function App() {
-  const [completed, setCompleted] = useState<string[]>([]);
-  const onComplete = useCallback(
-    (id: string) =>
-      setCompleted((ids) => (ids.includes(id) ? ids : [...ids, id])),
-    [],
-  );
+  const { history, temporary: memory, full } = useGuest();
+  const { completed, tour } = history;
+  const latest = history.drafts[0];
+  const last = latest ? { id: latest.lesson, step: latest.step } : undefined;
+  const setTour = (open: boolean) => changeGuest((h) => ({ ...h, tour: open }));
   const { prefs, update, temporary } = usePreferences();
   const { language, theme } = prefs;
   const t = copy[language];
-  const [last, setLast] = useState<Visit>();
-  const [tour, setTour] = useState(true);
   const discovery = { language, progress: journey(completed, last), completed };
   const location = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -158,7 +128,23 @@ export function App() {
       </a>
       <Header key={location.key} t={t} prefs={prefs} update={update} />
       {temporary && <p role="status">{t.storage}</p>}
-      <Predictions>
+      {full && (
+        <p className="guest-warning" role="alert">
+          {language === "en"
+            ? "History limit reached. The last change was not saved. Shorten the code or export and free space in My Progress."
+            : "History bhar gayi. Badlaav save nahi hua. Code chhota karo ya backup lekar jagah banao."}
+        </p>
+      )}
+      {memory && (
+        <p className="guest-warning" role="alert">
+          {language === "en"
+            ? "History is in memory only. Storage is unavailable or another tab changed it. Export your work before reloading."
+            : "History sirf memory mein hai. Storage unavailable hai ya doosre tab mein changes hue. Reload se pehle backup lo."}
+        </p>
+      )}
+      <Predictions
+        learner={{ attempts: history.attempts, record: recordAttempt }}
+      >
         <main tabIndex={-1} id="main" ref={main}>
           <div className="wrap layout">
             <Routes>
@@ -173,48 +159,12 @@ export function App() {
               <Route
                 path={lab + "/:topic/:lesson?"}
                 element={
-                  <Topic
-                    t={t}
-                    language={language}
-                    completed={completed}
-                    last={last}
-                    onVisit={setLast}
-                    onComplete={onComplete}
-                  />
+                  <Topic t={t} language={language} completed={completed} />
                 }
               />
               <Route
                 path="/progress"
-                element={
-                  <>
-                    <div>
-                      <h1>{t.progress}</h1>
-                      <p className="lead">{t.local}</p>
-                    </div>
-                    <section className="panel detail">
-                      <ChartNoAxesColumn />
-                      <Score language={language} />
-                      {completed.length ? (
-                        topics
-                          .filter((topic) =>
-                            completed.includes(lessons[topic.slug]?.id ?? ""),
-                          )
-                          .map((topic) => (
-                            <h2 key={topic.slug}>
-                              {topic.title[language]}{" "}
-                              {language === "en" ? "completed" : "poora hua"}
-                            </h2>
-                          ))
-                      ) : (
-                        <h2>{t.empty}</h2>
-                      )}
-                      <Link className="primary" to="/labs">
-                        {t.labs}
-                        <ArrowRight size={18} />
-                      </Link>
-                    </section>
-                  </>
-                }
+                element={<Progress prefs={prefs} update={update} />}
               />
               <Route path="*" element={<Missing t={t} />} />
             </Routes>

@@ -4,11 +4,13 @@ export function usePlayback(
   length: number,
   initialIndex = 0,
   intervalMs = 2200,
+  initialSpeed = 1,
 ) {
-  const [index, setIndex] = useState(initialIndex);
+  const [position, setIndex] = useState(initialIndex);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(initialSpeed);
   const end = length - 1;
+  const index = length ? Math.min(position, end) : position;
   const running = playing && index < end;
   useEffect(() => {
     if (!running) return;
@@ -31,6 +33,11 @@ export function usePlayback(
     speed,
     setSpeed,
     seek,
+    restore: (position: number, speed: number) => {
+      setPlaying(false);
+      setIndex(position);
+      setSpeed(speed);
+    },
     play,
     running,
     pause: () => setPlaying(false),

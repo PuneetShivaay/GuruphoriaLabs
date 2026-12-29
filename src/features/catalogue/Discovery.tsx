@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { copy, lab, topics, type Language } from "../../content";
 import { published, minutes, upcoming, words, type journey } from "./catalogue";
+import { Recent } from "../history/Progress";
 import { Demo } from "./Demo";
 import "./catalogue.css";
 type Props = { language: Language; progress: ReturnType<typeof journey> };
@@ -41,6 +42,7 @@ export function Catalogue({
           </Link>
         </section>
       )}
+      {home && <Recent language={language} />}
       <section>
         <Title>{c.labs}</Title>
         <div className="lab-grid">
