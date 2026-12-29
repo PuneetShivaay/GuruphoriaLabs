@@ -292,8 +292,19 @@ The founder confirmed the M12 merge, requested final checks and chose to submit 
 
 Codex based on GPT-6 assisted this evidence session with Git, TypeScript, Playwright, Chrome PDF printing, Poppler and pypdf. Exact historical models, effort and usage totals were unavailable. No raw conversation, private backup or registration data is attached.
 
+## Production release · 29 December 2026 IST
+
+The founder merged [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14), authorized production verification and tagging, and reserved form submission for manual completion.
+
+| Check | Observed outcome |
+|---|---|
+| Release identity | The PR merge, remote main, production HTML and dereferenced annotated [v1.0.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) tag agreed on [efb400e](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/efb400e56deb31a316f3ee272209ec0daa3c70b1). The release tag object is `640802bbd21fdf9161bcef356351dd951fdd494c`. |
+| Public verification | The [release suite](https://github.com/PuneetShivaay/GuruphoriaLabs/blob/v1.0.0/tests/release.spec.ts) passed all four cases against [production](https://guruphorialabs.netlify.app/) in 23.6 seconds. All 15 direct lesson routes loaded, reloaded, matched expected console output and registered completion in disposable desktop and touch Chrome profiles. |
+| Automation | The [main workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52484831026) passed with 123 unit tests, 68 Chrome cases and 20 Firefox cases. Mobile coverage used touch emulation. |
+| Final evidence | Recaptured production screenshots including the approved footer. Rendered and inspected the [four-page PDF](GuruphoriaLabs-Evidence.pdf) with 20 link annotations, all eight lifecycle headings and the published version and revision. File size is 608,993 bytes. The tag retains the original candidate report. |
+
 ## Remaining evidence
 
-Founder review, post-merge production verification, authorized v1.0.0 tagging, learner feedback and manual submission remain open. The workshop date, cutoff and signed-in upload restrictions remain unverified.
+The production release is complete. The founder will submit manually. No form was filled or sent and no receipt has been recorded. Workshop timing, signed-in attachment rules and learner feedback remain unconfirmed.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
