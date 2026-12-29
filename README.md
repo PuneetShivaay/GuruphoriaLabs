@@ -6,6 +6,10 @@ Returning to this project? Start with the [development handoff](HANDOFF.md) for 
 
 Free interactive lessons for technical learners and teachers. The first JavaScript lesson connects the [Call Stack simulator](docs/call-stack-engine.md) to an editable example with bilingual guidance.
 
+## Release verification
+
+Follow the [release runbook](docs/release-verification.md) for build identity, Netlify previews, all 15 deep links, accessibility, browser checks and rollback. Build from a Git checkout. Use a disposable browser profile for release checks.
+
 ## Review the homepage and catalogue
 
 1. At `/`, choose **Try Interactive Demo**, select each line in the order you expect and choose **Check prediction**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo records predictions without awarding lesson credit.

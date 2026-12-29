@@ -1,6 +1,6 @@
 # GuruphoriaLabs technical architecture
 
-Approved on 28 December 2026. The first interactive lesson uses the React toolchain and quality workflow. Hosting remains pending.
+Approved on 28 December 2026. The first interactive lesson uses the React toolchain and quality workflow. The deployment target is a separate Netlify static site. Verify its revision and quotas at release.
 
 ## Decision record
 
@@ -82,6 +82,12 @@ Typed predictions reuse the question ID and first-attempt history. A typed flag 
 An ordinary lesson URL resumes local work. The [share parser](src/labs/javascript/lesson/shareLink.ts) accepts a versioned, percent-encoded JSON fragment containing an example ID and optional source. Cap the fragment before decoding, reject extra fields and unknown examples, and enforce the engine source limit. Only successful edited traces enable copying. Fragments are visible to recipients and browser history. Never include guest data or credentials.
 
 A shared preview owns its workspace and prediction provider. The regular simulator validates syntax and the allowed subset before interpreting source. Errors preserve the incoming text for correction. Preview actions bypass draft reads, writes and completion. Returning to the clean route restores the learner workspace. Mixed teacher and shared links are rejected.
+
+### Release boundaries (M12)
+
+The homepage loads the simulator and bilingual trace guidance on prediction submission. My Progress and the editor load on demand. Shared guest validation still runs before rendering. Keep the homepage prediction available while the simulator is unloaded.
+
+The production build stamps the full source revision into HTML. Static assets with content hashes are cacheable across visits. Keep the HTML shell revalidatable and preserve the SPA rewrite for direct access. The [release runbook](docs/release-verification.md) distinguishes local builds, review previews and published revisions.
 
 ### Classroom isolation
 
