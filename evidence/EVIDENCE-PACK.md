@@ -258,8 +258,25 @@ The founder confirmed merging [PR #11](https://github.com/PuneetShivaay/Guruphor
 
 Codex used Git, React, TypeScript, Vitest, Playwright, Chrome, GitHub Actions and public playlist metadata. Only synthetic examples were used for review. Session usage, exact model variant and effort were unavailable.
 
+## M11 release and M12 verification · 29 December 2026 IST
+
+The founder confirmed merging [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12), requested release verification and deployed main to Netlify. GitHub reported the merge and the remote annotated [v0.8.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.8.0) resolved to 006599fa725f99cb0bbe3d66fed98e0d78478af3.
+
+| Stage | Observed decision or result |
+|---|---|
+| Understand | Verify that learners can open a link without logging in, refresh and complete the intended lesson. Preserve the parent Guruphoria site and teacher isolation. |
+| Plan | Separate the published baseline from the PR preview. Compare the candidate revision, routes and output with the catalogue. Keep the zero-cost target and record recovery steps. |
+| Build | [d86b05d](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/d86b05df2dea367fa605e85720ec484db6da3461) adds the Netlify configuration, HTML revision marker, [release suite](../tests/release.spec.ts), [axe scans](../tests/accessibility.spec.ts) and deferred loading. |
+| Test | Frozen install and pnpm check passed including 123 unit tests. Local Chrome passed 66 cases. Edge passed 18 focused cases. Both desktop and emulated mobile used disposable profiles. |
+| Review | Initial scans flagged the CodeMirror scroll area on both viewports. An explicit keyboard tab stop fixed the finding. Six routes passed the selected automated WCAG A/AA checks in light English and dark Hinglish. Vite entry size decreased from 506.71 to 493.28 kB, or 155.72 kB gzipped for the candidate. The initial homepage deferred the simulator, editor and progress screen. These are bundle and request checks, not field performance measurements. |
+| Document | Updated the [handoff](../HANDOFF.md), architecture, roadmap and [release runbook](../docs/release-verification.md) with deployment settings, credit limits and rollback instructions. The actual team balance is private. No rollback or paid change was performed. |
+| Ship | The founder's [live baseline](https://guruphorialabs.netlify.app/) returned HTTP 200 on all 15 direct lesson loads and reopened the editor after reload. The classroom opened and a synthetic shared example printed 42. Its entry asset matched the M11 build. The baseline predates the HTML revision marker. |
+| Automate | Netlify [preview deploy](https://app.netlify.com/projects/guruphorialabs/deploys/6b335a9ce029c012dbc64c5e) served the exact d86b05d revision. All four public Chrome checks passed, including every lesson's expected output after reload on both viewports. See [PR #13 checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13/checks) for subsequent builds. |
+
+Windows Playwright Firefox failed at launch with spawn UNKNOWN before any application assertion. The [Linux branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52469062446) passed Chrome and the 18 focused Firefox cases. The preview returned revalidating HTML, a one-year immutable hashed script and a working logo. Automated checks cannot establish real-device or screen-reader usability. Codex used Git, TypeScript, Playwright, axe, browser profiles and GitHub and Netlify deployment metadata. Exact model variant, effort and token usage were unavailable. No personal learner data was used.
+
 ## Remaining evidence
 
-M11 founder review and learner validation remain pending. Source tags alone do not establish a verified public deployment.
+M12 founder review, learner validation and post-merge production revision verification remain pending. M13 has not started.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

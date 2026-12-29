@@ -7,7 +7,7 @@ import { usePreferences } from "./preferences";
 import { Header, parent } from "./Header";
 import { Predictions } from "./features/prediction/Prediction";
 import { useGuest, recordAttempt, changeGuest } from "./features/history/store";
-import { Progress } from "./features/history/Progress";
+const Progress = lazy(() => import("./features/history/ProgressPage"));
 import { Catalogue, Overview } from "./features/catalogue/Discovery";
 import { journey, published } from "./features/catalogue/catalogue";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
@@ -174,7 +174,11 @@ export function App() {
               />
               <Route
                 path="/progress"
-                element={<Progress prefs={prefs} update={update} />}
+                element={
+                  <Suspense fallback={<h1>{t.progress}</h1>}>
+                    <Progress prefs={prefs} update={update} />
+                  </Suspense>
+                }
               />
               <Route path="*" element={<Missing t={t} />} />
             </Routes>

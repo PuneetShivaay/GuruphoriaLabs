@@ -4,9 +4,9 @@ Updated 29 December 2026, IST. Start here in a new conversation. Check the live 
 
 ## Where we stopped
 
-- M1–M10 are merged. [PR #11](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11) merged at 76ccf01, the verified remote target of [v0.7.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.7.0).
-- M11 Curriculum and Sharing is on `feat/m11-curriculum-sharing` in [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12). Await founder review. See the [walkthrough](README.md#review-curriculum-and-sharing) and [evidence](evidence/EVIDENCE-PACK.md).
-- Address feedback on this branch. Only after approval, verified merge and authorization, tag the M11 merge v0.8.0 and verify its remote target. M12 has not started. Start from updated main when authorized and stop before M13.
+- M1–M11 are merged. [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12) merged at 006599f, the verified remote target of [v0.8.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.8.0).
+- M12 Release Verification is on `feat/m12-release-verification` in [PR #13](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13). Review the [Netlify preview](https://deploy-preview-13--guruphorialabs.netlify.app/), [release runbook](docs/release-verification.md) and [evidence](evidence/EVIDENCE-PACK.md).
+- Stop at founder review. Resolve open verification findings before promotion. Only after approval, authorized merge and verification, tag the M12 merge v0.9.0 with authorization. Verify the remote target and the resulting deployed revision. M13 has not started.
 - If the founder has already merged or tagged, verify the remote and avoid duplicating work. Never move a published tag.
 
 ## Decisions to carry forward
@@ -39,15 +39,21 @@ Local M9 checks passed with 83 unit tests and 46 Chrome desktop and emulated mob
 
 - The four original lessons retain their routes and history IDs. Additional bilingual units live in `src/labs/javascript/lesson/curriculum.ts`. The catalogue orders the path, with Zero-delay timers last in Event Loop. The teacher selector uses a unique lesson key.
 - Typed predictions use the same first-attempt score as selection. Old backups omit the optional typed flag. Preserve answer validation during imports.
-- Test links using [curriculum browser cases](tests/curriculum.spec.ts). Previews isolate predictions, completion and drafts. Verify real hosting and long-link handling in M12. Lessons link to Guruphoria’s verified [JavaScript Course](https://www.youtube.com/playlist?list=PLdQ4nlY2CkwXzTQIgraKSwNSa1i_xm0eO). Vite warns about the entry chunk exceeding 500 kB. Measure real load performance before deciding how to split it.
+- Test links using [curriculum browser cases](tests/curriculum.spec.ts). Previews isolate predictions, completion and drafts. Verify real hosting and long-link handling in M12. Lessons link to Guruphoria’s verified [JavaScript Course](https://www.youtube.com/playlist?list=PLdQ4nlY2CkwXzTQIgraKSwNSa1i_xm0eO). M12 loads the homepage trace and progress page on demand to reduce startup work.
 
 - Local checks passed with 123 unit tests and 60 desktop and mobile browser cases. The final topic card adjustment passed pnpm check and 14 focused Chrome cases. Verify [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12/checks) on the current head before merging.
 
-## Remaining work after M11
+## Release verification handoff
+
+- The founder deployed [main](https://guruphorialabs.netlify.app/) on Netlify. The baseline loads all 15 deep links on refresh. Its shell predates the revision marker. Keep main as the production branch. Netlify generates the separate preview for each PR update.
+- Check the current head against the HTML revision using the release runbook. After merge, rebuild from updated main and repeat against the production origin using the merge SHA. Record the provider deploy ID and a known-good fallback before promotion. Never treat a branch preview as proof of a production update.
+- Local pnpm check passed with 123 unit tests. Chrome passed 66 cases and Edge passed 18 focused cases. Windows Firefox could not launch. The workflow runs Firefox on Linux. Review both [GitHub checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13/checks) and Netlify before approval.
+- Confirm remaining Netlify team credits in the account. A rollback procedure is documented. Production rollback was not exercised. Emulated mobile layouts and automated accessibility scans do not cover real devices or screen readers.
+
+## Remaining work after M12 review
 
 | Milestone | Next acceptance checks |
 |---|---|
-| M12 · Release verification | Check correctness, accessibility, performance, hosting, deep links, release revision and rollback. |
 | M13 · Submission | Verify challenge dates and rules, public access, clean setup, CI, evidence format, redaction, upload size and submission confirmation. |
 
-Use the [roadmap](ROADMAP.md) for version boundaries. Learner validation, workshop dates, submission cutoff and public deployment remain unverified. Do not infer release or submission from a source tag.
+Use the [roadmap](ROADMAP.md) for version boundaries. Learner validation, workshop dates and submission cutoff remain unverified. Do not infer submission from a source tag.

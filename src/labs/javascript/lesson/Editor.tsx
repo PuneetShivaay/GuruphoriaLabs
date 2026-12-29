@@ -42,6 +42,7 @@ export default function Editor({
           syntaxHighlighting(colors),
           EditorView.contentAttributes.of({
             "aria-label": "JavaScript editor",
+            tabindex: "0",
             spellcheck: "false",
             autocapitalize: "off",
           }),

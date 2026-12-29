@@ -34,3 +34,9 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm test:browser
+      - name: Install Firefox for cross-engine verification
+        run: pnpm exec playwright install --with-deps firefox
+      - name: Verify the release in Firefox
+        env:
+          LAB_BROWSER: firefox
+        run: pnpm test:browser tests/release.spec.ts tests/platform.spec.ts tests/catalogue.spec.ts tests/curriculum.spec.ts

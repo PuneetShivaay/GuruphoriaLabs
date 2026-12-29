@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { copy, type Language } from "../../content";
 import type { Step } from "../../labs/javascript/engine/model";
-import { explain } from "../../labs/javascript/lesson/guide";
+import type { explain } from "../../labs/javascript/lesson/guide";
 import { usePlayback } from "../playback/usePlayback";
 import { featuredFor, featuredSlug, words } from "./catalogue";
 import { Prediction } from "../prediction/Prediction";
@@ -43,7 +43,11 @@ function code(line: string) {
 export function Demo({ language }: { language: Language }) {
   const t = words[language];
   const [revealed, setRevealed] = useState(false);
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [trace, setTrace] = useState<{
+    steps: Step[];
+    explain: typeof explain;
+  }>();
+  const steps = trace?.steps ?? [];
   const [error, setError] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const { index, seek, play, pause, running } = usePlayback(
@@ -55,10 +59,13 @@ export function Demo({ language }: { language: Language }) {
   const last = index === steps.length - 1;
   const title = running ? t.pause : last ? t.again : index ? t.play : t.demo;
   useEffect(() => {
+    if (!revealed || steps.length) return;
     const controller = new AbortController();
     async function load() {
-      const { simulate } =
-        await import("../../labs/javascript/engine/simulate");
+      const [{ simulate }, { explain }] = await Promise.all([
+        import("../../labs/javascript/engine/simulate"),
+        import("../../labs/javascript/lesson/guide"),
+      ]);
       const result = await simulate(example.source, controller.signal);
       if (controller.signal.aborted) return;
       if (!result.ok) {
@@ -66,8 +73,9 @@ export function Demo({ language }: { language: Language }) {
         return;
       }
       // Use the lesson's own snapshots, skipping intermediate interpreter steps.
-      setSteps(
-        result.steps.filter((s) =>
+      setTrace({
+        explain,
+        steps: result.steps.filter((s) =>
           [
             "start",
             "log",
@@ -79,13 +87,13 @@ export function Demo({ language }: { language: Language }) {
             "finish",
           ].includes(s.event.key),
         ),
-      );
+      });
     }
     load().catch(() => {
       if (!controller.signal.aborted) setError(true);
     });
     return () => controller.abort();
-  }, []);
+  }, [revealed, steps.length]);
   const toggle = running ? pause : play;
   const Icon = running ? Pause : last ? RotateCcw : Play;
   const focusLine =
@@ -96,13 +104,13 @@ export function Demo({ language }: { language: Language }) {
       : 0;
   const hint = error
     ? t.error
-    : !index || !current
+    : !index || !current || !trace
       ? topic.content.goal[language]
       : last && topic.slug === "promises"
         ? language === "en"
           ? "After Start and End, the Promise microtask runs before the timer, even with a zero delay."
           : "Start aur End ke baad Promise ka microtask zero-delay timer se pehle chalta hai."
-        : explain(current, language)[1];
+        : trace.explain(current, language)[1];
   return (
     <div className="hero">
       <div className="intro">
@@ -119,11 +127,11 @@ export function Demo({ language }: { language: Language }) {
         <div className="hero-actions">
           <button
             className="primary"
-            disabled={!current}
+            disabled={revealed && !current}
             onClick={() => {
               if (revealed) toggle();
               const target = panel.current?.querySelector<HTMLButtonElement>(
-                revealed ? ".demo-play" : ".choices button",
+                revealed ? ".demo-play" : ".choices button, .typed-lines input",
               );
               target?.focus({ preventScroll: true });
               panel.current?.scrollIntoView({ block: "nearest" });
@@ -165,7 +173,7 @@ export function Demo({ language }: { language: Language }) {
             reveal={(show) => {
               seek(0);
               setRevealed(show);
-              if (show && current) play();
+              if (show) play();
             }}
           />
         )}
