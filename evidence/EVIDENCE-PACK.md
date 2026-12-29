@@ -195,8 +195,29 @@ Codex used Git, TypeScript and React, Chrome comparisons, Playwright and GitHub 
 
 Verified [PR #8](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8) merged at 13cfbdd. The [branch](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52349688732) and [PR](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52349701045) checks passed at 7c819c6. The founder supplied the Guruphoria palette, type weights, logo guidance and voice for reuse across projects. Codex consolidated these in [BRAND.md](../BRAND.md) with a reusable CSS example. Dark overrides reflect the existing app. No runtime styling was changed.
 
+## 29 December 2026 · v0.5.0 and M9 (IST, UTC+05:30)
+
+After merging [PR #9](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/9), the founder authorized the tag and classroom milestone with review before M10. Codex verified the annotated remote [v0.5.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.5.0) resolves to the planned M8 merge [13cfbdd](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/13cfbdd110938ad0dda69c0918980970046ede7b). The M9 branch starts from the subsequent brand guide merge bbf146d.
+
+| Stage | Evidence |
+|---|---|
+| Understand | A teacher needs to pose questions and control which answers appear while preserving the learner's work and scores. |
+| Plan | Separate the presentation workspace and prediction history. Start with guidance and console covered. Reuse traces, examples, fullscreen and playback. Use explicit text downloads for teacher saves. |
+| Build | [068f9f3](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/068f9f3) adds the classroom controls, independent reveal states, direct example links, local downloads and bilingual guidance. |
+| Test | [499e43f](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/499e43f) verifies rewind, restart, individual rows, fullscreen topic switching, teacher predictions, learner draft restoration, text sizing, original-only links and downloaded content. |
+| Review | Inspected light desktop and Hinglish mobile Chrome layouts. Widened clipped language and size controls and kept fullscreen active when changing topics. Reviewed bilingual guidance and removed computed values from assignment and return explanations while output is covered. |
+| Document | Updated the [classroom walkthrough](../README.md#review-teacher-mode), [architecture](../ARCHITECTURE.md#classroom-isolation) and [handoff](../HANDOFF.md#classroom-handoff). |
+| Ship | Opened [PR #10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10) for founder review. v0.6.0 remains pending. |
+| Automate | Formatting, lint, TypeScript, 83 unit tests, production build and 46 desktop and emulated mobile Chrome cases passed locally. The [branch workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52422669567) and [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52422675219) passed at 499e43f. |
+
+### OBS rehearsal
+
+An isolated portable OBS Studio 32.1.2 scene loaded the local production bundle in a 1920 × 1080 Browser Source. A temporary browser harness advanced the Promise example to the end and reported no console rows or guidance before reveal, exactly one row containing Start after reveal, and Hinglish completion guidance after switching language. Document and viewport dimensions matched. No recording or stream was started. The temporary scene and portable copy were removed. This verifies the scripted presentation path. A live teaching session remains untested.
+
+Codex used Git, React and TypeScript, Chrome screenshots, Playwright, OBS and GitHub Actions. Exact model identifier, effort, token usage and message timestamps were unavailable.
+
 ## Remaining evidence
 
-Learner validation remains pending. M9 has not started. Source tags alone do not establish a verified public deployment.
+M9 founder review and learner validation remain pending. M10 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

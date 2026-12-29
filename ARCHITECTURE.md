@@ -63,4 +63,10 @@ Experiment uses the existing bounded interpreter. Only finished edits display th
 
 The [interpreter](src/labs/javascript/engine/simulate.ts) owns each suspended generator and lexical frame. The [scheduler](src/labs/javascript/engine/eventLoop.ts) orders its continuation alongside Promise handlers. Only names, IDs and snapshot data cross into the interface. Seeking reads recorded steps without running a continuation again. See [supported semantics](docs/call-stack-engine.md#async-functions).
 
+### Classroom isolation
+
+Entering Teacher Mode pauses playback and keeps the learner workspace mounted and hidden. A separate workspace owns its editor, trace, settings and [prediction history](src/features/prediction/Prediction.tsx). It receives no-op visit and completion callbacks. Direct classroom links resolve only published lessons and known example IDs. An unknown example falls back to the guided example. The class language is selected locally. Exiting an in-page demonstration restores the paused learner workspace.
+
+The [presentation hook](src/features/teacher/usePresentation.ts) handles shortcuts, explanation visibility and a limit on revealed rows. The JavaScript views omit covered rows, locals, Promise values and output comparisons. The explanation toggle also controls prediction feedback. The teaching source and error diagnostics remain visible. These are presentation controls, not access restrictions. Explicit saves download the selected source locally. Keep M10 storage writes outside the classroom workspace.
+
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.

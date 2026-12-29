@@ -12,6 +12,23 @@ Free interactive lessons for technical learners and teachers. The first JavaScri
 2. Choose **Open full lesson** to work with the original example. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The guided example should reopen paused at the same step. Reloading clears progress. Edited code and optional examples do not resume.
 3. At `/labs`, check the four published JavaScript lessons (21 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. React and AI have no launch controls.
 
+## Review Teacher Mode
+
+1. Open any full lesson. Edit a learner example, run it, pause and note the step. Select **Teacher Mode**. The classroom opens on the original guided example with answers covered. Use the topic and example menus to choose a demonstration. Class language and text size are independent of learner settings.
+2. Try the [Promise classroom](http://127.0.0.1:5173/labs/javascript/promises/resolution?teach=promise-before-timer&lang=en) with the local development server. Seek to the end. Choose **Reveal next line** four times to show Start → End → Promise → Timer. **Show output** follows the current step. **Show explanation** controls guidance and prediction feedback separately. **Hide answers** covers both. New topics, examples, mode changes and edits start covered.
+3. In Predict, submit an answer and reveal feedback when ready. In Experiment, use **Save code** to download just the current source as a plain text file. Check for sensitive information before sharing it. **Copy original link** shares the prepared example and language, excluding edits, scores and playback state.
+4. **Exit Teacher Mode** restores the paused learner workspace when entered from a lesson. A direct classroom link starts without an underlying learner workspace. Refreshing or leaving the page can discard in-memory work.
+
+| Shortcut | Classroom action |
+|---|---|
+| Space | Play or pause |
+| ← / → | Previous or next step |
+| R | Restart the current trace |
+| O | Reveal one more available console row |
+| G | Toggle explanation |
+
+Click the lesson heading to move focus out of the editor or a form control before using shortcuts. Use the fullscreen button and choose 100%, 125% or 150% text for projection. For OBS, add the copied link as a Browser Source at 1920 × 1080 and use **Interact**. Keep the development server running for local links. Rehearse before sharing since source code and validation errors remain visible.
+
 ## Review async functions
 
 Open `/labs/javascript/async-await/async-functions`. Predict Loading → Caller → Ready. Step until **load pauses at await**. The script is back on top and the microtask lane shows P2 → load. Step until **load resumes**. Caller has already printed. Rewind to the pause to see only Loading again.
