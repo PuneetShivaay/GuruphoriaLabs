@@ -82,6 +82,10 @@ The light values below follow the brand palette. The dark overrides are a starti
 }
 ```
 
+## GuruphoriaLabs footer
+
+Use the existing symbol and one-word wordmark. Keep the surface quiet, section labels small and letter-spaced, and social icons circular. The lower strip pairs the copyright year with a centered Guruphoria credit and the free access message. Stack it on narrow screens. Keep only this strip in lessons and hide the footer during classroom presentation.
+
 ## Brief for a new project
 
 > Read BRAND.md before creating the interface. Use the supplied Guruphoria artwork, typography, palette and voice. Preserve the project's own name and purpose. Check light and dark themes, mobile layout, readable contrast and visible keyboard focus. Flag any intentional departure from the guide.

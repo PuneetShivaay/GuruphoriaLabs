@@ -1,5 +1,9 @@
 # GuruphoriaLabs
 
+[Live demo](https://guruphorialabs.netlify.app/) · [Verified release candidate](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.9.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
+
+Predict what JavaScript will print, follow each call and callback, then edit the code. Explore 15 lessons in English or Hinglish. Guests can resume in the same browser. Teachers can hide answers without changing learner history.
+
 [Guruphoria brand guide](BRAND.md) · Reusable colours, typography, logo, voice and CSS variables.
 
 Returning to this project? Start with the [development handoff](HANDOFF.md) for current work, approved decisions and the next review gate.
@@ -104,7 +108,7 @@ See [contributor instructions](CONTRIBUTING.md) and [agent guidance](AGENTS.md) 
 - [Approved roadmap](ROADMAP.md) maps 13 milestones to 10 planned versions and defines the review after each milestone.
 - [Product requirements](REQUIREMENTS.md) records approved learner journeys, the JavaScript curriculum and open decisions.
 - [Challenge checklist](HACKATHON.md) tracks the submission requirements.
-- [Evidence pack draft](evidence/EVIDENCE-PACK.md) tracks work completed with Codex.
+- [Lifecycle evidence](evidence/EVIDENCE-PACK.md) tracks work completed with Codex.
 
 GuruphoriaLabs is an independent project for the GeeksforGeeks × OpenAI Build with Codex One-Month Challenge. It follows [Guruphoria’s](https://guruphoria.netlify.app/) existing visual identity.
 

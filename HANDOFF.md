@@ -4,9 +4,9 @@ Updated 29 December 2026, IST. Start here in a new conversation. Check the live 
 
 ## Where we stopped
 
-- M1–M11 are merged. [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12) merged at 006599f, the verified remote target of [v0.8.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.8.0).
-- M12 Release Verification is on `feat/m12-release-verification` in [PR #13](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13). Review the [Netlify preview](https://deploy-preview-13--guruphorialabs.netlify.app/), [release runbook](docs/release-verification.md) and [evidence](evidence/EVIDENCE-PACK.md).
-- Stop at founder review. Resolve open verification findings before promotion. Only after approval, authorized merge and verification, tag the M12 merge v0.9.0 with authorization. Verify the remote target and the resulting deployed revision. M13 has not started.
+- M1–M12 are merged. [PR #13](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13) merged at 9d4a9d4. Production and the remote v0.9.0 tag matched that revision.
+- M13 is on `feat/m13-submission-review` in [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14). The founder approved the local footer. Stop before merging. No v1.0.0 tag or form submission yet.
+- Review the [preview](https://deploy-preview-14--guruphorialabs.netlify.app/), [PDF](evidence/GuruphoriaLabs-Evidence.pdf) and [checklist](HACKATHON.md). The founder will submit manually. Do not fill, upload or submit on their behalf.
 - If the founder has already merged or tagged, verify the remote and avoid duplicating work. Never move a published tag.
 
 ## Decisions to carry forward
@@ -45,15 +45,16 @@ Local M9 checks passed with 83 unit tests and 46 Chrome desktop and emulated mob
 
 ## Release verification handoff
 
-- The founder deployed [main](https://guruphorialabs.netlify.app/) on Netlify. The baseline loads all 15 deep links on refresh. Its shell predates the revision marker. Keep main as the production branch. Netlify generates the separate preview for each PR update.
+- The founder deployed [main](https://guruphorialabs.netlify.app/) on Netlify. The baseline loads all 15 deep links on refresh. The production shell includes the verified M12 revision marker. Keep main as the production branch. Netlify generates the separate preview for each PR update.
 - Check the current head against the HTML revision using the release runbook. After merge, rebuild from updated main and repeat against the production origin using the merge SHA. Record the provider deploy ID and a known-good fallback before promotion. Never treat a branch preview as proof of a production update.
 - Local pnpm check passed with 123 unit tests. Chrome passed 66 cases and Edge passed 18 focused cases. Windows Firefox could not launch. The workflow runs Firefox on Linux. Review both [GitHub checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13/checks) and Netlify before approval.
 - Confirm remaining Netlify team credits in the account. A rollback procedure is documented. Production rollback was not exercised. Emulated mobile layouts and automated accessibility scans do not cover real devices or screen readers.
 
-## Remaining work after M12 review
+## M13 review and next actions
 
-| Milestone | Next acceptance checks |
-|---|---|
-| M13 · Submission | Verify challenge dates and rules, public access, clean setup, CI, evidence format, redaction, upload size and submission confirmation. |
+1. Inspect [PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14/checks), the responsive footer, lesson strip and Teacher Mode.
+2. After approval and merge, verify the actual main commit, CI and Netlify production revision using the [runbook](docs/release-verification.md). Publish v1.0.0 only with authorization after those checks.
+3. The founder should verify workshop dates, cutoff and evidence format in the signed-in form. The PDF documents the verified release candidate. Review historical Git author contact visibility privately. Keep form details and confirmation outside Git.
+4. The founder submits manually and retains confirmation. Only mark submission complete after confirmation.
 
 Use the [roadmap](ROADMAP.md) for version boundaries. Learner validation, workshop dates and submission cutoff remain unverified. Do not infer submission from a source tag.

@@ -2,6 +2,8 @@
 
 Approved on 28 December 2026. The first interactive lesson uses the React toolchain and quality workflow. The deployment target is a separate Netlify static site. Verify its revision and quotas at release.
 
+[Production](https://guruphorialabs.netlify.app/) passed the release suite at v0.9.0. The shared footer uses route matching to keep lesson pages compact. Teacher Mode hides site navigation and the footer. External web links isolate the opener and internal navigation uses React Router.
+
 ## Decision record
 
 | Choice | Decision | Reason and constraint |

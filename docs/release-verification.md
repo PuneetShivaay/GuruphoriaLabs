@@ -2,6 +2,10 @@
 
 Use [the evidence pack](../evidence/EVIDENCE-PACK.md) for observed results. Treat public access, deployed revision and the actual team allowance as open gates until checked on the intended site.
 
+## Verified baseline
+
+On 29 December 2026 IST the production origin served the v0.9.0 revision 9d4a9d4546d68bab829794f415ff651babf4d513. Both desktop and touch checks passed. For M13 compare the preview with the PR head and the published site with the subsequent main merge. A previous production result cannot certify the new merge.
+
 ## Build and identify the candidate
 
 1. Use a clean Git checkout of the review branch. Record `git rev-parse HEAD` and require empty `git status --porcelain`. Use Node 24.19.0 and pnpm 11.25.0. Run `pnpm install --frozen-lockfile`, `pnpm check`, then `pnpm test:browser`. Local Chrome uses port 4175. Rebuild after switching revisions.

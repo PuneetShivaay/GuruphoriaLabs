@@ -1,6 +1,6 @@
-# GuruphoriaLabs | Codex evidence pack draft
+# GuruphoriaLabs | Codex lifecycle evidence
 
-Working summary only. This is not a complete transcript or a finished submission. Earlier discussion remains in the GeeksForGeeks conversation. Do not publish raw chats containing private information.
+[Download the four-page evidence PDF](GuruphoriaLabs-Evidence.pdf) · [Manual submission guide](../HACKATHON.md). This record summarizes the project sessions. Earlier discussion remains in the GeeksForGeeks conversation. Do not publish raw chats containing private information.
 
 ## Understand — initial discussion
 
@@ -275,8 +275,25 @@ The founder confirmed merging [PR #12](https://github.com/PuneetShivaay/Guruphor
 
 Windows Playwright Firefox failed at launch with spawn UNKNOWN before any application assertion. The [Linux branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52469062446) passed Chrome and the 18 focused Firefox cases. The preview returned revalidating HTML, a one-year immutable hashed script and a working logo. Automated checks cannot establish real-device or screen-reader usability. Codex used Git, TypeScript, Playwright, axe, browser profiles and GitHub and Netlify deployment metadata. Exact model variant, effort and token usage were unavailable. No personal learner data was used.
 
+## M12 release and M13 preparation · 29 December 2026 IST
+
+The founder confirmed the M12 merge, requested final checks and chose to submit the form manually. After a local review, the founder approved the Guruphoria footer and requested [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14) without merging.
+
+| Stage | Observed decision or result |
+|---|---|
+| Understand | Keep the parent brand familiar and the learner workspace focused. Separate public project proof from private submission details. |
+| Plan | Verify release identity, fresh setup, navigation, automated checks and the 10 MB evidence budget. Keep release promotion and submission separate. |
+| Build | [2d2de90](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/2d2de90) adds the approved footer, shorter location, social and program links, and external tab isolation. Lessons keep the compact strip. Teacher Mode hides the footer. |
+| Test | The public release suite passed all four desktop and touch cases on main, including all 15 lesson reloads and expected output. A fresh anonymous v0.9.0 clone installed from the frozen lockfile and passed pnpm check. The M13 working tree passed 123 unit tests and 68 Chrome cases. |
+| Review | The footer repeated a phrase in the Hinglish heading. Two browser selectors failed until scoped to the intended heading. A temporary clone also duplicated unit discovery, so its source was moved out and only the 123 project cases were counted. Reviewed the mockups, production captures and tracked history for private material. Targeted credential-pattern checks found no matches. Older author metadata includes a personal contact. No history was rewritten. |
+| Document | Updated the project documentation, [handoff](../HANDOFF.md) and [submission guide](../HACKATHON.md). Rendered and inspected four PDF pages, checked all eight stage labels and 20 link annotations. The file is 611,521 bytes. |
+| Ship | [PR #13](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13), production HTML and the remote [v0.9.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.9.0) matched 9d4a9d4546d68bab829794f415ff651babf4d513. The PDF shows that verified baseline. The footer is in the M13 review branch. |
+| Automate | [Main CI](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52470064583) passed. See [M13 checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14/checks) for Chrome, Firefox and Netlify status on the review revision. |
+
+Codex based on GPT-6 assisted this evidence session with Git, TypeScript, Playwright, Chrome PDF printing, Poppler and pypdf. Exact historical models, effort and usage totals were unavailable. No raw conversation, private backup or registration data is attached.
+
 ## Remaining evidence
 
-M12 founder review, learner validation and post-merge production revision verification remain pending. M13 has not started.
+Founder review, post-merge production verification, authorized v1.0.0 tagging, learner feedback and manual submission remain open. The workshop date, cutoff and signed-in upload restrictions remain unverified.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.
