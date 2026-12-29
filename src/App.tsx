@@ -1,10 +1,11 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { copy, lab, topics, type Copy, type Language } from "./content";
 import { usePreferences } from "./preferences";
 
-import { Header, parent } from "./Header";
+import { Header } from "./Header";
+import { Footer } from "./Footer";
 import { Predictions } from "./features/prediction/Prediction";
 import { useGuest, recordAttempt, changeGuest } from "./features/history/store";
 const Progress = lazy(() => import("./features/history/ProgressPage"));
@@ -185,14 +186,7 @@ export function App() {
           </div>
         </main>
       </Predictions>
-      <footer>
-        <div className="wrap">
-          <span>{t.free}</span>
-          <a href={parent}>
-            Guruphoria <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </footer>
+      <Footer language={language} />
     </>
   );
 }

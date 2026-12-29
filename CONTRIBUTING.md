@@ -1,5 +1,7 @@
 # Contributing to GuruphoriaLabs
 
+Keep temporary checkouts outside this repository so test discovery counts only the working tree. Keep private evidence materials out of version control. Follow the [release runbook](docs/release-verification.md) before promotion.
+
 Start with the [local setup](README.md#local-setup). Use a focused feature branch and link it to one [milestone](ROADMAP.md). Add tests beside the behaviour they verify. Use `pnpm add` for runtime packages or `pnpm add -D` for tooling and commit the resulting lockfile.
 
 ## Verification

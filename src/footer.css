@@ -1,0 +1,111 @@
+.footer-directory {
+  display: grid;
+  grid-template-columns: 1.6fr 0.85fr 0.85fr 1.2fr;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(40px, 5vw, 64px) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.footer-directory a {
+  color: inherit;
+  font-weight: 400;
+}
+.footer-directory .footer-logo {
+  color: var(--primary);
+  font:
+    700 1.25rem Poppins,
+    sans-serif;
+  letter-spacing: -0.04em;
+  gap: 10px;
+}
+.footer-logo img {
+  background: white;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.footer-logo span span {
+  color: var(--accent);
+}
+.footer-intro p {
+  margin: 14px 0 20px;
+  max-width: 34ch;
+}
+.footer-directory address {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-style: normal;
+}
+.footer-directory address :is(span, a) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.footer-socials {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.footer-socials a {
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 50%;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.footer-links h2 {
+  margin: 6px 0 13px;
+  font:
+    600 0.7rem/1.5 Inter,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.footer-links a {
+  min-height: 32px;
+}
+.footer-directory svg {
+  flex-shrink: 0;
+}
+.footer-directory a:hover {
+  color: var(--primary);
+}
+.footer-socials a:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+@media (max-width: 1000px) {
+  .footer-directory {
+    grid-template-columns: 1fr 1fr 1.35fr;
+  }
+  .footer-intro {
+    grid-column: 1/-1;
+  }
+  .footer-intro p {
+    max-width: 54ch;
+  }
+}
+@media (max-width: 630px) {
+  .footer-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+    font-size: 0.85rem;
+  }
+  .footer-links:last-child {
+    grid-column: 1/-1;
+  }
+  .footer-links a {
+    min-height: 38px;
+  }
+}

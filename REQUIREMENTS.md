@@ -80,7 +80,7 @@ Simulate only supported constructs. Never run arbitrary source directly. Identif
 
 ### Acceptance cases
 
-These checks are planned. No test results are claimed.
+See [release evidence](evidence/EVIDENCE-PACK.md) for observed results and limitations.
 
 1. Step into two nested calls. The inner call returns first. Stepping backward reconstructs the prior stack, console, source position and explanation.
 2. The flagship example produces **Start → End → Timer**. Adding a resolved Promise produces **Start → End → Promise → Timer**. Rewind and replay at different speeds preserve both orders.
@@ -91,4 +91,4 @@ These checks are planned. No test results are claimed.
 
 ## Still to confirm
 
-The [architecture](ARCHITECTURE.md) is approved. Confirm the event window and exact release coverage against the [roadmap](ROADMAP.md). Define the completion event for each guided experiment when authoring its content. Detailed How It Works and footer content remain delegated, subject to the parent link requirement.
+The [architecture](ARCHITECTURE.md) is approved. Confirm the event window and exact release coverage against the [roadmap](ROADMAP.md). Define the completion event for each guided experiment when authoring its content. The approved footer shows the GuruphoriaLabs identity, city, public contact, social links, lab routes, Guruphoria pages and programs on informational pages. Lessons retain the compact credit strip. Teacher Mode hides the footer. External web links open in a separate tab.

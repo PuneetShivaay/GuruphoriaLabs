@@ -80,7 +80,7 @@ export function Header({
         >
           <NavLink to="/labs">{t.labs}</NavLink>
           <NavLink to="/progress">{t.progress}</NavLink>
-          <a href={parent}>
+          <a href={parent} target="_blank" rel="noopener noreferrer">
             Guruphoria <ArrowUpRight size={16} />
           </a>
         </nav>

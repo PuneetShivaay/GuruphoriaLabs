@@ -1,4 +1,26 @@
 import { test, expect } from "@playwright/test";
+test("footer links preserve the lab tab and adapt to the workspace", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByText("Lucknow, Uttar Pradesh, India")).toBeVisible();
+  const external = page.locator(
+    "header a[href^='https:'],footer a[href^='https:']",
+  );
+  await expect(external).toHaveCount(17);
+  for (const link of await external.all()) {
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+  }
+  await footer.getByRole("link", { name: "JavaScript Lab" }).click();
+  await expect(page).toHaveURL(/\/labs\/javascript$/);
+  await page.goto("/labs/javascript/call-stack/basic-execution");
+  await expect(footer.locator(".footer-directory")).toHaveCount(0);
+  await expect(footer).toContainText("Developed by");
+  await page.getByRole("button", { name: "Teacher Mode", exact: true }).click();
+  await expect(footer).toBeHidden();
+});
 test("keyboard and responsive navigation reach a reloadable lesson", async ({
   page,
 }, info) => {
@@ -27,7 +49,10 @@ test("keyboard and responsive navigation reach a reloadable lesson", async ({
     .getByRole("link", { name: "Explore Labs" })
     .press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
-  await page.getByRole("link", { name: /JavaScript Lab/ }).click();
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /JavaScript Lab/ })
+    .click();
   await page.getByRole("link", { name: /Event Loop/ }).click();
   await page.getByRole("link", { name: /Zero-delay timers/ }).click();
   await expect(page).toHaveURL(/event-loop\/zero-delay-timers$/);
@@ -46,7 +71,9 @@ test("theme and Hinglish persist across routes and reload", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await page.getByRole("combobox").selectOption("hi-Latn");
-  await expect(page.getByText("Experiment karo.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Experiment karo.",
+  );
   for (const path of [
     "/",
     "/labs",

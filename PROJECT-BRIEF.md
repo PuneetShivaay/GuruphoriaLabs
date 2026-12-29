@@ -2,9 +2,9 @@
 
 *See it. Experiment with it. Understand it.*
 
-**Project brief · Milestone 10**
+**Project brief · Milestone 13**
 
-The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The four priority JavaScript topics have working lessons in v0.5.0. Teacher Mode shipped in v0.6.0. Local guest history, experiments and backups shipped in v0.7.0. The 15-lesson curriculum, typed predictions and experiment links shipped in v0.8.0. M12 covers [release verification](docs/release-verification.md). See the [development handoff](HANDOFF.md).
+The [product requirements](REQUIREMENTS.md) and [technical architecture](ARCHITECTURE.md) guide the [development roadmap](ROADMAP.md). Challenge dates remain unconfirmed. The four priority JavaScript topics have working lessons in v0.5.0. Teacher Mode shipped in v0.6.0. Local guest history, experiments and backups shipped in v0.7.0. The 15-lesson curriculum, typed predictions and experiment links shipped in v0.8.0. Production passed [release verification](docs/release-verification.md) at v0.9.0. See the [submission checklist](HACKATHON.md). See the [development handoff](HANDOFF.md).
 
 ### Brand and product identity
 
@@ -118,9 +118,9 @@ Based on the supplied [project submission form](https://docs.google.com/forms/d/
 **Deadline** — Start and submit within one month of attendance. Verify the exact cutoff and time zone before scheduling the build.
 
 - [ ] Build individually with Codex. Create a new, working, publicly accessible project. Keep the existing Guruphoria site separate.
-- [ ] Complete and document all eight stages below.
-- [ ] Publish a public GitHub repository with source code, commit history, `AGENTS.md` and tests.
-- [ ] Provide a live URL or runnable release and clear setup instructions.
+- [x] Complete and document all eight stages below.
+- [x] Publish a public GitHub repository with source code, commit history, `AGENTS.md` and tests.
+- [x] Provide a live URL or runnable release and clear setup instructions.
 - [ ] Upload one Codex evidence pack of at most 10 MB. Document lifecycle stages, capabilities and models used.
 - [ ] Exclude confidential employer code, customer data and credentials from the project and evidence. Review repository history and screenshots before publishing.
 - [ ] Complete the form with response email, name, registered Codex email, attendance date, project title, repository URL, evidence file and demo or release link. Retain the emailed confirmation.

@@ -2,31 +2,38 @@
 
 [Public repository](https://github.com/PuneetShivaay/GuruphoriaLabs) · [Lifecycle evidence](evidence/EVIDENCE-PACK.md)
 
-The [v0.8.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.8.0) source tag covers M1 through M11. Follow the [release checks](docs/release-verification.md) before treating a deploy as a candidate. Use the [curriculum and sharing walkthrough](README.md#review-curriculum-and-sharing) with synthetic examples only. Use a disposable profile for the [guest history walkthrough](README.md#review-guest-history). Keep real backup files out of the evidence pack. Follow the [Teacher Mode walkthrough](README.md#review-teacher-mode), [async lesson](README.md#review-async-functions) and [practice walkthrough](README.md#review-predict-and-experiment). The workshop date, submission cutoff and accepted evidence format still need verification.
+## Manual submission guide
 
-Use the [architecture record](ARCHITECTURE.md) and [roadmap](ROADMAP.md) to track delivery. Capture a reviewed feature pull request, a successful automated run and a verified release when available.
+The founder will submit after review. No form response has been sent.
 
-At each [milestone review](ROADMAP.md#milestone-reviews), record the planned version, actual results, founder feedback and follow-up checks. Link published tags only after verifying them.
+| Field | Value |
+|---|---|
+| Project title | GuruphoriaLabs |
+| Public GitHub repository | [PuneetShivaay/GuruphoriaLabs](https://github.com/PuneetShivaay/GuruphoriaLabs) |
+| Live project | [https://guruphorialabs.netlify.app/](https://guruphorialabs.netlify.app/) |
+| Evidence | [GuruphoriaLabs-Evidence.pdf](evidence/GuruphoriaLabs-Evidence.pdf) · 4 pages · 611,521 bytes |
+| Verified build | [v0.9.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.9.0) · 9d4a9d4 |
 
-The [approved curriculum](REQUIREMENTS.md) targets eight JavaScript topics. Prioritize call stack, event loop, Promises and async/await for the challenge. Validate a complete learner and teacher journey before expanding coverage. Record any deferred requirements and the reasons in the evidence pack.
+**Project summary** — GuruphoriaLabs helps learners predict JavaScript output, step through calls and queues, and try their own edits. Fifteen English and Hinglish lessons support guest progress and classroom demonstrations without requiring a login.
 
-### Planned demo checks
+## Demo in three minutes
 
-- [ ] Report delivered lessons against the 15-lesson target. Check both languages and both navigation paths.
-- [ ] Demonstrate nested calls, then predict the timer output before and after adding a Promise. Verify rewind and replay against the [acceptance cases](REQUIREMENTS.md#acceptance-cases).
-- [ ] Verify paused guest restoration and teacher presentation without changing learner history.
-- [ ] Open a lesson link in a clean browser. Record whether modified experiment sharing and each prediction format shipped.
+1. Open the homepage and predict Start, End, Promise, Timer. Step backward to explain why the Promise runs before the timer.
+2. Open [Nested calls](https://guruphorialabs.netlify.app/labs/javascript/call-stack/nested-calls). Follow the inner frame, then change a printed value and run again.
+3. Switch to Teacher Mode, reveal an answer and exit. Return to the learner draft. Share only a synthetic example.
+4. For reproducible checks see the [README](README.md), [release runbook](docs/release-verification.md) and [workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52470064583).
+
+## Before the founder submits
 
 [Organizer](https://www.geeksforgeeks.org/build-with-codex) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform)
 
-Based on the form supplied by the participant. Workshop attendance date and exact cutoff are unconfirmed. Start and submit within one month of attendance. Verify dates before implementation.
+The supplied form summary describes one month from attendance and a single attachment up to 10 MB. The live form requires sign-in. Verify the attendance date, exact cutoff, eligibility, and allowed file types against organizer instructions. The first repository commit is dated 28 December 2026. Do not use that as the workshop date.
 
-- [ ] Build a new, publicly accessible individual project using Codex.
-- [ ] Document Understand, Plan, Build, Test, Review, Document, Ship and Automate.
-- [ ] Publish source, genuine commit history, AGENTS.md and tests in a public GitHub repository.
-- [ ] Provide a live project URL or runnable release with clear setup instructions.
-- [ ] Export one evidence file up to 10 MB in a format the form accepts. Include stages, capabilities and models used.
-- [ ] Check files, screenshots and Git history for employer code, customer data, credentials and personal details.
-- [ ] Enter response email, name, Codex registration email, attendance date, title, repository and release links. Attach the evidence file and retain confirmation.
+- [x] Verified anonymous GitHub access, source history, AGENTS.md, tests and clean setup.
+- [x] Checked public release identity, lesson reloads and console results.
+- [x] Prepared the eight-stage PDF with links to implementation and automation.
+- [ ] Review PR #14 and verify the merged release before tagging v1.0.0.
+- [ ] Confirm individual eligibility, timing, historical Git contact visibility and the signed-in form’s file restrictions.
+- [ ] Enter the requested name, emails and attendance date privately. Attach the reviewed file, confirm the links and retain the response receipt outside Git.
 
 Optional enhancements include @codex review, skills, scheduled tasks and GitHub Actions.
