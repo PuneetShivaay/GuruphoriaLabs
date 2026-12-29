@@ -254,6 +254,7 @@ main:has(.discovery) {
   padding: 0 8px;
 }
 .syllabus small {
+  white-space: nowrap;
   margin-left: auto;
   font-weight: 400;
 }

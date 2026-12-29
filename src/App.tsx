@@ -67,8 +67,12 @@ function Topic({ t, language, completed }: PageProps) {
         </div>
       </div>
       <section className="panel syllabus">
-        <BookOpen />
-        <h2>{language === "en" ? "Choose a lesson" : "Lesson chunein"}</h2>
+        <div className="panelHead">
+          <span className="tile">
+            <BookOpen size={20} />
+          </span>
+          <h2>{language === "en" ? "Choose a lesson" : "Lesson chunein"}</h2>
+        </div>
         <ol>
           {group.map((p, i) => (
             <li key={p.key}>
