@@ -32,7 +32,9 @@ export function Prediction({
   question,
   language,
   reveal,
+  hideFeedback = false,
 }: {
+  hideFeedback?: boolean;
   question: Question;
   language: Language;
   reveal: (show: boolean) => void;
@@ -57,19 +59,29 @@ export function Prediction({
     <section className="prediction">
       {result ? (
         <>
-          <div role="status">
+          {hideFeedback ? (
             <strong>
-              {n === -1
-                ? en
-                  ? "Correct!"
-                  : "Bilkul sahi!"
-                : en
-                  ? `Output ${n + 1}: you chose ${selection[n]}. Expected ${answer[n]}.`
-                  : `Output ${n + 1}: tumne ${selection[n]} chuna. Sahi jawab ${answer[n]} hai.`}
+              {en
+                ? "Prediction submitted. Feedback hidden."
+                : "Jawab mil gaya. Feedback chhupa hai."}
             </strong>
-            <p>{why[language]}</p>
-          </div>
-          <Score language={language} />
+          ) : (
+            <>
+              <div role="status">
+                <strong>
+                  {n === -1
+                    ? en
+                      ? "Correct!"
+                      : "Bilkul sahi!"
+                    : en
+                      ? `Output ${n + 1}: you chose ${selection[n]}. Expected ${answer[n]}.`
+                      : `Output ${n + 1}: tumne ${selection[n]} chuna. Sahi jawab ${answer[n]} hai.`}
+                </strong>
+                <p>{why[language]}</p>
+              </div>
+              <Score language={language} />
+            </>
+          )}
           <button
             onClick={() => {
               setSelection([]);
