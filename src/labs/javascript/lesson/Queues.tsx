@@ -6,7 +6,9 @@ import { show } from "./guide";
 export function Queues({
   state,
   language,
+  hideValues = false,
 }: {
+  hideValues?: boolean;
   state: LoopState | undefined;
   language: Language;
 }) {
@@ -37,7 +39,7 @@ export function Queues({
       icon: GitBranch,
       items: state?.promises.map(
         (p) =>
-          `P${p.id} · ${p.state}${p.state === "fulfilled" ? " · " + show(p.value) : ""}`,
+          `P${p.id} · ${p.state}${!hideValues && p.state === "fulfilled" ? " · " + show(p.value) : ""}`,
       ),
     },
   ];

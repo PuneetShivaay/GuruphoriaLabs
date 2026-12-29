@@ -91,7 +91,7 @@ export function nextLine(step?: Step) {
     ? step.source.end.line
     : step.source.start.line;
 }
-export function explain(step: Step, language: Language) {
+export function explain(step: Step, language: Language, hideValues = false) {
   const e = step.event;
   const hi = language !== "en";
   const caller = step.stack.at(-1)?.name;
@@ -237,6 +237,10 @@ export function explain(step: Step, language: Language) {
             "The new frame runs first. Its caller waits underneath until this function returns.",
           ];
     case "return":
+      if (hideValues)
+        return hi
+          ? [`${e.name} ka kaam poora hua`, "Iska frame stack se hat gaya."]
+          : [`${e.name} returned`, "Its frame leaves the stack."];
       if (!caller)
         return hi
           ? [
@@ -257,6 +261,10 @@ export function explain(step: Step, language: Language) {
             `Its frame leaves the stack. Control goes back to ${caller}.`,
           ];
     case "bind":
+      if (hideValues)
+        return hi
+          ? [`${e.name} mein value store hui`, "Stack ki depth wahi hai."]
+          : [`${e.name} receives a value`, "Stack depth stays the same."];
       return hi
         ? [
             `${e.name} = ${show(e.value)}`,

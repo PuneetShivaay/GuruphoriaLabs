@@ -3,8 +3,11 @@ test("keyboard and responsive navigation reach a reloadable lesson", async ({
   page,
 }, info) => {
   await page.goto("/");
+  // Wait for the React shell before sending the first real keyboard event.
+  const skip = page.getByText("Skip to content");
+  await expect(skip).toBeAttached();
   await page.keyboard.press("Tab");
-  await expect(page.getByText("Skip to content")).toBeFocused();
+  await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   if (info.project.name === "mobile") {

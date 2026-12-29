@@ -4,9 +4,9 @@ Updated 29 December 2026, IST. Start here in a new conversation. Check the live 
 
 ## Where we stopped
 
-- M1–M8 merged into main. [PR #7](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/7) merged at 7cea69a. The most recent verified source tag is [v0.4.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.4.0) through M6.
-- [PR #8](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8) merged at 13cfbdd. See [review steps](README.md#review-async-functions) and [evidence](evidence/EVIDENCE-PACK.md). M9 has not started.
-- Once authorized, publish an annotated v0.5.0 on the M8 merge and verify the remote target. It covers M7 and M8. Branch from updated main for M9. Stop before M10 for review.
+- M1–M8 are merged and tagged through [v0.5.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.5.0), verified at the M8 merge 13cfbdd. The brand reference [PR #9](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/9) merged at bbf146d after the release target.
+- M9 Teacher Mode is on `feat/m9-teacher-mode` in [PR #10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10). Await founder review. See [review steps](README.md#review-teacher-mode) and [evidence](evidence/EVIDENCE-PACK.md). M10 has not started.
+- If the PR remains open, address review feedback there. After approval, verified merge and authorization, tag the M9 merge v0.6.0 and verify its remote target. Branch from updated main for M10. Stop before M11 for review.
 - If the founder has already merged or tagged, verify the remote and avoid duplicating work. Never move a published tag.
 
 ## Decisions to carry forward
@@ -22,11 +22,16 @@ Guests start without sign-up. Both learning paths use the same lesson IDs. Four 
 - Run `pnpm check` then `pnpm test:browser` with Chrome and port 4175 available. Check `git diff --check`. Record failures and rechecks. Verify both GitHub Actions jobs on the final commit.
 - Use focused feat branches, meaningful commits and one review PR per milestone. Routine implementation decisions are delegated. Ask about changes to scope or teaching behaviour. Maintain this handoff, roadmap, README, brief, architecture, challenge checklist and sanitized evidence as relevant. Record Understand, Plan, Build, Test, Review, Document, Ship and Automate with actual links and outcomes. Keep raw chats, personal data and secrets private.
 
-## Remaining work after M8
+## Classroom handoff
+
+Teacher Mode keeps the paused learner workspace mounted and opens a separate lesson workspace and prediction provider. Class controls live in `src/features/teacher`. See [classroom isolation](ARCHITECTURE.md#classroom-isolation). Exiting restores the original in-memory workspace. Direct classroom links use known lesson routes, example IDs and language only. Explicit saves download plain text. Refresh and navigation can discard edits. Keep teacher actions out of future learner persistence.
+
+Local M9 checks passed with 83 unit tests and 46 Chrome desktop and emulated mobile cases. An automated OBS 32.1.2 Browser Source rehearsal at 1920 × 1080 verified initial masking, a single revealed line and Hinglish guidance. No stream or recording was made. A live class and founder review remain outstanding.
+
+## Remaining work after M9
 
 | Milestone | Next acceptance checks |
 |---|---|
-| M9 · Teacher Mode | Separate teacher activity from learner state. Verify fullscreen, font size, keyboard playback, example switching and independent control of explanation and console visibility. Keep answers hidden across navigation. Review both languages and rehearse in OBS. |
 | M10 · Guest history | Restore paused work, drafts, named saves, bookmarks and history. Validate backup, import, reset and teacher isolation. |
 | M11 · Curriculum | Check the 3 + 4 + 4 + 4 lesson target, both paths, links and deferred prediction formats. |
 | M12 · Release verification | Check correctness, accessibility, performance, hosting, deep links, release revision and rollback. |

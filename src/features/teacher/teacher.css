@@ -1,0 +1,177 @@
+#root:has(.classroom) > :is(header, footer, .skip) {
+  display: none;
+}
+.layout:has(.classroom) {
+  max-width: 1500px;
+  width: 96%;
+  padding: 12px 0;
+}
+.teacher-stage:fullscreen {
+  background: var(--bg);
+  overflow: auto;
+  padding: 12px 2vw;
+}
+.workbench.classroom:focus {
+  outline: none;
+}
+.teacher-tools {
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #0b1d2d0a;
+  margin-bottom: 14px;
+}
+.teacher-row,
+.teacher-row strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.teacher-row strong {
+  font: 600 1rem Poppins;
+  color: var(--primary);
+  margin-right: 8px;
+}
+.teacher-row + .teacher-row {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.workbench .teacher-row button,
+.lesson-tools .enter-class {
+  width: auto;
+  padding: 0 14px;
+  border-radius: 30px;
+  background: var(--soft);
+  color: var(--primary);
+  height: 38px;
+}
+.workbench .teacher-row button:hover,
+.lesson-tools .enter-class:hover {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.workbench .teacher-row :is(button[aria-pressed="true"], .leave),
+.lesson-tools .enter-class {
+  background: var(--primary);
+  color: var(--inverse);
+}
+.teacher-row .leave {
+  margin-left: auto;
+}
+.teacher-row summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 8px;
+}
+.teacher-row select {
+  width: auto;
+  min-width: 110px;
+  height: 38px;
+}
+.teacher-row p,
+.teacher-row small {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.classroom .lesson-top {
+  margin-bottom: 6px;
+}
+.classroom .modes {
+  margin: 6px 0 10px;
+}
+.classroom .source .cm-scroller,
+.classroom .output pre,
+.classroom .guide,
+.classroom .frames,
+.classroom .frame strong,
+.classroom .frame code,
+.classroom .jobs,
+.classroom .prediction,
+.classroom .choices button,
+.classroom .quiz-grid pre,
+.classroom .comparison {
+  font-size: var(--class-size);
+}
+.classroom .transport {
+  top: 0;
+}
+.classroom .lesson-tools,
+.workbench .lesson-tools {
+  flex-wrap: wrap;
+}
+@media (min-width: 931px) {
+  .classroom .transport {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+  .classroom .heading h1 {
+    font-size: 1.55rem;
+  }
+  .classroom .source .cm-scroller {
+    line-height: 1.4;
+  }
+  .classroom .teacher-tools {
+    margin-bottom: 8px;
+  }
+  .classroom .file-bar {
+    height: 43px;
+  }
+  .classroom .line-info {
+    height: 28px;
+  }
+  .classroom .lane {
+    padding-block: 7px;
+  }
+  .classroom .clock {
+    padding-block: 7px;
+  }
+  .classroom .transport {
+    padding-block: 6px;
+  }
+  .classroom .lesson-top {
+    margin-bottom: 0;
+  }
+  .classroom .modes {
+    margin-top: 4px;
+  }
+  .classroom .lesson-tools select {
+    max-width: 240px;
+  }
+  .classroom .guide {
+    min-height: 0;
+    margin: 8px 0;
+    padding: 10px;
+  }
+  .classroom .queue-board {
+    margin-top: 8px;
+  }
+  .classroom .transport {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 740px) {
+  .workbench .lesson-tools .enter-class {
+    width: 100%;
+  }
+  .teacher-row .leave {
+    margin-left: 0;
+  }
+  .workbench .teacher-row button {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    min-height: 42px;
+  }
+  .teacher-tools {
+    padding: 10px;
+  }
+  .classroom .lesson-tools select:first-child {
+    flex-basis: 100%;
+  }
+  .teacher-row strong {
+    width: 100%;
+  }
+}

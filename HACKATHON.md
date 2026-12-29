@@ -2,7 +2,7 @@
 
 [Public repository](https://github.com/PuneetShivaay/GuruphoriaLabs) · [Lifecycle evidence](evidence/EVIDENCE-PACK.md)
 
-The [v0.4.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.4.0) covers M1 through M6. M7 is merged and [M8](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8) is merged for the planned v0.5.0 tag. Check [async suspension and resumption](README.md#review-async-functions). Follow the [practice walkthrough](README.md#review-predict-and-experiment) to verify feedback, retries and output comparison. The workshop date, submission cutoff and accepted evidence format still need verification.
+The [v0.5.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.5.0) covers M1 through M8. [M9](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10) is in review. Follow the [Teacher Mode walkthrough](README.md#review-teacher-mode), [async lesson](README.md#review-async-functions) and [practice walkthrough](README.md#review-predict-and-experiment). The workshop date, submission cutoff and accepted evidence format still need verification.
 
 Use the [architecture record](ARCHITECTURE.md) and [roadmap](ROADMAP.md) to track delivery. Capture a reviewed feature pull request, a successful automated run and a verified release when available.
 
