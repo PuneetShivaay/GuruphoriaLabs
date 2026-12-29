@@ -4,13 +4,27 @@ import { grade, scores, type Attempt, type Question } from "./scoring";
 import "./prediction.css";
 const History = createContext<{
   attempts: Attempt[];
-  record: (a: Attempt) => void;
+  record: (lesson: string, a: Attempt) => void;
 } | null>(null);
-export function Predictions({ children }: { children: ReactNode }) {
+export function Predictions({
+  children,
+  learner,
+}: {
+  children: ReactNode;
+  learner?: {
+    attempts: Attempt[];
+    record: (lesson: string, a: Attempt) => void;
+  };
+}) {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   return (
     <History.Provider
-      value={{ attempts, record: (a) => setAttempts((prev) => [...prev, a]) }}
+      value={
+        learner ?? {
+          attempts,
+          record: (_, a) => setAttempts((prev) => [...prev, a]),
+        }
+      }
     >
       {children}
     </History.Provider>
@@ -33,15 +47,23 @@ export function Prediction({
   language,
   reveal,
   hideFeedback = false,
+  lesson,
+  previous,
 }: {
   hideFeedback?: boolean;
+  lesson: string;
+  previous?: Attempt | null;
   question: Question;
   language: Language;
-  reveal: (show: boolean) => void;
+  reveal: (show: boolean, attempt?: Attempt) => void;
 }) {
   const { record } = useContext(History)!;
-  const [selection, setSelection] = useState<string[]>([]);
-  const [result, setResult] = useState<Attempt>();
+  const [selection, setSelection] = useState<string[]>(
+    previous?.selection ?? [],
+  );
+  const [result, setResult] = useState<Attempt | undefined>(
+    previous ?? undefined,
+  );
   const { answer, options, why } = question;
   const order = answer.length > 1,
     en = language === "en";
@@ -126,9 +148,9 @@ export function Prediction({
             disabled={selection.length !== answer.length}
             onClick={() => {
               const attempt = grade(question, selection);
-              record(attempt);
+              record(lesson, attempt);
               setResult(attempt);
-              reveal(true);
+              reveal(true, attempt);
             }}
           >
             {en ? "Check prediction" : "Jawab check karo"}

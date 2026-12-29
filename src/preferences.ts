@@ -23,11 +23,12 @@ export function readPreferences(): Preferences {
 export function usePreferences() {
   const [prefs, setPrefs] = useState(readPreferences);
   const [temporary, setTemporary] = useState(false);
-  function update(change: Partial<Preferences>) {
+  function update(change: Partial<Preferences>, clear = false) {
     const next = { ...prefs, ...change };
     setPrefs(next);
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      if (clear) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(next));
       setTemporary(false);
     } catch {
       setTemporary(true);

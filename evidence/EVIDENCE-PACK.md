@@ -218,8 +218,27 @@ An isolated portable OBS Studio 32.1.2 scene loaded the local production bundle 
 
 Codex used Git, React and TypeScript, Chrome screenshots, Playwright, OBS and GitHub Actions. Exact model identifier, effort, token usage and message timestamps were unavailable.
 
+## 29 December 2026 · M9 approval, v0.6.0 and M10 (IST, UTC+05:30)
+
+The founder reported merging [PR #10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10), authorized v0.6.0 and requested Guest Learning History with review before M11. Codex verified the remote annotated [v0.6.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.6.0) resolves to the M9 merge [0118f91](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/0118f915dce0e69fcbd7bff03dc180e4bf4fc425).
+
+| Stage | Evidence |
+|---|---|
+| Understand | Guests need to return to the same code and step after refresh, keep independent copies and move their progress manually without an account. |
+| Plan | Use the approved Dexie storage layer and [define conflicts](../ARCHITECTURE.md#guest-backup-conflict-policy-m10) before implementing imports. Preserve local changes on merge. Keep teacher sessions isolated. |
+| Build | [27f91f8](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/27f91f8) adds revisioned storage and validated backup data. [6156083](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/6156083) connects draft restoration, prediction history, bookmarks, named experiments, homepage activity and bilingual data controls. |
+| Test | [ad8373d](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/ad8373d) verifies paused restore with edited optional code and speed, teacher isolation, save rename and deletion, cancelled resets, invalid backups, merge and replacement. A stale tab could not overwrite newer code. A mismatched engine version retained the draft and waited for Run. Blocked IndexedDB left playback usable. |
+| Review | Inspected populated My Progress in English at 1240px and Hinglish at 360px. One completed lesson showed 1/4 and 25%. Tested with disposable browser profiles and synthetic examples. |
+| Document | Added a [guest walkthrough](../README.md#review-guest-history), storage limits, reset behaviour and [continuation notes](../HANDOFF.md#guest-history-handoff). |
+| Ship | Published [PR #11](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11) for review. v0.7.0 awaits approval and merge. |
+| Automate | Formatting, lint, strict TypeScript, 87 unit tests, production build and 56 desktop and emulated mobile Chrome cases passed locally. |
+
+The initial [PR run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52425582768) and [branch run](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52425575621) exposed a mobile backup replacement race. My Progress displayed restored completion before IndexedDB committed. Immediate reload could lose scores. The fix keeps the last settled snapshot visible and marks data controls busy until the write settles. The original reload assertion stayed unchanged. All 20 repeated local history cases passed after the change. See [latest PR checks](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11/checks).
+
+Codex used Git, TypeScript, React, IndexedDB, Playwright, screenshot review and GitHub Actions. Exact model identifier, effort, token counts and message timestamps were unavailable. No real guest backup or learner source was included.
+
 ## Remaining evidence
 
-M9 founder review and learner validation remain pending. M10 has not started. Source tags alone do not establish a verified public deployment.
+M10 founder review and learner validation remain pending. M11 has not started. Source tags alone do not establish a verified public deployment.
 
 For each session retain date and time zone, stage, prompt and response references, model and effort when available, usage if reported, capabilities, decisions, changed files, checks, outcomes and commit or release links. Keep private exports out of public Git history. Include only sanitized evidence in the final upload.

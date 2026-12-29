@@ -1,3 +1,16 @@
+import {
+  storeDraft,
+  useGuest,
+  complete,
+} from "../../../features/history/store";
+import {
+  compatible,
+  engineVersion,
+  lessonVersion,
+  type Draft,
+} from "../../../features/history/model";
+import { LessonActions } from "../../../features/history/Progress";
+import type { Attempt } from "../../../features/prediction/scoring";
 import { Controls } from "../../../features/playback/Controls";
 import {
   lazy,
@@ -47,9 +60,6 @@ type Props = {
   completed: boolean;
   content: LessonContent;
   topic: { slug: string; name: string };
-  initialStep: number;
-  onVisit: (visit: { id: string; step: number }) => void;
-  onComplete: (id: string) => void;
 };
 function StatePanels({
   step,
@@ -144,7 +154,6 @@ type ClassSession = {
   select: (slug: string) => void;
   exit: () => void;
 };
-const ignore = () => {};
 export default function Lesson(props: Props) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -199,9 +208,6 @@ export default function Lesson(props: Props) {
               language={language}
               title={lesson.title[language]}
               completed={false}
-              initialStep={0}
-              onComplete={ignore}
-              onVisit={ignore}
               classroom={{
                 choice,
                 url: lesson.url,
@@ -224,9 +230,6 @@ function Workspace({
   language,
   title,
   completed,
-  initialStep,
-  onVisit,
-  onComplete,
   enter,
   classroom,
   inactive = false,
@@ -236,15 +239,38 @@ function Workspace({
   inactive?: boolean;
 }) {
   const t = labels[language];
-  const [choice, setChoice] = useState(classroom?.choice ?? 0);
-  const [mode, setMode] = useState<"Learn" | "Predict" | "Experiment">("Learn");
-  const [revealed, setRevealed] = useState(false);
-  const en = language === "en";
+  const { history } = useGuest();
+  const [resumed] = useState(() =>
+    classroom ? undefined : history.drafts.find((d) => d.lesson === content.id),
+  );
+  const [choice, setChoice] = useState(
+    () =>
+      classroom?.choice ??
+      Math.max(
+        0,
+        content.examples.findIndex((e) => e.id === resumed?.example),
+      ),
+  );
   const example = content.examples[choice]!;
-  const [source, setSource] = useState(example.source);
+  const [stale, setStale] = useState(!!resumed && !compatible(resumed));
+  const [seed, setSeed] = useState({
+    code: resumed?.source ?? example.source,
+    manual: stale,
+  });
+  const [mode, setMode] = useState<Draft["mode"]>(
+    seed.code !== example.source || stale
+      ? "Experiment"
+      : (resumed?.mode ?? "Learn"),
+  );
+  const [answer, setAnswer] = useState<Attempt | null>(
+    mode === "Predict" ? (resumed?.result ?? null) : null,
+  );
+  const revealed = answer !== null;
+  const en = language === "en";
+  const [source, setSource] = useState(seed.code);
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<Result>();
-  const [busy, setBusy] = useState(true);
+  const [busy, setBusy] = useState(!stale);
   const [fullscreen, setFullscreen] = useState(
     () =>
       !!classroom &&
@@ -254,7 +280,12 @@ function Workspace({
   const workspace = useRef<HTMLElement>(null);
   const steps = result?.ok ? result.steps : [];
   const error = result && !result.ok ? result.error : undefined;
-  const player = usePlayback(steps.length, initialStep);
+  const player = usePlayback(
+    steps.length,
+    stale ? 0 : (resumed?.step ?? 0),
+    2200,
+    resumed?.speed,
+  );
   const { index, seek, play } = player;
   const step = steps[index];
   const presenting = !!classroom;
@@ -273,10 +304,36 @@ function Workspace({
   const finished = step?.event.key === content.completion;
   const original = source === example.source;
   const guided = original && example.required;
+  const speed = player.speed;
+  const draftStep = step ? index : 0;
+  const lesson = content.id;
+  const exampleId = example.id;
   useEffect(() => {
-    if (!inactive && step && guided && !completed && !finished)
-      onVisit({ id: content.id, step: index });
-  }, [inactive, step, guided, completed, finished, onVisit, content.id, index]);
+    if (presenting || busy || stale) return;
+    storeDraft({
+      lesson,
+      example: exampleId,
+      source,
+      mode,
+      speed,
+      result: answer,
+      step: draftStep,
+      engine: engineVersion,
+      version: lessonVersion,
+      at: Date.now(),
+    });
+  }, [
+    presenting,
+    busy,
+    stale,
+    lesson,
+    exampleId,
+    source,
+    mode,
+    speed,
+    answer,
+    draftStep,
+  ]);
   const line = nextLine(steps[index + 1]);
   const guide = step ? explain(step, language, limit !== Infinity) : null;
 
@@ -284,6 +341,8 @@ function Workspace({
     (code: string) => {
       cover();
       setMode("Experiment");
+      setAnswer(null);
+      setStale(false);
       job.current?.abort();
       setBusy(false);
       setSource(code);
@@ -306,16 +365,17 @@ function Workspace({
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
-      if (active) void prepare(example.source);
+      if (active && !seed.manual) void prepare(seed.code);
     });
     return () => {
       active = false;
       job.current?.abort();
     };
-  }, [example, prepare]);
+  }, [prepare, seed]);
   useEffect(() => {
-    if (!inactive && finished && guided) onComplete(content.id);
-  }, [inactive, finished, guided, onComplete, content.id]);
+    if (!presenting && !inactive && finished && guided && !stale)
+      complete(lesson);
+  }, [presenting, inactive, finished, guided, lesson, stale]);
   useEffect(() => {
     const change = () =>
       setFullscreen(!!document.fullscreenElement?.contains(workspace.current));
@@ -324,16 +384,34 @@ function Workspace({
   }, []);
 
   function resetCode(id: number) {
-    if (!original && !window.confirm(choice === id ? t.discard : t.switch))
+    if (
+      !original &&
+      (classroom || choice === id) &&
+      !window.confirm(choice === id ? t.discard : t.switch)
+    )
       return;
-    seek(0);
     const next = content.examples[id]!;
-    edit(next.source);
-    setMode("Learn");
-    setRevealed(false);
+    const prior =
+      classroom || choice === id
+        ? undefined
+        : history.drafts.find(
+            (d) => d.lesson === lesson && d.example === next.id,
+          );
+    const code = prior?.source ?? next.source;
+    const outdated = !!prior && !compatible(prior);
+    const nextMode =
+      outdated || code !== next.source
+        ? "Experiment"
+        : (prior?.mode ?? "Learn");
+    edit(code);
+    setBusy(!outdated);
+    setSeed({ code, manual: outdated });
+    setChoice(id);
+    setMode(nextMode);
+    setStale(outdated);
+    setAnswer(nextMode === "Predict" ? (prior?.result ?? null) : null);
+    player.restore(outdated ? 0 : (prior?.step ?? 0), prior?.speed ?? speed);
     setRevision((v) => v + 1);
-    if (choice === id) void prepare(next.source);
-    else setChoice(id);
   }
   function run() {
     if (busy) {
@@ -342,6 +420,7 @@ function Workspace({
       return;
     }
     seek(0);
+    setStale(false);
     if (!source.trim()) return;
     void prepare(source).then((ok) => {
       if (ok) play();
@@ -470,6 +549,23 @@ function Workspace({
           )}
         </div>
       </div>
+      {!presenting && (
+        <LessonActions
+          key={example.id}
+          language={language}
+          lesson={lesson}
+          example={example.id}
+          busy={busy}
+          stale={stale}
+        />
+      )}
+      {stale && (
+        <p role="alert">
+          {en
+            ? "This draft uses a different lesson or engine version. Your code is intact. Choose Run to restart."
+            : "Draft ka version alag hai. Code surakshit hai. Run se dobara shuru karo."}
+        </p>
+      )}
       <div className="modes">
         {(["Learn", "Predict", "Experiment"] as const).map((name) => (
           <button
@@ -480,7 +576,7 @@ function Workspace({
               if (mode === name) return;
               cover();
               seek(0);
-              setRevealed(false);
+              setAnswer(null);
               setMode(name);
               if (!result && !busy) void prepare(example.source);
             }}
@@ -504,10 +600,12 @@ function Workspace({
             question={questionFor(example)}
             language={language}
             hideFeedback={presenting && !display.guide}
-            reveal={(show) => {
+            lesson={lesson}
+            previous={answer}
+            reveal={(_, attempt) => {
               cover();
               seek(0);
-              setRevealed(show);
+              setAnswer(attempt ?? null);
             }}
           />
         </div>
@@ -538,7 +636,7 @@ function Workspace({
               >
                 <Editor
                   key={example.id + revision}
-                  initial={example.source}
+                  initial={seed.code}
                   line={error?.at.line ?? line}
                   invalid={!!error}
                   onEdit={edit}

@@ -28,7 +28,7 @@ export const english = {
   previous: "Previous topic",
   empty: "No lessons completed yet",
   local:
-    "Lesson completion is temporary in this preview. Refreshing or closing the tab clears it.",
+    "Guest progress stays in this browser profile on this site. It does not sync. Clearing site data removes it.",
   missing: "Page not found",
   back: "Return home",
   error: "This page could not load.",
@@ -66,7 +66,7 @@ export const copy: Record<Language, Copy> = {
     previous: "Pichhla topic",
     empty: "Abhi koi lesson poora nahi hua",
     local:
-      "Abhi tab ko refresh ya band karne par lesson ki progress mit jaayegi.",
+      "Guest progress isi site aur browser profile mein rehti hai. Sync nahi hoti. Site data clear karne par mit jaayegi.",
     missing: "Page nahi mila",
     back: "Home par jaayein",
     error: "Page load nahi hua.",

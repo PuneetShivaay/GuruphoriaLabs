@@ -29,9 +29,7 @@ test("featured trace plays, pauses and opens the original lesson without credit"
     page.getByRole("heading", { name: "Promise resolution" }),
   ).toBeVisible();
 });
-test("catalogue previews, tour and in-session guided resume", async ({
-  page,
-}) => {
+test("catalogue previews, tour and durable guided resume", async ({ page }) => {
   await page.goto("/labs");
   await expect(page.getByText(/4 lessons · 21 min/)).toBeVisible();
   const previews = page.getByRole("article").filter({ hasText: "Coming soon" });
@@ -51,5 +49,5 @@ test("catalogue previews, tour and in-session guided resume", async ({
     page.getByRole("button", { name: "Play", exact: true }),
   ).toBeVisible();
   await page.reload();
-  await expect(page.getByText("Step 1 / 10")).toBeVisible();
+  await expect(page.getByText("Step 2 / 10")).toBeVisible();
 });

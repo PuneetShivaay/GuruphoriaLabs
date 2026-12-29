@@ -35,13 +35,23 @@ Approved on 28 December 2026. The first interactive lesson uses the React toolch
 
 ## Data and delivery
 
+### Guest backup conflict policy (M10)
+
+The [guest store](src/features/history/store.ts) loads the profile through Dexie before rendering. IndexedDB schema 1 keeps a revisioned guest row. One transaction checks the previous revision and writes a snapshot. Edits during a write coalesce into the next snapshot. A stale writer or unavailable database keeps the tab usable in memory and warns the learner to export before reload. Theme and language remain separate in localStorage.
+
+Drafts are keyed by lesson and example. The latest draft opens by default. Compatible source runs through the bounded interpreter to rebuild a paused trace. Version mismatches retain source and require an explicit restart. Teacher workspaces bypass drafts, bookmarks, completion and learner attempts. A named experiment snapshots a draft and has its own ID.
+
+The [v1 schema](src/features/history/model.ts) validates known lesson and example IDs, unique keys, submitted answers, bounded source, settings and required fields. Files are limited to 10 MiB. History supports up to 500 named saves and 10,000 attempts within the size budget. The source field permits up to 100,000 characters to preserve invalid drafts. The engine still enforces its 12,000 code-unit simulation limit. Backups contain plain text, including personal code. Import never executes source. Add explicit migrations before removing IDs, changing scoring semantics or accepting another schema version.
+
+Preview a validated v1 file before applying it. Merge keeps this browser's preferences, active lesson drafts and local ordering of first attempts. Union completions and bookmarks. Append attempts and named saves with new record IDs only. For a repeated ID, the local record wins. Same-name saves with different IDs remain separate. Replacement requires confirmation and uses the backup in full. Resetting progress removes affected drafts, completions and attempts while preserving bookmarks and named experiments. Clearing all data also removes bookmarks, saves and preferences. Reject unknown schema versions until an explicit migration exists.
+
 Keep teacher activity separate from learner writes except for explicit saves. If browser storage fails, preserve the active session in memory and explain that it may be lost. Validate backups and preview conflicts before merge or replacement. Share only selected source and lesson identity. Never silently include personal history.
 
 Use focused commits explaining the change and its purpose. Each implementation pull request should link requirements, checks, review findings and evidence. Run automated checks through GitHub Actions, verify a preview, then verify the approved release in a clean browser. Document the release revision and rollback procedure.
 
 ## Implementation choices to validate
 
-M4 loads the lesson and CodeMirror separately. [Shared playback](src/features/playback/usePlayback.ts) controls a trace index and speed. The [JavaScript lesson](src/labs/javascript/lesson/Lesson.tsx) derives the stack, output, next line and localized guidance from that position. Source changes cancel any pending simulation and invalidate playback. The app keeps temporary completion by lesson ID until the M10 storage work.
+M4 loads the lesson and CodeMirror separately. [Shared playback](src/features/playback/usePlayback.ts) controls a trace index and speed. The [JavaScript lesson](src/labs/javascript/lesson/Lesson.tsx) derives the stack, output, next line and localized guidance from that position. Source changes cancel any pending simulation and invalidate playback. The guest profile records completion by stable lesson ID.
 
 M5 adds a per-run [virtual scheduler](src/labs/javascript/engine/eventLoop.ts). Only the interpreter retains executable callback definitions and scope bindings. Snapshot consumers receive IDs, virtual deadlines, queue order and Promise results. Changing playback speed leaves the underlying simulation unchanged.
 
@@ -49,13 +59,13 @@ M5 adds a per-run [virtual scheduler](src/labs/javascript/engine/eventLoop.ts). 
 
 The [catalogue](src/features/catalogue/catalogue.ts) joins ordered topic metadata with published lessons. Preview topics and upcoming labs contribute no minutes or completion credit. The [homepage player](src/features/catalogue/Demo.tsx) requests a trace from the same simulator as the lesson and presents selected snapshots. Its playback and completion state stay separate from lesson progress.
 
-The app keeps the latest unfinished guided position and completed lesson IDs in memory. Navigation restores the original guided example paused. The recommendation falls back to the first unfinished lesson, then review. M10 covers durable guest progress and drafts.
+The app uses the latest guest draft to recommend an unfinished lesson. The recommendation falls back to the first unfinished lesson, then review. Recent activity links directly to the most recently visited example in each lesson.
 
 ### Prediction and experiment boundaries
 
 The [JavaScript question adapter](src/labs/javascript/lesson/questions.ts) supplies choices, expected console lines and bilingual explanations for the curated examples. Keep example IDs unique across distinct questions. Reusing an example intentionally shares its history. Current ordering questions require distinct output lines. Single-line questions use authored distractors.
 
-The [shared scoring module](src/features/prediction/scoring.ts) validates a complete selection and finds the first differing position. The app retains submissions in memory across internal routes. Accuracy uses one first attempt per example. The remaining submissions count separately as retries. Predict omits the trace and guidance from the interface until submission. This is practice with client-side answers.
+The [shared scoring module](src/features/prediction/scoring.ts) validates a complete selection and finds the first differing position. The guest profile retains submitted attempts across routes and reloads. Teacher submissions use a separate in-memory provider. Accuracy uses one first attempt per example. The remaining submissions count separately as retries. Predict omits the trace and guidance from the interface until submission. This is practice with client-side answers.
 
 Experiment uses the existing bounded interpreter. Only finished edits display the comparison with the authored output. Restore the original before predicting again so the question and code agree. Edited output cannot complete a guided lesson.
 
@@ -67,6 +77,6 @@ The [interpreter](src/labs/javascript/engine/simulate.ts) owns each suspended ge
 
 Entering Teacher Mode pauses playback and keeps the learner workspace mounted and hidden. A separate workspace owns its editor, trace, settings and [prediction history](src/features/prediction/Prediction.tsx). It receives no-op visit and completion callbacks. Direct classroom links resolve only published lessons and known example IDs. An unknown example falls back to the guided example. The class language is selected locally. Exiting an in-page demonstration restores the paused learner workspace.
 
-The [presentation hook](src/features/teacher/usePresentation.ts) handles shortcuts, explanation visibility and a limit on revealed rows. The JavaScript views omit covered rows, locals, Promise values and output comparisons. The explanation toggle also controls prediction feedback. The teaching source and error diagnostics remain visible. These are presentation controls, not access restrictions. Explicit saves download the selected source locally. Keep M10 storage writes outside the classroom workspace.
+The [presentation hook](src/features/teacher/usePresentation.ts) handles shortcuts, explanation visibility and a limit on revealed rows. The JavaScript views omit covered rows, locals, Promise values and output comparisons. The explanation toggle also controls prediction feedback. The teaching source and error diagnostics remain visible. These are presentation controls, not access restrictions. Explicit saves download the selected source locally. The classroom never writes learner history.
 
 M3 uses Acorn for syntax and locations, followed by explicit validation and a custom interpreter. The [engine contract](docs/call-stack-engine.md) describes cooperative cancellation and resource limits. Evaluate whether a worker is needed when measuring responsiveness during integration. Record consequential changes here with rationale and verification.
