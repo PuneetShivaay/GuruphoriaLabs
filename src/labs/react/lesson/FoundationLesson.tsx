@@ -1,3 +1,8 @@
+import { SelfRating, ReviewPanel } from "./ReviewPanel";
+import { useReview } from "./review";
+import { PredictionInput } from "./PredictionInput";
+import { prediction, evaluatePrediction } from "./predictions";
+import type { Attempt } from "../../../features/prediction/scoring";
 import { EffectDiagram } from "./EffectDiagram";
 import { effectSnapshot } from "./effectLessons";
 import { TemperatureInputs } from "./TemperatureInputs";
@@ -22,7 +27,7 @@ import { RenderDiagram } from "./RenderDiagram";
 type Draft = {
   source: string;
   dirty: boolean;
-  answer: string | undefined;
+  answer: Attempt | undefined;
   index: number;
 };
 type Variant = 0 | 1 | 2;
@@ -45,7 +50,13 @@ export function FoundationLesson(props: Props) {
           {first} <span>{rest.join(" ")}</span>
         </>
       }
-      goal={lesson.goal[language]}
+      goal={
+        mode === "Predict"
+          ? en
+            ? "Read the code before revealing the result."
+            : "Nateeja dekhne se pehle code padho."
+          : lesson.goal[language]
+      }
     >
       <Session
         key={key}
@@ -59,6 +70,7 @@ export function FoundationLesson(props: Props) {
           setVariant(nextExample);
         }}
       />
+      {mode === "Learn" && <ReviewPanel id={lesson.id} language={language} />}
       <div className="batch-note">
         <span>
           ~{lesson.minutes} min ·{" "}
@@ -88,6 +100,9 @@ function Session({
   change: (draft: Draft, mode: LearningMode, index: Variant) => void;
 }) {
   const example = lesson.examples[variant];
+  const item = prediction(lesson.id, variant, example);
+  const { record, attempts } = useReview();
+  const history = attempts.filter((entry) => entry.id === item.id);
   const en = language === "en";
   const text = learningLabels[language];
   const experiment = mode === "Experiment";
@@ -162,7 +177,8 @@ function Session({
     change({ source, dirty: !job, index: player.index, answer }, next, index);
   }
   const question =
-    lesson.model === "timer"
+    item.prompt?.[language] ??
+    (lesson.model === "timer"
       ? en
         ? "How many timers remain after unmount?"
         : "Unmount ke baad kitne timers bachenge?"
@@ -178,7 +194,7 @@ function Session({
             : lesson.clicks + " click ke baad kya dikhega?"
           : en
             ? "What appears on screen?"
-            : "Screen par kya dikhega?";
+            : "Screen par kya dikhega?");
   return (
     <>
       <ModeSelector
@@ -227,19 +243,16 @@ function Session({
             ) : masked ? (
               <div className="batch-notice">
                 <h2>{question}</h2>
-                <div className="choices">
-                  {example.choices.map((choice) => (
-                    <button
-                      key={choice}
-                      onClick={() => {
-                        setAnswer(choice);
-                        player.seek(trace.length - 1);
-                      }}
-                    >
-                      {choice}
-                    </button>
-                  ))}
-                </div>
+                <PredictionInput
+                  item={item}
+                  language={language}
+                  submit={(selection) => {
+                    const attempt = evaluatePrediction(item, selection);
+                    record(attempt);
+                    setAnswer(attempt);
+                    player.seek(trace.length - 1);
+                  }}
+                />
               </div>
             ) : lesson.model === "title" || lesson.model === "timer" ? (
               <EffectDiagram
@@ -339,15 +352,37 @@ function Session({
                     {answer && (
                       <>
                         <strong>
-                          {answer === display
+                          {answer.difference === -1
                             ? en
                               ? "Correct!"
                               : "Sahi!"
                             : (en ? "You chose " : "Tumne chuna ") +
-                              answer +
+                              answer.selection.join(" → ") +
                               ". "}{" "}
-                          {display}
+                          {item.kind === "single"
+                            ? display
+                            : item.answer.join(" → ")}
                         </strong>
+                        <p>
+                          {en ? "First try" : "Pehli baar"} ·{" "}
+                          {history[0]?.difference === -1 ? "✓" : "✗"} ·{" "}
+                          {en ? "Attempts" : "Koshish"} {history.length}
+                        </p>
+                        {answer.difference !== -1 && (
+                          <p>
+                            {en ? "First mismatch" : "Pehla fark"} ·{" "}
+                            {answer.selection[answer.difference]} →{" "}
+                            {item.answer[answer.difference]}
+                          </p>
+                        )}
+                        <button
+                          onClick={() => {
+                            player.seek(0);
+                            player.play();
+                          }}
+                        >
+                          {en ? "Replay steps" : "Steps phir dekho"}
+                        </button>
                         <button
                           onClick={() => {
                             setAnswer(undefined);
@@ -358,7 +393,13 @@ function Session({
                         </button>
                       </>
                     )}
-                    <p>{example.why[language]}</p>
+                    <p>
+                      {item.kind === "order" && answer
+                        ? en
+                          ? "App returns Welcome. React calls Welcome before committing the heading."
+                          : "App se Welcome milta hai. Heading commit karne se pehle React Welcome ko bulata hai."
+                        : example.why[language]}
+                    </p>
                     {variant === 2 && (
                       <>
                         <p>{lesson.fix[language]}</p>
@@ -428,6 +469,7 @@ function Session({
           <details>
             <summary>Interview · {lesson.interview[language]}</summary>
             {lesson.answer[language]}
+            <SelfRating id={lesson.id} language={language} />
           </details>
         </div>
       )}

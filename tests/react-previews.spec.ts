@@ -390,3 +390,111 @@ test("ten lessons connect through path, topic, prerequisite and JS links", async
     "/labs/javascript/call-stack/basic-execution",
   );
 });
+
+test("module scores and interview confidence are independent of lesson completion", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  const panel = page.locator(".course-review");
+  await page
+    .locator(".lesson-prompts summary")
+    .filter({ hasText: "Interview" })
+    .click();
+  const rating = button(page, "I can explain this");
+  expect(
+    await rating.evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      return width > height;
+    }),
+  ).toBe(true);
+  await rating.click();
+  await expect(panel).toContainText("Interviews ready · 1/10");
+  await panel.locator("summary").click();
+  for (const sequence of [
+    ["Render", "DOM", "Tara", "7+2", "total"],
+    ["Commit", "Props", "name", "9", "score"],
+  ]) {
+    for (const option of sequence)
+      await panel.getByRole("button", { name: option, exact: true }).click();
+    await expect(panel.locator("ol li")).toHaveCount(5);
+    if (sequence[0] === "Render") {
+      await expect(panel).toContainText("First 0/5");
+      await button(page, "Retake assessment").click();
+      await expect(panel.locator("ol")).toHaveCount(0);
+    }
+  }
+  await expect(panel).toContainText("First 0/5 · Latest 5/5");
+  await expect(page.locator(".path-heading strong")).toHaveText("0 / 10");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Props and component tree");
+  await panel.locator("summary").click();
+  await expect(panel).toContainText("First 0/5 · Latest 5/5");
+});
+test("prediction retries hide prior results and keep the first attempt", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  await button(page, "Predict").click();
+  await button(page, "Practice").click();
+  const check = button(page, "Check answer");
+  await expect(check).toBeDisabled();
+  for (const option of ["App", "Commit", "Welcome"])
+    await button(page, option).click();
+  await check.click();
+  await expect(page.locator(".batch-feedback")).toContainText(
+    "First mismatch · Commit → Welcome",
+  );
+  await button(page, "Replay steps").click();
+  await expect(page.locator(".transport .play")).toHaveText("Pause");
+  await button(page, "Try again").click();
+  await expect(
+    page.locator(
+      ".render-flow,.transport,.course-review,.batch-feedback,.lesson-prompts",
+    ),
+  ).toHaveCount(0);
+  for (const option of ["App", "Welcome", "Commit"])
+    await button(page, option).click();
+  await check.click();
+  await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+  await button(page, "Learn").click();
+  await expect(page.locator(".course-review")).toContainText(
+    "First try 0/1 · Latest 1/1 · Retries 1",
+  );
+});
+test("typed, multiple and boolean predictions use the practice example", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/preview/react/state-and-events/variables",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  for (const id of ["3", "4", "7"]) {
+    if (id !== "3") {
+      await page.locator(".course-topics summary").click();
+      await page.locator(".course-topics select").selectOption(id);
+      await expect(page.locator(".trail")).toContainText("Lesson 0" + id);
+    }
+    await button(page, "Predict").click();
+    await button(page, "Practice").click();
+    if (id === "3") await page.getByLabel("Your prediction").fill("4");
+    if (id === "4") {
+      await button(page, "Before 4").click();
+      await button(page, "Likes 6").click();
+    }
+    await button(page, id === "7" ? "True" : "Check answer").click();
+    await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});

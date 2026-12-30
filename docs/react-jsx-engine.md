@@ -94,3 +94,11 @@ The [remaining examples](../src/labs/react/lesson/advancedLessons.ts) use the ex
 The [two lessons](../src/labs/react/lesson/effectLessons.ts) use the M19 controlled worker. Lesson 9 compares a changing dependency, no list and an empty list. Its prediction concerns the virtual title after effects run, which may differ from committed button text. Lesson 10 requests one click and a final unmount. It compares a changing interval delay, a fixed timer and a missing cleanup. Its prediction concerns remaining interval handles. No real browser title, callback scheduling or elapsed time is involved.
 
 The [diagram](../src/labs/react/lesson/EffectDiagram.tsx) shows only the selected trace prefix. Cleanup reports the dependencies captured by the outgoing setup. The next setup supplies the new list. The educational model uses one App effect per authored example. The separate M19 inspector remains available for Strict Mode comparisons. All ten lessons use the same path and topic selector. Prior lessons are suggestions, never locks.
+
+## M23 review and proficiency
+
+In Learn, open Interview for a self-rating and Proficiency for the optional five-question module assessment. Both lessons in a module share the assessment. Results appear after question five. The latest score counts toward the 80% target, with no gate on navigation. The first score stays visible after retries.
+
+Predict keeps a separate attempt history per example. Single and boolean choices submit immediately. Ordering, multiple selection and typed entries use Check answer. Typed answers compare trimmed text, never evaluated code. A multiple selection is normalized to option order before grading. Replay uses the existing trace. Retry hides the diagram, controls, feedback and review panels. [Local checklist](../HANDOFF.md#where-we-stopped).
+
+Completed scores and ratings live only for the current preview session. They do not write to JavaScript learner history or affect guided lesson completion.

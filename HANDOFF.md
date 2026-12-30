@@ -4,12 +4,19 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M22 · React lessons 9–10 · Local review.** Stay on `feat/m20-react-foundations`. M20 and M21 are local commits `f9ca074` and `58f94b5` based on [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). GitHub main remains at `70c5194`. M22 is uncommitted. No push, PR or release. Wait for review and batch future publication.
+**M23 · Predictions, assessments and proficiency · Local review.** Stay on `feat/m20-react-foundations`. Local commits M20 `f9ca074`, M21 `58f94b5` and M22 `0cfd793` follow [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). M23 is uncommitted. Wait for founder review. No PR until M24. Approved batches cover M20–24, M25–27 and M28–29.
+
+1. Start `pnpm dev`. Open [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx) → Predict → Practice. Pick App, Commit, Welcome. Check the first mismatch, replay and retry with App, Welcome, Commit. Learn should show a first miss and a latest success.
+2. Try Practice in Predict on [Variables](http://127.0.0.1:5173/preview/react/state-and-events/variables) for typed input, [Snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots) for multiple selections and [Child renders](http://127.0.0.1:5173/preview/react/rendering/children) for true or false.
+3. In Learn, expand Interview and choose a confidence rating. Under Proficiency open the module assessment, answer five questions and retake it. First and latest scores stay separate. A score below 4/5 leaves the next lesson available.
+4. Completed attempts and ratings survive navigation within the preview. Incomplete assessment answers reset on leaving Learn or the lesson. Reloading or leaving the preview clears the session. M26 owns durable guest history. Six milestones remain after M23, beginning with experiment verification. [M23 evidence](evidence/EVIDENCE-PACK.md#milestone-23).
+
+## M22 review reference
 
 1. Run `pnpm dev` and open [Dependencies](http://127.0.0.1:5173/preview/react/effects/dependencies). At the second commit the button reads Count 1 but the virtual title still reads Count 0. Step forward to see the title update. Compare Practice without a list and Mistake with an empty list.
 2. Follow the link to [Cleanup](http://127.0.0.1:5173/preview/react/effects/cleanup). Follow timer 1 through cleanup and timer 2 through unmount. Rewind from zero active timers to one. Mistake should leave two. The title and timers are simulated entirely inside the worker.
 3. Try Predict, Experiment and Hinglish. Open Learn by topic to jump to another lesson, revisit the suggested prerequisite or open the JavaScript reference in a new tab. Drafts last for one lesson. Completion resets when leaving the preview or reloading.
-4. Ten lessons are available locally. Production still lists React as Coming Soon. Seven milestones follow M22, starting with predictions and assessments in M23. [Verification](evidence/EVIDENCE-PACK.md#milestone-22) · [Model](docs/react-jsx-engine.md#m22-effects-lessons).
+4. Ten lessons are available locally. Production still lists React as Coming Soon. [Verification](evidence/EVIDENCE-PACK.md#milestone-22) · [Model](docs/react-jsx-engine.md#m22-effects-lessons).
 
 ## M21 review reference
 

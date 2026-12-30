@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 23
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations` after M22 approval and local commit `0cfd793`. The founder approved grouping M20–24 in the next PR.
+
+**Understand and plan.** Separate guided completion, first attempts, latest results and self-reported confidence. Keep all modules accessible regardless of score. Use the [approved review scope](../docs/react-lab.md#4-learn-predict-and-experiment).
+
+**Build.** The [prediction definitions](../src/labs/react/lesson/predictions.ts) and batching exercise supply 30 stable IDs across single, multiple, ordered, typed and boolean answers. The shared grader compares selections. Retry hides results and replay follows the recorded trace. Each of [five assessments](../src/labs/react/lesson/assessments.ts) has two concept, two prediction and one debugging question. [Proficiency](../src/labs/react/lesson/ReviewPanel.tsx) separates first and latest scores, ten interview self-ratings and the recommended 4/5 threshold from completion.
+
+**Test and review.** Local pnpm check passed with 222 tests across 20 files, including [assessment and prediction checks](../src/labs/react/lesson/review.test.ts). All 28 React Chrome cases passed on desktop and emulated mobile. The [browser tests](../tests/react-previews.spec.ts) include a 0/5 to 5/5 retake, a missed ordering question followed by replay and correction, and switching lessons without losing scores. Manual inspection at 1440 and 360 CSS pixels exposed narrow answer buttons despite no page overflow. Adjusted button width, inspected again and added a layout assertion. All six targeted desktop and mobile cases passed again. No physical phone, Firefox or full cross-lab browser run for M23.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), [engine notes](../docs/react-jsx-engine.md#m23-review-and-proficiency), architecture and roadmap. Scores are in memory for this development preview. No M23 commit, push, deployment or PR. Wait for review before M24.
+
 ## Milestone 22
 
 31 December 2026 IST · Local review on `feat/m20-react-foundations` after M21 approval and local commit `58f94b5`. No publication requested.

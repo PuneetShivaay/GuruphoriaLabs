@@ -1,3 +1,6 @@
+import { SelfRating, ReviewPanel } from "./ReviewPanel";
+import { useReview } from "./review";
+import { batchPrediction } from "./predictions";
 import { Link } from "react-router";
 import "../../../features/learning/workbench.css";
 import { useState, useCallback, useEffect } from "react";
@@ -86,6 +89,7 @@ export default function BatchingLesson({
           setStrategy(nextStrategy);
         }}
       />
+      {mode === "Learn" && <ReviewPanel id="5" language={language} />}
     </LessonShell>
   );
 }
@@ -196,6 +200,8 @@ function LessonSession({
   const experiment = mode === "Experiment";
   const heading = en ? "Update queue" : "Update ki queue";
   const answer = answers.at(-1);
+  const { record, attempts } = useReview();
+  const history = attempts.filter((item) => item.id === "react-5-" + strategy);
   const correct = String(answer) === final?.display;
 
   const canClick =
@@ -295,6 +301,8 @@ function LessonSession({
                     <button
                       key={n}
                       onClick={() => {
+                        if (!final?.display) return;
+                        record(batchPrediction(strategy, final.display, n));
                         setAnswers([...answers, n]);
                         setMasked(false);
                         player.seek(trace.length - 1);
@@ -336,6 +344,19 @@ function LessonSession({
                   {en ? " Result: " : " Nateeja: "}
                   {final.display}
                 </strong>
+                <p>
+                  {en ? "First try" : "Pehli baar"} ·{" "}
+                  {history[0]?.difference === -1 ? "✓" : "✗"} ·{" "}
+                  {en ? "Attempts" : "Koshish"} {history.length}
+                </p>
+                <button
+                  onClick={() => {
+                    player.seek(0);
+                    player.play();
+                  }}
+                >
+                  {en ? "Replay steps" : "Steps phir dekho"}
+                </button>
                 <p>
                   {strategy === "mixed"
                     ? en
@@ -470,6 +491,7 @@ function LessonSession({
             {en
               ? "Use an updater when the next value depends on pending state. React processes the queue in order."
               : "Jab agli value pending state par ho tab updater bhejo. React queue ko kram mein padhta hai."}
+            <SelfRating id="5" language={language} />
           </details>
         </div>
       )}
