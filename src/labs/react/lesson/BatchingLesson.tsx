@@ -1,15 +1,16 @@
+import { ExperimentTools } from "./ExperimentTools";
+import { useAutoRun } from "./useAutoRun";
+import { SelfRating, ReviewPanel } from "./ReviewPanel";
+import { useReview } from "./review";
+import { batchPrediction } from "./predictions";
+import { Link } from "react-router";
 import "../../../features/learning/workbench.css";
-import { useState, useCallback, useEffect, useRef } from "react";
-import { javascript } from "@codemirror/lang-javascript";
-import { Layers, Play, Undo2, Maximize2, Minimize2 } from "lucide-react";
+import { useState, useCallback, useEffect } from "react";
+import { Layers, Play, Undo2 } from "lucide-react";
 import type { Language } from "../../../content";
 import { VisualWorkspace } from "../../../features/learning/VisualWorkspace";
 import { ModeSelector } from "../../../features/learning/LessonNavigation";
 import type { LearningMode } from "../../../features/learning/options";
-import {
-  SourceEditor,
-  type SourceEditorProps,
-} from "../../../features/learning/SourceEditor";
 import { Guidance } from "../../../features/learning/Guidance";
 import { learningLabels } from "../../../features/learning/labels";
 import { Controls } from "../../../features/playback/Controls";
@@ -21,38 +22,14 @@ import {
   counterResult,
   readFrame,
   explainFrame,
-  previewPath,
   type Strategy,
 } from "./batching";
 import { BatchDiagram } from "./BatchDiagram";
 import "../../../features/prediction/prediction.css";
 import "./batching.css";
 
-const jsx = javascript({ jsx: true });
-
-// Keep CodeMirror mounted during edits and seed it again only for explicit resets.
-function CounterEditor(props: SourceEditorProps) {
-  const [initial] = useState(props.initial);
-  return <SourceEditor {...props} initial={initial} syntax={jsx} />;
-}
-const outline = [
-  ["Fundamentals", "JSX and rendering", "Props and component tree"],
-  ["State and events", "Variables and state", "Events and snapshots"],
-  ["State updates", "State updates & batching", "Objects and arrays"],
-  ["Rendering and communication", "Parent and child renders", "Lifting state"],
-  ["Effects", "Dependencies", "Cleanup"],
-].flatMap(([group, ...titles], moduleIndex) =>
-  titles.map((title, i) => {
-    const id = String(moduleIndex * 2 + i + 1);
-    return {
-      id,
-      title,
-      group: group!,
-      ...(id === "5" ? { url: previewPath } : {}),
-    };
-  }),
-);
-
+import { LessonShell, LessonEditor, type Progress } from "./LessonShell";
+import { outline } from "./foundations";
 type Session = {
   source: string;
   index: number;
@@ -74,73 +51,48 @@ function newSession(strategy: Strategy, calls = 3): Session {
   };
 }
 
-export default function BatchingLesson({ language }: { language: Language }) {
+export default function BatchingLesson({
+  language,
+  completed,
+  finish,
+}: Progress) {
   const [mode, setMode] = useState<LearningMode>("Learn");
   const [strategy, setStrategy] = useState<Strategy>("replacement");
   const [saved, setSaved] = useState<Record<string, Session>>({});
-  const [complete, setComplete] = useState(false);
-  const [fullscreen, setFullscreen] = useState(false);
-  const article = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const change = () =>
-      setFullscreen(document.fullscreenElement === article.current);
-    document.addEventListener("fullscreenchange", change);
-    return () => document.removeEventListener("fullscreenchange", change);
-  }, []);
   const key = mode + strategy;
   const en = language === "en";
   return (
-    <article ref={article} className="workbench batching">
-      <div className="lesson-top">
-        <div>
-          <div className="trail">
-            React Lab · Lesson 05 · {en ? "Local preview" : "Local demo"}
-          </div>
-          <div className="heading">
-            <h1>
-              State updates <span>&amp; batching</span>
-            </h1>
-          </div>
-          <p>
-            {en
-              ? "One click, several updates. What does the button show?"
-              : "Ek click, kai updates. Button par kya dikhega?"}
-          </p>
-        </div>
-        <div className="lesson-tools">
-          {document.fullscreenEnabled && (
-            <button
-              aria-label={
-                fullscreen
-                  ? learningLabels[language].exit
-                  : learningLabels[language].full
-              }
-              onClick={() =>
-                fullscreen
-                  ? document.exitFullscreen()
-                  : article.current?.requestFullscreen()
-              }
-            >
-              {fullscreen ? <Minimize2 /> : <Maximize2 />}
-            </button>
-          )}
-        </div>
-      </div>
+    <LessonShell
+      id="5"
+      language={language}
+      title={
+        <>
+          State updates <span>&amp; batching</span>
+        </>
+      }
+      goal={
+        en
+          ? "One click, several updates. What does the button show?"
+          : "Ek click, kai updates. Button par kya dikhega?"
+      }
+    >
+      {" "}
       <LessonSession
         key={key}
         language={language}
         mode={mode}
         strategy={strategy}
         initial={saved[key] ?? newSession(strategy)}
-        completed={complete}
-        finish={() => setComplete(true)}
+        completed={completed}
+        finish={finish}
         switchTo={(session, nextMode, nextStrategy) => {
           setSaved({ ...saved, [key]: session });
           setMode(nextMode);
           setStrategy(nextStrategy);
         }}
       />
-    </article>
+      {mode === "Learn" && <ReviewPanel id="5" language={language} />}
+    </LessonShell>
   );
 }
 
@@ -157,7 +109,7 @@ function LessonSession({
   mode: LearningMode;
   strategy: Strategy;
   language: Language;
-  completed: boolean;
+  completed: string[];
   finish: () => void;
   switchTo: (session: Session, mode: LearningMode, strategy: Strategy) => void;
 }) {
@@ -201,7 +153,7 @@ function LessonSession({
   const original = source === counterSource(strategy, calls);
   useEffect(() => {
     if (
-      !completed &&
+      !completed.includes("5") &&
       mode === "Learn" &&
       last &&
       strategy === "replacement" &&
@@ -215,14 +167,19 @@ function LessonSession({
     setResult(undefined);
     setBusy(false);
   }, []);
-  function run(code: string, numberOfClicks = 1, position = 1) {
+  function run(
+    code: string,
+    numberOfClicks = 1,
+    position = 1,
+    autoplay = false,
+  ) {
     setJob({ source: code, clicks: numberOfClicks });
     setClicks(numberOfClicks);
     setSource(code);
 
     setBusy(true);
     setResult(undefined);
-    player.restore(position, player.speed, numberOfClicks > 1);
+    player.restore(position, player.speed, autoplay);
   }
   function selectCalls(count: number) {
     if (!original && !window.confirm(text.discard)) return;
@@ -248,8 +205,13 @@ function LessonSession({
   const diagnostic = result && !result.ok ? result.error : undefined;
   const explanation = frame ? explainFrame(frame, language) : null;
   const experiment = mode === "Experiment";
+  const auto = useAutoRun(experiment && !job, source, () =>
+    run(source, clicks, 0),
+  );
   const heading = en ? "Update queue" : "Update ki queue";
   const answer = answers.at(-1);
+  const { record, attempts } = useReview();
+  const history = attempts.filter((item) => item.id === "react-5-" + strategy);
   const correct = String(answer) === final?.display;
 
   const canClick =
@@ -274,11 +236,26 @@ function LessonSession({
         original
         onChange={(next) => switchSession(next, strategy)}
       />
+      {experiment && (
+        <ExperimentTools
+          language={language}
+          scope={"react:5:" + strategy}
+          original={counterSource(strategy, calls)}
+          settings={{ source, calls, clicks }}
+          result={result}
+          {...auto}
+          restore={(saved) => {
+            setCalls(saved.calls ?? calls);
+            setEditorRevision((value) => value + 1);
+            run(saved.source, saved.clicks, 0);
+          }}
+        />
+      )}
       <VisualWorkspace
         language={language}
         lessons={outline}
         current="5"
-        completed={completed ? ["5"] : []}
+        completed={completed}
         step={player.index + 1}
         total={masked ? 0 : trace.length}
         visualization={
@@ -289,17 +266,23 @@ function LessonSession({
                 {heading}
               </strong>
               <div className="batch-segment">
-                {(["replacement", "functional"] as const).map((name) => (
-                  <button
-                    key={name}
-                    aria-pressed={strategy === name}
-                    onClick={() => {
-                      if (name !== strategy) switchSession(mode, name);
-                    }}
-                  >
-                    {name === "functional" ? "Functional" : "Replacement"}
-                  </button>
-                ))}
+                {(["replacement", "functional", "mixed"] as const).map(
+                  (name) => (
+                    <button
+                      key={name}
+                      aria-pressed={strategy === name}
+                      onClick={() => {
+                        if (name !== strategy) switchSession(mode, name);
+                      }}
+                    >
+                      {name === "mixed"
+                        ? "Mixed"
+                        : name === "functional"
+                          ? "Functional"
+                          : "Replacement"}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
             {experiment && (
@@ -343,6 +326,8 @@ function LessonSession({
                     <button
                       key={n}
                       onClick={() => {
+                        if (!final?.display) return;
+                        record(batchPrediction(strategy, final.display, n));
                         setAnswers([...answers, n]);
                         setMasked(false);
                         player.seek(trace.length - 1);
@@ -360,7 +345,7 @@ function LessonSession({
                 canClick={canClick}
                 interact={() => {
                   if (last) {
-                    run(source, clicks + 1, trace.length);
+                    run(source, clicks + 1, trace.length, true);
                   } else {
                     player.seek(player.index + 1);
                     player.play();
@@ -385,13 +370,30 @@ function LessonSession({
                   {final.display}
                 </strong>
                 <p>
-                  {strategy === "replacement"
+                  {en ? "First try" : "Pehli baar"} ·{" "}
+                  {history[0]?.difference === -1 ? "✓" : "✗"} ·{" "}
+                  {en ? "Attempts" : "Koshish"} {history.length}
+                </p>
+                <button
+                  onClick={() => {
+                    player.seek(0);
+                    player.play();
+                  }}
+                >
+                  {en ? "Replay steps" : "Steps phir dekho"}
+                </button>
+                <p>
+                  {strategy === "mixed"
                     ? en
-                      ? "All three calls read 0 and request 1."
-                      : "Teeno calls 0 padhkar 1 maangti hain."
-                    : en
-                      ? "Each updater adds 1 to the last result."
-                      : "Har updater pichhle result mein 1 jodta hai."}
+                      ? "The middle replacement uses the original zero. The last updater adds one to the pending one."
+                      : "Beech ka replacement zero padhta hai. Aakhri updater ek aur jodta hai."
+                    : strategy === "replacement"
+                      ? en
+                        ? "All three calls read 0 and request 1."
+                        : "Teeno calls 0 padhkar 1 maangti hain."
+                      : en
+                        ? "Each updater adds 1 to the last result."
+                        : "Har updater pichhle result mein 1 jodta hai."}
                 </p>
                 <button
                   onClick={() => {
@@ -458,9 +460,10 @@ function LessonSession({
                     disabled={!source.trim()}
                     onClick={() => {
                       if (busy) {
+                        auto.setAutomatic(false);
                         edit(source);
                         player.pause();
-                      } else run(source);
+                      } else run(source, clicks, 0);
                     }}
                   >
                     <Play size={13} />
@@ -469,7 +472,7 @@ function LessonSession({
                 </>
               )}
             </div>
-            <CounterEditor
+            <LessonEditor
               key={language + editorRevision}
               initial={source}
               label={en ? "React example" : "React ka example"}
@@ -483,6 +486,41 @@ function LessonSession({
           </section>
         }
       />
+
+      {!masked && (
+        <div className="surface lesson-prompts">
+          <p>
+            {strategy === "replacement"
+              ? en
+                ? "Guided · Trace three requests from the same snapshot."
+                : "Guide · Ek snapshot se teen requests dekho."
+              : strategy === "functional"
+                ? en
+                  ? "Practice · Follow the pending value through each updater."
+                  : "Practice · Har updater ki pending value dekho."
+                : en
+                  ? "Mistake · The middle call replaces pending work. Switch to Functional to fix it."
+                  : "Galti · Beech ka call pending kaam replace karta hai. Functional se theek karo."}
+          </p>
+          <details>
+            <summary>{en ? "Teacher prompt" : "Teacher ka sawaal"}</summary>
+            {en
+              ? "Pause before commit. Why does the button still show the previous count?"
+              : "Commit se pehle roko. Button par purana count kyun hai?"}
+          </details>
+          <details>
+            <summary>
+              {en
+                ? "Interview · When should you pass an updater?"
+                : "Interview · Updater kab bhejna chahiye?"}
+            </summary>
+            {en
+              ? "Use an updater when the next value depends on pending state. React processes the queue in order."
+              : "Jab agli value pending state par ho tab updater bhejo. React queue ko kram mein padhta hai."}
+            <SelfRating id="5" language={language} />
+          </details>
+        </div>
+      )}
       <div className="batch-note">
         <span>
           {en
@@ -493,13 +531,14 @@ function LessonSession({
           onClick={() =>
             switchSession(
               mode,
-              strategy === "replacement" ? "functional" : "replacement",
+              strategy !== "functional" ? "functional" : "replacement",
             )
           }
         >
           {en ? "Compare with " : "Tulna karo · "}
-          {strategy === "replacement" ? "Functional" : "Replacement"} →
+          {strategy !== "functional" ? "Functional" : "Replacement"} →
         </button>
+        <Link to={outline[5]!.url!}>Objects and arrays &rarr;</Link>
       </div>
     </>
   );

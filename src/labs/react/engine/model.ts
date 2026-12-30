@@ -21,6 +21,7 @@ export type PreviewElement = {
   click?: number;
 };
 export type Request = {
+  cart?: boolean;
   source: string;
   click?: number;
   clicks?: readonly number[];
@@ -44,7 +45,12 @@ export type StateSnapshot = {
 export type TraceEvent = (
   | EffectEvent
   | { phase: "memo" | "unmount"; component: string }
-  | { phase: "render"; snapshot: StateSnapshot }
+  | {
+      phase: "render";
+      snapshot: StateSnapshot;
+      props: Record<string, Scalar>;
+      locals: Record<string, Scalar>;
+    }
   | { phase: "commit"; root: PreviewElement }
   | { phase: "event"; click: number; snapshot: StateSnapshot }
   | {
@@ -98,7 +104,7 @@ export function checkRequest(request: Request): Failure | undefined {
     return failure("syntax", "Provide a JSX source string.");
   if (request.source.length > limits.source)
     return failure("limit", "Shorten the source to 20,000 characters.");
-  for (const flag of [request.strictEffects, request.unmount])
+  for (const flag of [request.strictEffects, request.unmount, request.cart])
     if (flag !== undefined && typeof flag !== "boolean")
       return failure("interaction", "Use boolean lifecycle options.");
   if (

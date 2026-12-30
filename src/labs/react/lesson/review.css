@@ -1,0 +1,70 @@
+.course-review {
+  margin-top: 12px;
+  padding: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.course-review h2,
+.course-review h3 {
+  font: 600 1rem/1.5 Poppins;
+  color: var(--primary);
+}
+.course-review p {
+  color: var(--muted);
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+.course-review summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+  padding-top: 10px;
+  border-top: var(--edge);
+  margin-top: 12px;
+}
+.course-review ol {
+  padding-left: 20px;
+}
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.workbench .course-review button,
+.workbench .review-actions button,
+.prediction-entry input {
+  padding: 8px 16px;
+  border: var(--edge);
+  border-radius: 24px;
+  color: var(--primary);
+  background: var(--card);
+  font: 600 0.88rem Inter;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+.workbench .review-actions button[aria-pressed="true"],
+.workbench .course-review button:hover,
+.workbench .review-actions button:hover {
+  background: var(--primary);
+  color: white;
+}
+.prediction-entry {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.prediction-entry .review-actions {
+  justify-content: center;
+}
+.prediction-entry input {
+  width: 160px;
+  text-align: center;
+}
+.batch-feedback {
+  overflow-wrap: anywhere;
+}

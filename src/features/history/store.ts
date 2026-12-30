@@ -1,4 +1,4 @@
-import Dexie from "dexie";
+import { db } from "./database";
 import { useSyncExternalStore } from "react";
 import {
   empty,
@@ -10,8 +10,6 @@ import {
 } from "./model";
 import type { Attempt } from "../prediction/scoring";
 
-const db = new Dexie("GuruphoriaLabs");
-db.version(1).stores({ profiles: "id" });
 const profiles = db.table<
   { id: string; revision: number; history: History },
   string

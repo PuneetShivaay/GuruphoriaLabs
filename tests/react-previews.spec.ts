@@ -176,3 +176,507 @@ test("effects preview compares cleanup, memo, dependencies and strict replay wit
   await expect(page.locator("main h1")).toBeVisible();
   await expect(page.locator(".effects-preview")).toHaveCount(0);
 });
+
+test("foundation path separates props from commits and hides predictions", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled({ timeout: 15000 });
+  await slider.press("End");
+  await expect(page.locator(".batch-preview")).toContainText("Hello, Asha!");
+  await page.locator(".batch-note a").click();
+  await expect(slider).toBeEnabled();
+  await expect(page.locator("h1")).toContainText("Props and component tree");
+  await page
+    .locator(".batch-navigation")
+    .getByRole("button", { name: "Next" })
+    .click();
+  await expect(page.locator(".render-flow")).toContainText("score = 8");
+  await expect(page.locator("output").last()).toHaveText("—");
+  await button(page, "Predict").click();
+  await button(page, "Mistake").click();
+  await expect(page.locator(".render-flow")).toHaveCount(0);
+  await button(page, "Riya Score:").click();
+  await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+  await button(page, "See corrected code").click();
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await expect(page.locator(".batch-preview")).toContainText("Riya Score: 8");
+  await expect(page.locator(".path-heading strong")).toHaveText("2 / 10");
+});
+
+test("counter and like button replay and preserve edited practice code", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/preview/react/state-and-events/variables",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled({ timeout: 15000 });
+  await slider.press("End");
+  await expect(page.locator(".batch-preview")).toContainText(
+    "Local 0 / State 2",
+  );
+  await slider.press("ArrowLeft");
+  await expect(page.locator(".batch-preview")).toContainText(
+    "Local 0 / State 1",
+  );
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Events and snapshots");
+  await button(page, "Practice").click();
+  await button(page, "Experiment").click();
+  await expect(slider).toBeEnabled();
+  const editor = page.locator(".cm-content");
+  const source = await editor.innerText();
+  await editor.press("Control+a");
+  await page.keyboard.insertText(source.replace("likes + 2", "likes + 3"));
+  await button(page, "Learn").click();
+  await button(page, "Experiment").click();
+  await expect(editor).toContainText("likes + 3");
+  await button(page, "Run").click();
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await expect(page.locator(".batch-preview")).toContainText(
+    "Likes 7 / Before 4",
+  );
+  await editor.press("Control+a");
+  await page.keyboard.insertText("function App(");
+  await button(page, "Run").click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Restore code").click();
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await expect(page.locator(".batch-preview")).toContainText(
+    "Likes 6 / Before 4",
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("mixed batching, cart identity, memo and shared temperature", async ({
+  page,
+}) => {
+  await openLesson(page);
+  const slider = page.getByRole("slider");
+  async function finish() {
+    await expect(slider).toBeEnabled();
+    await slider.press("End");
+  }
+  await button(page, "Mixed").click();
+  await finish();
+  await expect(button(page, "Click counter")).toHaveText("2");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Objects and arrays");
+  await button(page, "Mistake").click();
+  await finish();
+  await expect(page.locator(".guide")).toContainText("cart reference");
+  await button(page, "See corrected code").click();
+  await finish();
+  await expect(page.locator(".render-flow")).toContainText("cart = B");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Parent and child renders");
+  await button(page, "Mistake").click();
+  await finish();
+  await expect(page.locator(".trace-detail")).toContainText("1 memo skips");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Lifting state");
+  await finish();
+  const fahrenheit = page.getByLabel("Fahrenheit", { exact: true });
+  const celsius = page.getByLabel("Celsius", { exact: true });
+  await expect(fahrenheit).toHaveValue("50");
+  await fahrenheit.fill("212");
+  await expect(celsius).toHaveValue("100");
+  await celsius.fill("-40");
+  await expect(fahrenheit).toHaveValue("-40");
+  await button(page, "Predict").click();
+  await expect(fahrenheit).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("effects separate committed UI, virtual title, stale dependencies and timer cleanup", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/preview/react/effects/dependencies",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  const slider = page.getByRole("slider");
+  const resource = page.locator(".render-flow .batch-column").last();
+  async function end() {
+    await expect(slider).toBeEnabled({ timeout: 15000 });
+    await slider.press("End");
+  }
+  await end();
+  const browserTitle = await page.title();
+  await expect(resource).toContainText("Count 1");
+  await slider.press("ArrowLeft");
+  await expect(page.locator(".batch-preview")).toContainText("Count 1");
+  await expect(resource).toContainText("Count 0");
+  await button(page, "Predict").click();
+  await button(page, "Mistake").click();
+  await expect(page.locator(".render-flow")).toHaveCount(0);
+  await button(page, "Count 0").click();
+  await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+  await expect(page.locator(".guide")).toContainText("SKIP");
+  expect(await page.title()).toBe(browserTitle);
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Cleanup");
+  await end();
+  await expect(resource).toContainText("Active · 0");
+  await expect(page.locator(".batch-preview")).toContainText("Unmounted");
+  await slider.press("ArrowLeft");
+  await expect(resource).toContainText("#2 · 500 ms");
+  await button(page, "Mistake").click();
+  await end();
+  await expect(resource).toContainText("Active · 2");
+  await page
+    .getByRole("combobox", { name: "Language" })
+    .selectOption("hi-Latn");
+  await expect(resource).toContainText("Chalu · 2");
+  await expect(page.locator(".guide")).toContainText("Component hatao");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("ten lessons connect through path, topic, prerequisite and JS links", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  await expect(page.locator(".course-topics")).toBeVisible({ timeout: 15000 });
+  for (let id = 1; id <= 10; id++) {
+    await expect(page.locator(".trail")).toContainText(
+      "Lesson " + String(id).padStart(2, "0"),
+    );
+    await expect(
+      page.locator(".learning-path [aria-current=page]"),
+    ).toHaveAttribute("href", new URL(page.url()).pathname);
+    if (id < 10) await page.locator(".batch-note a").click();
+  }
+  await page.locator(".course-topics summary").click();
+  await expect(
+    page.getByText("Recommended first · Dependencies"),
+  ).toHaveAttribute("href", "/preview/react/effects/dependencies");
+  await expect(page.getByText("JavaScript · Timers")).toHaveAttribute(
+    "href",
+    "/labs/javascript/event-loop/zero-delay-timers",
+  );
+  await page.locator(".course-topics select").selectOption("3");
+  await expect(page.locator("h1")).toContainText("Variables and state");
+  await expect(page.locator(".course-topics a").last()).toHaveAttribute(
+    "href",
+    "/labs/javascript/call-stack/basic-execution",
+  );
+});
+
+test("module scores and interview confidence are independent of lesson completion", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  const panel = page.locator(".course-review");
+  await page
+    .locator(".lesson-prompts summary")
+    .filter({ hasText: "Interview" })
+    .click();
+  const rating = button(page, "I can explain this");
+  expect(
+    await rating.evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      return width > height;
+    }),
+  ).toBe(true);
+  await rating.click();
+  await expect(panel).toContainText("Interviews ready · 1/10");
+  await panel.locator("summary").click();
+  for (const sequence of [
+    ["Render", "DOM", "Tara", "7+2", "total"],
+    ["Commit", "Props", "name", "9", "score"],
+  ]) {
+    for (const option of sequence)
+      await panel.getByRole("button", { name: option, exact: true }).click();
+    await expect(panel.locator("ol li")).toHaveCount(5);
+    if (sequence[0] === "Render") {
+      await expect(panel).toContainText("First 0/5");
+      await button(page, "Retake assessment").click();
+      await expect(panel.locator("ol")).toHaveCount(0);
+    }
+  }
+  await expect(panel).toContainText("First 0/5 · Latest 5/5");
+  await expect(page.locator(".path-heading strong")).toHaveText("0 / 10");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Props and component tree");
+  await panel.locator("summary").click();
+  await expect(panel).toContainText("First 0/5 · Latest 5/5");
+});
+test("prediction retries hide prior results and keep the first attempt", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  await button(page, "Predict").click();
+  await button(page, "Practice").click();
+  const check = button(page, "Check answer");
+  await expect(check).toBeDisabled();
+  for (const option of ["App", "Commit", "Welcome"])
+    await button(page, option).click();
+  await check.click();
+  await expect(page.locator(".batch-feedback")).toContainText(
+    "First mismatch · Commit → Welcome",
+  );
+  await button(page, "Replay steps").click();
+  await expect(page.locator(".transport .play")).toHaveText("Pause");
+  await button(page, "Try again").click();
+  await expect(
+    page.locator(
+      ".render-flow,.transport,.course-review,.batch-feedback,.lesson-prompts",
+    ),
+  ).toHaveCount(0);
+  for (const option of ["App", "Welcome", "Commit"])
+    await button(page, option).click();
+  await check.click();
+  await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+  await button(page, "Learn").click();
+  await expect(page.locator(".course-review")).toContainText(
+    "First try 0/1 · Latest 1/1 · Retries 1",
+  );
+});
+test("typed, multiple and boolean predictions use the practice example", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/preview/react/state-and-events/variables",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  for (const id of ["3", "4", "7"]) {
+    if (id !== "3") {
+      await page.locator(".course-topics summary").click();
+      await page.locator(".course-topics select").selectOption(id);
+      await expect(page.locator(".trail")).toContainText("Lesson 0" + id);
+    }
+    await button(page, "Predict").click();
+    await button(page, "Practice").click();
+    if (id === "3") await page.getByLabel("Your prediction").fill("4");
+    if (id === "4") {
+      await button(page, "Before 4").click();
+      await button(page, "Likes 6").click();
+    }
+    await button(page, id === "7" ? "True" : "Check answer").click();
+    await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+});
+
+async function replaceReactSource(page: Page, source: string) {
+  await page.locator(".cm-content").press("ControlOrMeta+a");
+  await page.keyboard.insertText(source);
+}
+test("manual and debounced experiments compare outputs and recover the last good edit", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  await button(page, "Experiment").click();
+  const editor = page.locator(".cm-content");
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled();
+  const original = await editor.innerText();
+  const auto = page.getByRole("checkbox", { name: "Auto-run" });
+  await expect(auto).not.toBeChecked();
+  await replaceReactSource(page, original.replaceAll("Asha", "Isha"));
+  await expect(slider).toBeDisabled();
+  await button(page, "Compare with original").click();
+  const comparison = page.locator(".experiment-comparison p");
+  await expect(comparison.first()).toContainText("Hello, Asha!");
+  await expect(comparison.last()).toContainText("Waiting for run");
+  await button(page, "Run").click();
+  await expect(comparison.last()).toContainText("Hello, Isha!");
+  await auto.check();
+  await replaceReactSource(page, original.replaceAll("Asha", "Dev"));
+  await expect(slider).toBeDisabled();
+  await expect(comparison.last()).toContainText("Hello, Dev!");
+  await expect(slider).toHaveValue("0");
+  await expect(page.locator(".transport .play")).toHaveText("Play");
+  await replaceReactSource(
+    page,
+    "function App() { return <p>{fetch('x')}</p> }",
+  );
+  await expect(page.getByRole("alert")).toContainText("Line 1");
+  await expect(comparison.last()).not.toContainText("Hello, Dev!");
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Recover working code").click();
+  await expect(editor).toContainText("Dev");
+  await expect(comparison.last()).toContainText("Hello, Dev!");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+test("named experiments preserve click replay and versions across reloads", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await button(page, "Functional").click();
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await button(page, "Click counter").click();
+  await expect(slider).toHaveAttribute("max", "19");
+  const source = await page.locator(".cm-content").innerText();
+  await replaceReactSource(page, source.replaceAll("n + 1", "n + 2"));
+  await button(page, "Run").click();
+  await expect(slider).toHaveAttribute("max", "19");
+  await button(page, "Compare with original").click();
+  const outputs = page.locator(".experiment-comparison p");
+  await expect(outputs.first()).toContainText(/^6/);
+  await expect(outputs.last()).toContainText(/^12/);
+  await page.locator(".experiment-library summary").click();
+  await page.getByLabel("Experiment name").fill("Two clicks");
+  await page.getByLabel("Private note").fill("double steps");
+  await button(page, "Save version").click();
+  await expect(page.getByText("Version saved locally")).toBeVisible();
+  await button(page, "Save version").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(2);
+  await page.reload();
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(0);
+  await button(page, "Functional").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(2);
+  await page.getByLabel("Search versions").fill("unrelated");
+  await expect(page.locator(".experiment-library li")).toHaveCount(0);
+  await page.getByLabel("Search versions").fill("double");
+  await button(page, "Load version").first().click();
+  await expect(slider).toHaveAttribute("max", "19");
+  await slider.press("End");
+  await expect(button(page, "Click counter")).toHaveText("12");
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Delete").first().click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("adding the experiments table preserves an existing JavaScript guest profile", async ({
+  page,
+}) => {
+  const origin = server.resolvedUrls!.local[0]!;
+  const seed = new URL("/seed-v1", origin).href;
+  await page.route(seed, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<main>Migration fixture</main>",
+    }),
+  );
+  await page.goto(seed);
+  const profile = {
+    id: "guest",
+    revision: 7,
+    history: {
+      completed: [],
+      drafts: [],
+      marks: [],
+      saves: [],
+      attempts: [],
+      tour: false,
+    },
+  };
+  await page.evaluate(
+    (row) =>
+      new Promise<void>((resolve, reject) => {
+        // Dexie multiplies logical versions by ten in native IndexedDB.
+        const request = indexedDB.open("GuruphoriaLabs", 10);
+        request.onupgradeneeded = () =>
+          request.result
+            .createObjectStore("profiles", { keyPath: "id" })
+            .add(row);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          request.result.close();
+          resolve();
+        };
+      }),
+    profile,
+  );
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await page.getByLabel("Experiment name").fill("Migration");
+  await button(page, "Save version").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(1);
+  const stored = await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open("GuruphoriaLabs");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const read = request.result
+            .transaction("profiles")
+            .objectStore("profiles")
+            .get("guest");
+          read.onsuccess = () => {
+            request.result.close();
+            resolve(read.result);
+          };
+          read.onerror = () => reject(read.error);
+        };
+      }),
+  );
+  expect(stored).toEqual(profile);
+});
+test("blocked storage keeps the experiment editor usable", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "indexedDB", {
+      get() {
+        throw new Error("Blocked");
+      },
+    }),
+  );
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.locator(".experiment-library")).toContainText(
+    "Storage unavailable",
+  );
+  await expect(page.getByRole("slider")).toBeEnabled();
+});

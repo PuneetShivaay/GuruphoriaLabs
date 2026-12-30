@@ -1,16 +1,46 @@
 # GuruphoriaLabs development handoff
 
-Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before continuing.
+Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before continuing.
 
 ## Where we stopped
 
-**M19 · React effects and cleanup · PR review.** Local branch `feat/m19-react-effects` starts at [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21) merge `aea7cb3`. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Wait for separate merge approval. No release or M20 work authorized.
+**M20–24 · React curriculum · PR review.** Stay on `feat/m20-react-foundations`. Local commits M20 `f9ca074`, M21 `58f94b5`, M22 `0cfd793` and M23 `f776a49` follow [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). The founder approved M24 locally and authorized the combined [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Wait for founder review before merging. No M25 work or release authorized. Later groups are M25–27 and M28–29.
 
-1. Run `pnpm dev` and open the [effects inspector](http://127.0.0.1:5173/preview/react/effects). This is the M19 engine demonstration. React remains Coming Soon in production. The [batching preview](http://127.0.0.1:5173/preview/react/state-updates/batching) remains available locally.
-2. Play the default sequence. On step 3, count is 1 but the old cleanup reads 0. Step 4 creates a fresh interval. End on Closed 1 with zero active intervals. Rewind, compare [] and No list, then enable React.memo to skip an unrelated render.
-3. With [count], turn on Strict Mode and turn off Cleanup. The last step should show three virtual intervals still active. Restore Cleanup and replay to see zero. No real intervals run. Strict Mode models the extra mount effect cycle only. See [review notes](docs/react-jsx-engine.md#m19-effects-and-cleanup) and [M19 evidence](evidence/EVIDENCE-PACK.md#milestone-19).
-4. pnpm check passed with 203 tests. The full Chrome rerun passed 93/94. After fixing the title assertion timing, all 12 React browser cases passed. The final pre-push run passed all 94 Chrome cases. See evidence for the initial range issue.
-5. The preview tests now share `tests/react-previews.spec.ts`. Keep learner text in the controlled interpreter and only fixed React fixtures in the browser oracle. No new packages or history schema changes. After M19 approval, ten numbered milestones remain. M20 covers lessons 1–4. Full effects lessons belong to M22.
+1. Run `pnpm dev`. In [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx), choose Experiment and change Asha to Isha. Check that playback is unavailable until Run. Open Compare with original to see both sources and outcomes.
+2. Enable Auto-run and change Isha to Dev. After 600 ms of inactivity, a fresh trace should appear paused. Break a closing brace. Inspect the diagnostic, then choose Recover working code. Restore code returns to the authored example instead.
+3. In [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) → Experiment → Functional, seek to the end and click the counter again. Replace the three increments with n + 2. Run and compare. Two clicks should produce 6 versus 12.
+4. Expand Saved experiments, enter a name and optional note, then save twice. Reload and reopen the same example to search, load and remove one version. Saved versions are local to the browser and origin. Unsaved drafts and course scores remain temporary. Current JavaScript backup files exclude React saves.
+5. [M24 evidence](evidence/EVIDENCE-PACK.md#milestone-24) · [Experiment limits](docs/react-jsx-engine.md#m24-experiment-workflow). Five numbered milestones remain after M24. M25 covers classroom use. M26 covers persistent progress, autosave, backups and sharing.
+
+## M23 review reference
+
+1. Start `pnpm dev`. Open [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx) → Predict → Practice. Pick App, Commit, Welcome. Check the first mismatch, replay and retry with App, Welcome, Commit. Learn should show a first miss and a latest success.
+2. Try Practice in Predict on [Variables](http://127.0.0.1:5173/preview/react/state-and-events/variables) for typed input, [Snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots) for multiple selections and [Child renders](http://127.0.0.1:5173/preview/react/rendering/children) for true or false.
+3. In Learn, expand Interview and choose a confidence rating. Under Proficiency open the module assessment, answer five questions and retake it. First and latest scores stay separate. A score below 4/5 leaves the next lesson available.
+4. Completed attempts and ratings survive navigation within the preview. Incomplete assessment answers reset on leaving Learn or the lesson. Reloading or leaving the preview clears the session. M26 owns durable guest history. [M23 evidence](evidence/EVIDENCE-PACK.md#milestone-23).
+
+## M22 review reference
+
+1. Run `pnpm dev` and open [Dependencies](http://127.0.0.1:5173/preview/react/effects/dependencies). At the second commit the button reads Count 1 but the virtual title still reads Count 0. Step forward to see the title update. Compare Practice without a list and Mistake with an empty list.
+2. Follow the link to [Cleanup](http://127.0.0.1:5173/preview/react/effects/cleanup). Follow timer 1 through cleanup and timer 2 through unmount. Rewind from zero active timers to one. Mistake should leave two. The title and timers are simulated entirely inside the worker.
+3. Try Predict, Experiment and Hinglish. Open Learn by topic to jump to another lesson, revisit the suggested prerequisite or open the JavaScript reference in a new tab. Drafts last for one lesson. Completion resets when leaving the preview or reloading.
+4. Ten lessons are available locally. Production still lists React as Coming Soon. [Verification](evidence/EVIDENCE-PACK.md#milestone-22) · [Model](docs/react-jsx-engine.md#m22-effects-lessons).
+
+## M21 review reference
+
+1. Start `pnpm dev` and open [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching). Predict Replacement, Functional and Mixed. The results are 1, 3 and 2.
+2. In [Objects and arrays](http://127.0.0.1:5173/preview/react/state-updates/cart), compare the first item reference after replacement and append. In Mistake the screen stays stale. Edit quantities from 1 to 99 in Experiment.
+3. In [Parent and child renders](http://127.0.0.1:5173/preview/react/rendering/children), compare Practice and Mistake. Both show score 8, but only the latter skips Score on the second render.
+4. Finish [Lifting state](http://127.0.0.1:5173/preview/react/rendering/temperature). Type 212 in Fahrenheit and check Celsius shows 100. Compare Mistake with the corrected example. The linked fields are a separate exercise seeded by the final Celsius value.
+5. [M21 evidence](evidence/EVIDENCE-PACK.md#milestone-21) · [Model limits](docs/react-jsx-engine.md#m21-state-and-communication).
+
+## M20 review reference
+
+1. Run `pnpm dev` and start with [JSX and rendering](http://127.0.0.1:5173/preview/react/fundamentals/jsx). Step through App and Welcome. The greeting appears at commit. Try Mistake and compare the corrected braces.
+2. Open [Props](http://127.0.0.1:5173/preview/react/fundamentals/props). Predict the missing score in Mistake. Retry, then compare the guided Student card.
+3. Open [Variables and state](http://127.0.0.1:5173/preview/react/state-and-events/variables). Step to the first commit, click the counter twice, then rewind one frame from the end. Local stays zero. The screen should still show one before the second commit.
+4. Open [Events and snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots). Practice starts at four. Change the increment to three in Experiment and run to the end. Expect Likes 7 / Before 4. Continue to [batching](http://127.0.0.1:5173/preview/react/state-updates/batching).
+5. Guided Learn completion lasts until reload or leaving the preview. Switching lessons discards editor drafts. React stays Coming Soon in production. See [verification](evidence/EVIDENCE-PACK.md#milestone-20) and [engine notes](docs/react-jsx-engine.md#m20-foundation-lessons).
 
 ## Verified v1.0.0 baseline
 

@@ -3,16 +3,21 @@ import type { TraceEvent, Result } from "../engine/model";
 import { failure } from "../engine/model";
 
 export const previewPath = "/preview/react/state-updates/batching";
-export type Strategy = "replacement" | "functional";
+export type Strategy = "replacement" | "functional" | "mixed";
 export function counterSource(strategy: Strategy, calls = 3) {
-  const expr = strategy === "functional" ? "n => n + 1" : "count + 1";
   return [
     "function App() {",
     "  const [count, setCount] =",
     "    useState(0);",
     "  return (",
     "    <button onClick={() => {",
-    ...Array<string>(calls).fill("      setCount(" + expr + ");"),
+    ...Array.from({ length: calls }, (_, index) => {
+      const replace =
+        strategy === "replacement" || (strategy === "mixed" && index === 1);
+      return replace
+        ? "      setCount(count + 1);"
+        : "      setCount(n => n + 1);";
+    }),
     "    }}>",
     "      {count}",
     "    </button>",

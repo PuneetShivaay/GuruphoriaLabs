@@ -1,3 +1,4 @@
+import { simulateCart } from "./cart";
 import { compile, LessonError, type Update, type Expression } from "./compile";
 import { effectRuntime } from "./effects";
 import {
@@ -196,7 +197,21 @@ function execute(request: Request): Result {
         environment.set(key, value);
       } else environment.set(key, evaluate(expression, environment, depth + 1));
     }
-    record({ phase: "render", snapshot, at });
+    // Send only plain values to the inspector. Handler scopes and JSX stay private.
+    const inputs: Record<string, Scalar> = Object.create(null);
+    const locals: Record<string, Scalar> = Object.create(null);
+    for (const [key, value] of props)
+      if (value === null || typeof value !== "object") inputs[key] = value;
+    for (const key of component.locals.keys()) {
+      const value = environment.get(key);
+      if (
+        !hooks.has(key) &&
+        value !== undefined &&
+        (value === null || typeof value !== "object")
+      )
+        locals[key] = value;
+    }
+    record({ phase: "render", snapshot, at, props: inputs, locals });
     effects.prepare(identity, component.effects, (expr) =>
       scalar(evaluate(expr, environment, depth + 1), expr.at),
     );
@@ -393,7 +408,7 @@ export function interpret(request: Request): Result {
   const invalid = checkRequest(request);
   if (invalid) return invalid;
   try {
-    return execute(request);
+    return request.cart ? simulateCart(request) : execute(request);
   } catch (error) {
     if (error instanceof LessonError)
       return failure(error.kind, error.message, error.at);

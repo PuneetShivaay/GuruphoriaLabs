@@ -1,5 +1,65 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 24
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M23, committed locally as `f776a49`. The founder approved local M24 changes and requested one combined review.
+
+**Understand and plan.** Keep manual execution the default. Separate optional automatic execution from playback. Compare equivalent interactions, recover edits and save versions without changing JavaScript guest profiles.
+
+**Build.** [Shared tools](../src/labs/react/lesson/ExperimentTools.tsx) support a 600 ms debounce, paused restarts, side-by-side source and final results, source diagnostics and last-good recovery. The [version library](../src/labs/react/lesson/ExperimentLibrary.tsx) uses a new table in the [same Dexie database](../src/features/history/database.ts). Versioned, bounded data is validated before use. Every explicit save creates a separate record with name, note, time and replay settings. The controlled worker reruns loaded code.
+
+**Test and review.** Local pnpm check passed with 224 tests across 21 files. The first combined React preview, worker and JavaScript history Chrome run passed 45/46. The desktop blocked-storage case exposed an empty list without a warning. Added explicit database opening and a disabled save control when unavailable. All eight [focused desktop and emulated mobile checks](../tests/react-previews.spec.ts) passed on rerun. Verified retained guest data during upgrade, two-click original and edited results of 6 and 12, search, load, deletion, independent saves, invalidation, recovery and paused automatic execution. Inspected the comparison and save form at 360 and 1440 CSS pixels. No full platform browser sweep, physical phone or Firefox run.
+
+**Document, ship and automate.** Updated [review steps](../HANDOFF.md), architecture, [model limits](../docs/react-jsx-engine.md#m24-experiment-workflow) and roadmap. Existing test discovery covers the new checks. Explicit versions are local to the browser origin and example. Durable draft autosave and cross-lab backup are M26 work. The founder authorized publication of M20–24 in [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Merge and production deployment remain pending.
+
+## Milestone 23
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations` after M22 approval and local commit `0cfd793`. The founder approved grouping M20–24 in the next PR.
+
+**Understand and plan.** Separate guided completion, first attempts, latest results and self-reported confidence. Keep all modules accessible regardless of score. Use the [approved review scope](../docs/react-lab.md#4-learn-predict-and-experiment).
+
+**Build.** The [prediction definitions](../src/labs/react/lesson/predictions.ts) and batching exercise supply 30 stable IDs across single, multiple, ordered, typed and boolean answers. The shared grader compares selections. Retry hides results and replay follows the recorded trace. Each of [five assessments](../src/labs/react/lesson/assessments.ts) has two concept, two prediction and one debugging question. [Proficiency](../src/labs/react/lesson/ReviewPanel.tsx) separates first and latest scores, ten interview self-ratings and the recommended 4/5 threshold from completion.
+
+**Test and review.** Local pnpm check passed with 222 tests across 20 files, including [assessment and prediction checks](../src/labs/react/lesson/review.test.ts). All 28 React Chrome cases passed on desktop and emulated mobile. The [browser tests](../tests/react-previews.spec.ts) include a 0/5 to 5/5 retake, a missed ordering question followed by replay and correction, and switching lessons without losing scores. Manual inspection at 1440 and 360 CSS pixels exposed narrow answer buttons despite no page overflow. Adjusted button width, inspected again and added a layout assertion. All six targeted desktop and mobile cases passed again. No physical phone, Firefox or full cross-lab browser run for M23.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), [engine notes](../docs/react-jsx-engine.md#m23-review-and-proficiency), architecture and roadmap. Scores are in memory for this development preview. No M23 commit, push, deployment or PR. Wait for review before M24.
+
+## Milestone 22
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations` after M21 approval and local commit `58f94b5`. No publication requested.
+
+**Understand and plan.** Complete the fifth module. Use the existing virtual effects engine and a common trace for playback, experiments and prediction feedback. Support sequential learning and direct topic access.
+
+**Build.** [Dependencies and Cleanup](../src/labs/react/lesson/effectLessons.ts) include six authored examples with English and Hinglish guidance, teacher prompts and interview answers. The [diagram](../src/labs/react/lesson/EffectDiagram.tsx) separates the committed screen from the simulated title and active interval IDs. Cleanup compares timer replacement, stable dependencies and leaked timers. The topic menu recommends the previous lesson and links to JavaScript references.
+
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 219 tests across 19 files and the production build. All 22 [React preview](../tests/react-previews.spec.ts) and worker Chrome cases passed in one run on desktop and emulated mobile. This included following all ten lessons, jumping to lesson 3, checking prerequisite and JS link targets, verifying the virtual title through rewind, switching to Hinglish and observing two leaked timers. Inspected the Cleanup mistake at 1440 and 360 CSS pixels without page overflow. The [curriculum tests](../src/labs/react/lesson/foundations.test.ts) cover authored results, bilingual copy presence, navigation and resource order. No physical device, Firefox or full cross-lab browser suite in this milestone.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), [engine guidance](../docs/react-jsx-engine.md#m22-effects-lessons), README, architecture and roadmap. The new cases use existing test discovery. All ten lessons are development previews. No M22 commit, push, PR or release.
+
+## Milestone 21
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M20, committed locally as `f9ca074`, and requested larger PRs.
+
+**Understand and plan.** Extend the learning path through lesson 8. Use the existing worker and branded workspace. Keep general executable JavaScript outside the simulator.
+
+**Build.** Added a mixed queue to batching, a [bounded shopping cart](../src/labs/react/engine/cart.ts), child render and memo counts and a [linked temperature exercise](../src/labs/react/lesson/TemperatureInputs.tsx). The [lessons](../src/labs/react/lesson/advancedLessons.ts) include three examples each, teacher prompts and interview answers. Cart experiments accept quantity changes only. Temperature inputs demonstrate synchronized state separately from the recorded playback.
+
+**Test and review.** Local pnpm check passed with 215 tests in 19 files. The first React Chrome run passed 16/18. The worker client omitted the cart flag, disabling the cart timeline on both devices. After forwarding the option, all 18 React preview and worker cases passed on desktop and emulated mobile with one worker. [Browser coverage](../tests/react-previews.spec.ts) includes Mixed, mutation repair, memo reuse and bidirectional temperature edits. No full cross-lab browser run or physical device test for M21.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), roadmap, README, [engine limits](../docs/react-jsx-engine.md#m21-state-and-communication) and architecture. Existing suites discover the additional cases. React stays development-only. No push, PR or release.
+
+## Milestone 20
+
+30 December 2026 IST · Local review on `feat/m20-react-foundations` from [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22) merge `70c5194`.
+
+**Understand and plan.** Follow the [approved curriculum](../docs/react-lab.md) from JSX through props, persistent state and event snapshots. Reuse the approved three-column visual workspace and Guruphoria theme. Let beginners inspect each change before moving to batching.
+
+**Build.** The [four lessons](../src/labs/react/lesson/foundations.ts) provide twelve examples with predictions, guided playback, practice, fixes, teacher prompts, interview answers and editable experiments. The [diagram](../src/labs/react/lesson/RenderDiagram.tsx) reads scalar props, locals and state from the controlled worker. Each frame uses only the trace through that step. The shared preview tracks guided completions in memory and leaves JavaScript history untouched.
+
+**Test and review.** Final pnpm check passed formatting, lint, strict types, 209 unit tests across 18 files and production build. A manual Chrome check confirmed one click paused at step 7 of 12 with Local 0 / State 1 and no horizontal overflow at 360 and 1440 pixels. The [lesson tests](../src/labs/react/lesson/foundations.test.ts) compare all twelve expected outputs against the interpreter. Inspected the props preview at 1440 and 360 CSS pixels and reduced mobile arrow size. The first [browser suite](../tests/react-previews.spec.ts) passed 93/98 while a concurrent build replaced the preview files. Two revision assertions, a reload and two props navigation checks failed. Updated the props test to wait for the target heading and use its Next button. Against the completed build, 95/98 Chrome cases passed including all four new desktop and emulated mobile cases. Both existing batching cases and one teacher case timed out. All three passed in a single-worker rerun (11.8 seconds). No physical device or Firefox run.
+
+**Document, ship and automate.** Updated [engine notes](../docs/react-jsx-engine.md#m20-foundation-lessons), README, architecture, roadmap and [review steps](../HANDOFF.md). Existing test commands discover the added cases. Development routes only. No publication, release or learner trial in this step.
+
 ## Milestone 19
 
 30 December 2026 IST · Local review on `feat/m19-react-effects` after [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21) merged at `aea7cb3`.
@@ -10,7 +70,7 @@
 
 **Test and review.** Local pnpm check passed formatting, lint, strict types, 203 unit tests across 17 files and production build. [18 new cases](../src/labs/react/engine/effects.test.ts) cover ordering, resource leaks, identity, memo, replay and rejected operations. The [trusted React comparison](../tests/react-worker.spec.ts) matched setup 0 → cleanup 0 → setup 1 → cleanup 1 → setup 2 → cleanup 2. Inspected Chrome at 1280 and 360 CSS pixels. The first full run exposed two stale slider failures after switching settings. Resetting the range input on length changes fixed four consecutive reproductions. The next full run passed 93/94 with one desktop title assertion reading the page before navigation settled. After waiting for the loaded title, all 12 [React preview](../tests/react-previews.spec.ts) and worker cases passed on desktop and emulated mobile. The final pre-push run passed all 94 Chrome cases with three workers. No Firefox or physical device run.
 
-**Document, ship and automate.** Updated the [review guide](../docs/react-jsx-engine.md#m19-effects-and-cleanup), architecture, roadmap, README and [handoff](../HANDOFF.md). Existing test discovery runs the new cases. Production excludes the development preview. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Merge and deployment remain pending.
+**Document, ship and automate.** Updated the [review guide](../docs/react-jsx-engine.md#m19-effects-and-cleanup), architecture, roadmap, README and [handoff](../HANDOFF.md). Existing test discovery runs the new cases. Production excludes the development preview. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). PR #22 merged at `70c5194`.
 
 ## Milestone 18
 
