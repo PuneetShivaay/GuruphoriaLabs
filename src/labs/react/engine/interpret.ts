@@ -196,7 +196,21 @@ function execute(request: Request): Result {
         environment.set(key, value);
       } else environment.set(key, evaluate(expression, environment, depth + 1));
     }
-    record({ phase: "render", snapshot, at });
+    // Send only plain values to the inspector. Handler scopes and JSX stay private.
+    const inputs: Record<string, Scalar> = Object.create(null);
+    const locals: Record<string, Scalar> = Object.create(null);
+    for (const [key, value] of props)
+      if (value === null || typeof value !== "object") inputs[key] = value;
+    for (const key of component.locals.keys()) {
+      const value = environment.get(key);
+      if (
+        !hooks.has(key) &&
+        value !== undefined &&
+        (value === null || typeof value !== "object")
+      )
+        locals[key] = value;
+    }
+    record({ phase: "render", snapshot, at, props: inputs, locals });
     effects.prepare(identity, component.effects, (expr) =>
       scalar(evaluate(expr, environment, depth + 1), expr.at),
     );

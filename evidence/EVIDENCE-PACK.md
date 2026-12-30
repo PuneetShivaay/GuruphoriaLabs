@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 20
+
+30 December 2026 IST · Local review on `feat/m20-react-foundations` from [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22) merge `70c5194`.
+
+**Understand and plan.** Follow the [approved curriculum](../docs/react-lab.md) from JSX through props, persistent state and event snapshots. Reuse the approved three-column visual workspace and Guruphoria theme. Let beginners inspect each change before moving to batching.
+
+**Build.** The [four lessons](../src/labs/react/lesson/foundations.ts) provide twelve examples with predictions, guided playback, practice, fixes, teacher prompts, interview answers and editable experiments. The [diagram](../src/labs/react/lesson/RenderDiagram.tsx) reads scalar props, locals and state from the controlled worker. Each frame uses only the trace through that step. The shared preview tracks guided completions in memory and leaves JavaScript history untouched.
+
+**Test and review.** Final pnpm check passed formatting, lint, strict types, 209 unit tests across 18 files and production build. A manual Chrome check confirmed one click paused at step 7 of 12 with Local 0 / State 1 and no horizontal overflow at 360 and 1440 pixels. The [lesson tests](../src/labs/react/lesson/foundations.test.ts) compare all twelve expected outputs against the interpreter. Inspected the props preview at 1440 and 360 CSS pixels and reduced mobile arrow size. The first [browser suite](../tests/react-previews.spec.ts) passed 93/98 while a concurrent build replaced the preview files. Two revision assertions, a reload and two props navigation checks failed. Updated the props test to wait for the target heading and use its Next button. Against the completed build, 95/98 Chrome cases passed including all four new desktop and emulated mobile cases. Both existing batching cases and one teacher case timed out. All three passed in a single-worker rerun (11.8 seconds). No physical device or Firefox run.
+
+**Document, ship and automate.** Updated [engine notes](../docs/react-jsx-engine.md#m20-foundation-lessons), README, architecture, roadmap and [review steps](../HANDOFF.md). Existing test commands discover the added cases. Development routes only. No publication, release or learner trial in this step.
+
 ## Milestone 19
 
 30 December 2026 IST · Local review on `feat/m19-react-effects` after [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21) merged at `aea7cb3`.
@@ -10,7 +22,7 @@
 
 **Test and review.** Local pnpm check passed formatting, lint, strict types, 203 unit tests across 17 files and production build. [18 new cases](../src/labs/react/engine/effects.test.ts) cover ordering, resource leaks, identity, memo, replay and rejected operations. The [trusted React comparison](../tests/react-worker.spec.ts) matched setup 0 → cleanup 0 → setup 1 → cleanup 1 → setup 2 → cleanup 2. Inspected Chrome at 1280 and 360 CSS pixels. The first full run exposed two stale slider failures after switching settings. Resetting the range input on length changes fixed four consecutive reproductions. The next full run passed 93/94 with one desktop title assertion reading the page before navigation settled. After waiting for the loaded title, all 12 [React preview](../tests/react-previews.spec.ts) and worker cases passed on desktop and emulated mobile. The final pre-push run passed all 94 Chrome cases with three workers. No Firefox or physical device run.
 
-**Document, ship and automate.** Updated the [review guide](../docs/react-jsx-engine.md#m19-effects-and-cleanup), architecture, roadmap, README and [handoff](../HANDOFF.md). Existing test discovery runs the new cases. Production excludes the development preview. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Merge and deployment remain pending.
+**Document, ship and automate.** Updated the [review guide](../docs/react-jsx-engine.md#m19-effects-and-cleanup), architecture, roadmap, README and [handoff](../HANDOFF.md). Existing test discovery runs the new cases. Production excludes the development preview. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). PR #22 merged at `70c5194`.
 
 ## Milestone 18
 

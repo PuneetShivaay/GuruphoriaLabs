@@ -74,3 +74,9 @@ The root must resolve to one supported element. The tag and attribute allowlists
 ## Limits and recovery
 
 [Resource limits](../src/labs/react/engine/model.ts) cap source at 20,000 UTF-16 code units, components at 32, expression nesting at 48, evaluation depth at 24, operations at 4,000, expanded elements at 256 and cumulative generated text at 32,000 code units. Repeated children count per occurrence. A 3-second worker deadline covers startup, parsing and execution. Parsing runs before syntax-depth checks, so both the input bound and worker deadline matter. Operation counts are internal budget measurements, independent of future playback steps.
+
+## M20 foundation lessons
+
+Run `pnpm dev` and visit `/preview/react/fundamentals/jsx`. Use the learning path or the [review checklist](../HANDOFF.md#where-we-stopped) to follow the four examples. Lessons 1–4 each have Guided, Practice and Mistake variants. Predict hides the trace until a choice. Experiment reruns edited JSX through the restricted worker with the lesson’s fixed interaction sequence (zero, zero, two or one clicks on button index zero). Keep that button in edited counter examples. The diagram summarizes text and scalar inputs, without mounting learner markup.
+
+[Lesson data](../src/labs/react/lesson/foundations.ts) defines the sources, distractors and teaching prompts. [Frame projection](../src/labs/react/lesson/frames.ts) reads only events up to the selected step. Render captures scalar values, queue and apply show pending work, and commit supplies visible text. The model illustrates the approved examples, without arbitrary layout or React scheduling. Progress is temporary. All five preview routes share the learning path. The M19 effects inspector remains separate.

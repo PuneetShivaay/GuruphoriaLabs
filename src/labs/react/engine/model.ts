@@ -44,7 +44,12 @@ export type StateSnapshot = {
 export type TraceEvent = (
   | EffectEvent
   | { phase: "memo" | "unmount"; component: string }
-  | { phase: "render"; snapshot: StateSnapshot }
+  | {
+      phase: "render";
+      snapshot: StateSnapshot;
+      props: Record<string, Scalar>;
+      locals: Record<string, Scalar>;
+    }
   | { phase: "commit"; root: PreviewElement }
   | { phase: "event"; click: number; snapshot: StateSnapshot }
   | {

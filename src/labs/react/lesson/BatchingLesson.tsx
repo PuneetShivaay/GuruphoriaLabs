@@ -1,15 +1,10 @@
 import "../../../features/learning/workbench.css";
-import { useState, useCallback, useEffect, useRef } from "react";
-import { javascript } from "@codemirror/lang-javascript";
-import { Layers, Play, Undo2, Maximize2, Minimize2 } from "lucide-react";
+import { useState, useCallback, useEffect } from "react";
+import { Layers, Play, Undo2 } from "lucide-react";
 import type { Language } from "../../../content";
 import { VisualWorkspace } from "../../../features/learning/VisualWorkspace";
 import { ModeSelector } from "../../../features/learning/LessonNavigation";
 import type { LearningMode } from "../../../features/learning/options";
-import {
-  SourceEditor,
-  type SourceEditorProps,
-} from "../../../features/learning/SourceEditor";
 import { Guidance } from "../../../features/learning/Guidance";
 import { learningLabels } from "../../../features/learning/labels";
 import { Controls } from "../../../features/playback/Controls";
@@ -21,38 +16,14 @@ import {
   counterResult,
   readFrame,
   explainFrame,
-  previewPath,
   type Strategy,
 } from "./batching";
 import { BatchDiagram } from "./BatchDiagram";
 import "../../../features/prediction/prediction.css";
 import "./batching.css";
 
-const jsx = javascript({ jsx: true });
-
-// Keep CodeMirror mounted during edits and seed it again only for explicit resets.
-function CounterEditor(props: SourceEditorProps) {
-  const [initial] = useState(props.initial);
-  return <SourceEditor {...props} initial={initial} syntax={jsx} />;
-}
-const outline = [
-  ["Fundamentals", "JSX and rendering", "Props and component tree"],
-  ["State and events", "Variables and state", "Events and snapshots"],
-  ["State updates", "State updates & batching", "Objects and arrays"],
-  ["Rendering and communication", "Parent and child renders", "Lifting state"],
-  ["Effects", "Dependencies", "Cleanup"],
-].flatMap(([group, ...titles], moduleIndex) =>
-  titles.map((title, i) => {
-    const id = String(moduleIndex * 2 + i + 1);
-    return {
-      id,
-      title,
-      group: group!,
-      ...(id === "5" ? { url: previewPath } : {}),
-    };
-  }),
-);
-
+import { LessonShell, LessonEditor, type Progress } from "./LessonShell";
+import { outline } from "./foundations";
 type Session = {
   source: string;
   index: number;
@@ -74,73 +45,47 @@ function newSession(strategy: Strategy, calls = 3): Session {
   };
 }
 
-export default function BatchingLesson({ language }: { language: Language }) {
+export default function BatchingLesson({
+  language,
+  completed,
+  finish,
+}: Progress) {
   const [mode, setMode] = useState<LearningMode>("Learn");
   const [strategy, setStrategy] = useState<Strategy>("replacement");
   const [saved, setSaved] = useState<Record<string, Session>>({});
-  const [complete, setComplete] = useState(false);
-  const [fullscreen, setFullscreen] = useState(false);
-  const article = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const change = () =>
-      setFullscreen(document.fullscreenElement === article.current);
-    document.addEventListener("fullscreenchange", change);
-    return () => document.removeEventListener("fullscreenchange", change);
-  }, []);
   const key = mode + strategy;
   const en = language === "en";
   return (
-    <article ref={article} className="workbench batching">
-      <div className="lesson-top">
-        <div>
-          <div className="trail">
-            React Lab · Lesson 05 · {en ? "Local preview" : "Local demo"}
-          </div>
-          <div className="heading">
-            <h1>
-              State updates <span>&amp; batching</span>
-            </h1>
-          </div>
-          <p>
-            {en
-              ? "One click, several updates. What does the button show?"
-              : "Ek click, kai updates. Button par kya dikhega?"}
-          </p>
-        </div>
-        <div className="lesson-tools">
-          {document.fullscreenEnabled && (
-            <button
-              aria-label={
-                fullscreen
-                  ? learningLabels[language].exit
-                  : learningLabels[language].full
-              }
-              onClick={() =>
-                fullscreen
-                  ? document.exitFullscreen()
-                  : article.current?.requestFullscreen()
-              }
-            >
-              {fullscreen ? <Minimize2 /> : <Maximize2 />}
-            </button>
-          )}
-        </div>
-      </div>
+    <LessonShell
+      id="5"
+      language={language}
+      title={
+        <>
+          State updates <span>&amp; batching</span>
+        </>
+      }
+      goal={
+        en
+          ? "One click, several updates. What does the button show?"
+          : "Ek click, kai updates. Button par kya dikhega?"
+      }
+    >
+      {" "}
       <LessonSession
         key={key}
         language={language}
         mode={mode}
         strategy={strategy}
         initial={saved[key] ?? newSession(strategy)}
-        completed={complete}
-        finish={() => setComplete(true)}
+        completed={completed}
+        finish={finish}
         switchTo={(session, nextMode, nextStrategy) => {
           setSaved({ ...saved, [key]: session });
           setMode(nextMode);
           setStrategy(nextStrategy);
         }}
       />
-    </article>
+    </LessonShell>
   );
 }
 
@@ -157,7 +102,7 @@ function LessonSession({
   mode: LearningMode;
   strategy: Strategy;
   language: Language;
-  completed: boolean;
+  completed: string[];
   finish: () => void;
   switchTo: (session: Session, mode: LearningMode, strategy: Strategy) => void;
 }) {
@@ -201,7 +146,7 @@ function LessonSession({
   const original = source === counterSource(strategy, calls);
   useEffect(() => {
     if (
-      !completed &&
+      !completed.includes("5") &&
       mode === "Learn" &&
       last &&
       strategy === "replacement" &&
@@ -278,7 +223,7 @@ function LessonSession({
         language={language}
         lessons={outline}
         current="5"
-        completed={completed ? ["5"] : []}
+        completed={completed}
         step={player.index + 1}
         total={masked ? 0 : trace.length}
         visualization={
@@ -469,7 +414,7 @@ function LessonSession({
                 </>
               )}
             </div>
-            <CounterEditor
+            <LessonEditor
               key={language + editorRevision}
               initial={source}
               label={en ? "React example" : "React ka example"}

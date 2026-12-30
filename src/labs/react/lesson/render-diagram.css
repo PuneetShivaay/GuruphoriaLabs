@@ -1,0 +1,87 @@
+.batch-map.render-flow {
+  grid-template-columns: 25% 7% 34% 7% 27%;
+  min-height: 310px;
+  color: var(--primary);
+}
+.render-tile {
+  margin-top: 10px;
+  border: var(--edge);
+  background: var(--card);
+  border-radius: 16px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  padding: 12px 5px;
+  min-height: 128px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.render-tile[data-active="true"] {
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px #0295d928;
+  transform: translateY(-4px);
+}
+.render-tile b {
+  color: var(--primary);
+  font-size: 0.85em;
+  background: var(--soft);
+  padding: 4px;
+  border-radius: 6px;
+}
+.batch-map.render-flow > svg {
+  transform: none;
+  max-width: 42px;
+}
+.render-flow svg {
+  max-width: 100%;
+}
+.render-flow + .batch-preview output {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 38px;
+}
+.lesson-prompts {
+  padding: 14px 18px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.lesson-prompts summary {
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+@container (max-width:440px) {
+  .batch-map.render-flow {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .batch-map.render-flow > svg {
+    width: 24px;
+    height: 24px;
+    transform: rotate(90deg);
+  }
+  .render-tile {
+    min-height: 56px;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .render-tile:has(b) {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .render-tile {
+    transition: none;
+    transform: none;
+  }
+}

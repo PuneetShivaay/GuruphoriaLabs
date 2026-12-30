@@ -16,8 +16,8 @@ const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
 const EffectsPreview = import.meta.env.DEV
   ? lazy(() => import("./labs/react/lesson/EffectsPreview"))
   : null;
-const BatchingPreview = import.meta.env.DEV
-  ? lazy(() => import("./labs/react/lesson/BatchingLesson"))
+const CoursePreview = import.meta.env.DEV
+  ? lazy(() => import("./labs/react/lesson/CoursePreview"))
   : null;
 type PageProps = {
   t: Copy;
@@ -176,12 +176,12 @@ export function App() {
                   }
                 />
               )}
-              {BatchingPreview && (
+              {CoursePreview && (
                 <Route
-                  path="/preview/react/state-updates/batching"
+                  path="/preview/react/:module/:lesson"
                   element={
                     <Suspense fallback={<h1>React Lab</h1>}>
-                      <BatchingPreview language={language} />
+                      <CoursePreview language={language} />
                     </Suspense>
                   }
                 />

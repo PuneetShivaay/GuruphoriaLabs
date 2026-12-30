@@ -4,13 +4,13 @@ Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M19 · React effects and cleanup · PR review.** Local branch `feat/m19-react-effects` starts at [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21) merge `aea7cb3`. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Wait for separate merge approval. No release or M20 work authorized.
+**M20 · React lessons 1–4 · Local review.** Branch `feat/m20-react-foundations` starts at [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22) merge `70c5194`. Latest verified release v1.0.0. No commit, PR, tag or deployment for M20. Wait for founder approval before publication or M21.
 
-1. Run `pnpm dev` and open the [effects inspector](http://127.0.0.1:5173/preview/react/effects). This is the M19 engine demonstration. React remains Coming Soon in production. The [batching preview](http://127.0.0.1:5173/preview/react/state-updates/batching) remains available locally.
-2. Play the default sequence. On step 3, count is 1 but the old cleanup reads 0. Step 4 creates a fresh interval. End on Closed 1 with zero active intervals. Rewind, compare [] and No list, then enable React.memo to skip an unrelated render.
-3. With [count], turn on Strict Mode and turn off Cleanup. The last step should show three virtual intervals still active. Restore Cleanup and replay to see zero. No real intervals run. Strict Mode models the extra mount effect cycle only. See [review notes](docs/react-jsx-engine.md#m19-effects-and-cleanup) and [M19 evidence](evidence/EVIDENCE-PACK.md#milestone-19).
-4. pnpm check passed with 203 tests. The full Chrome rerun passed 93/94. After fixing the title assertion timing, all 12 React browser cases passed. The final pre-push run passed all 94 Chrome cases. See evidence for the initial range issue.
-5. The preview tests now share `tests/react-previews.spec.ts`. Keep learner text in the controlled interpreter and only fixed React fixtures in the browser oracle. No new packages or history schema changes. After M19 approval, ten numbered milestones remain. M20 covers lessons 1–4. Full effects lessons belong to M22.
+1. Run `pnpm dev` and start with [JSX and rendering](http://127.0.0.1:5173/preview/react/fundamentals/jsx). Step through App and Welcome. The greeting appears at commit. Try Mistake and compare the corrected braces.
+2. Open [Props](http://127.0.0.1:5173/preview/react/fundamentals/props). Predict the missing score in Mistake. Retry, then compare the guided Student card.
+3. Open [Variables and state](http://127.0.0.1:5173/preview/react/state-and-events/variables). Step to the first commit, click the counter twice, then rewind one frame from the end. Local stays zero. The screen should still show one before the second commit.
+4. Open [Events and snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots). Practice starts at four. Change the increment to three in Experiment and run to the end. Expect Likes 7 / Before 4. Continue to [batching](http://127.0.0.1:5173/preview/react/state-updates/batching).
+5. Guided Learn completion lasts until reload or leaving the preview. Switching lessons discards editor drafts. React stays Coming Soon in production. Nine milestones remain after M20. See [verification](evidence/EVIDENCE-PACK.md#milestone-20) and [engine notes](docs/react-jsx-engine.md#m20-foundation-lessons).
 
 ## Verified v1.0.0 baseline
 
