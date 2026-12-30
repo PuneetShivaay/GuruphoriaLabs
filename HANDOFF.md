@@ -4,11 +4,12 @@ Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M16 JSX parsing and controlled execution passed local review.** Branch `feat/m16-controlled-jsx` is based on the verified [PR #17 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. GitHub v1.0.0 still resolves to `efb400e`. The founder approved publication for PR review. Wait for separate merge approval. No release tag or M17 work authorized.
+**M17 rendering and state engine passed founder review.** Local branch `feat/m17-react-rendering-state` starts at verified [PR #18 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) `da6b65e`. The v1.0.0 tag still resolves to `efb400e`. The founder authorized commit, push and [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Leave the PR open for review. Verify merge status on return.
 
-1. Review the [engine guide and local checks](docs/react-jsx-engine.md), [M16 evidence](evidence/EVIDENCE-PACK.md#milestone-16), [architecture](ARCHITECTURE.md), [React decisions](docs/react-lab.md) and [roadmap](ROADMAP.md#react-lab-roadmap). Local frozen install, pnpm check (162 tests) and 78 desktop and emulated mobile Chrome cases passed.
-2. React and AI remain informational. The worker runs through an isolated test harness. The public app has no new editor or route. Use runExample from the worker client for future browser integration. Keep source out of native execution and test fixtures isolated from user data.
-3. Next, once authorized, M17 covers identity, state snapshots, queues, batching, render and commit traces, replay and trusted React comparisons. Reassess effort after M17 and M18. The first complete interactive lesson is planned for M18.
+1. Start with the [M17 review guide](docs/react-jsx-engine.md#m17-state-and-rendering), [evidence](evidence/EVIDENCE-PACK.md#milestone-17), [architecture](ARCHITECTURE.md), [React decisions](docs/react-lab.md) and [roadmap](ROADMAP.md#react-lab-roadmap). Local pnpm check passed with 180 tests. All 78 Chrome desktop and emulated mobile cases passed with four workers.
+2. React remains Coming Soon. Test the internal worker through the isolated harness. Replacement and functional updates produce 0 → 1 → 2 and 0 → 3 → 6 over two clicks. React comparisons use a fixed test component only. Keep learner source inside the interpreter.
+3. The founder approved both interactive references. See the [framework plan](ROADMAP.md#visual-learning-framework). Local previews live in `evidence/private/GuruphoriaLabs-References/visual-framework/` as React-batching.html and JS-event-loop.html. They are scripted examples with sample progress, excluded from Git.
+4. After merge and authorization, extend the shared workspace, pilot the JavaScript Event Loop, then connect React batching in M18. Preserve existing learner progress and use real traces. Broader workspace options remain proposals. No framework implementation or M18 work is included here.
 
 ## Verified v1.0.0 baseline
 

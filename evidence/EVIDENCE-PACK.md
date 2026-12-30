@@ -1,5 +1,19 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 17
+
+30 December 2026 IST · GitHub confirmed [PR #18](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) merged at `da6b65e`. Local branch `feat/m17-react-rendering-state`.
+
+**Understand and Plan.** A learner needs to see why three queued increments can produce different totals. Reviewed [Algo Lab’s Big-O lesson](https://byte-sized-algorithms.vercel.app/#/big-o/1) and advanced from two to four inputs. Its worked comparison changes one variable at a time. Keep the existing approved batching comparison and branding. No reference assets or UI were imported.
+
+**Build.** Extended the [compiler](../src/labs/react/engine/compile.ts) and [interpreter](../src/labs/react/engine/interpret.ts) with scalar state slots, positional identity, per-render snapshots, ordered queues, functional updates and commit traces. Bound replay to 100 interactions and 500,000 cumulative trace characters alongside existing limits. Existing single-click requests still work.
+
+**Test and Review.** Local pnpm check passed formatting, lint, strict types, 180 tests across 15 files and production build. [18 state cases](../src/labs/react/engine/state.test.ts) include mixed updates, no-op batches, siblings, remounts, branching and invalid histories. The [worker comparison](../tests/react-worker.spec.ts) matched [fixed React fixtures](../tests/trusted-counter.ts) after each of two clicks. Replacement values were 0 → 1 → 2 and functional values 0 → 3 → 6. The comparison covers visible counter results, not React internals. Both isolated Chrome runs and all 78 cases in the full desktop and emulated mobile suite passed. No Firefox or physical devices tested.
+
+**Document, Ship and Automate.** Updated the [engine guide](../docs/react-jsx-engine.md#m17-state-and-rendering), [effort reassessment](../ROADMAP.md#effort-and-review-policy), architecture, README and [handoff](../HANDOFF.md). New tests run under existing discovery. No public React route, production UI changes or data migration. The founder approved M17 for [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Merge, CI outcome and release remain separate checks.
+
+**Visual framework review · 30 December 2026 IST.** The founder reviewed and approved two standalone mockups. The JavaScript example compared timer-only execution with a Promise, and the React example compared replacement and functional state updates. Local Chrome checks exercised switching examples, prediction and experiment controls and checked page width at 390 CSS pixels. These were scripted walkthroughs with sample progress. They do not establish production integration or mobile device coverage. The [roadmap](../ROADMAP.md#visual-learning-framework) records the shared controls, browser-local storage, JavaScript pilot and React follow-up. Private previews remain outside the repository.
+
 ## Milestone 16
 
 30 December 2026 IST · [PR #17](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) merged at `9fe57d3`. Review branch `feat/m16-controlled-jsx`.

@@ -4,6 +4,8 @@ export const limits = {
   components: 32,
   callDepth: 24,
   steps: 4000,
+  clicks: 100,
+  traceCharacters: 500000,
   elements: 256,
   outputCharacters: 32000,
   timeoutMs: 3000,
@@ -18,7 +20,36 @@ export type PreviewElement = {
   at: Position;
   click?: number;
 };
-export type Request = { source: string; click?: number };
+export type Request = {
+  source: string;
+  click?: number;
+  clicks?: readonly number[];
+};
+export type StateSnapshot = {
+  component: string;
+  state: Record<string, Scalar>;
+};
+export type TraceEvent = (
+  | { phase: "render"; snapshot: StateSnapshot }
+  | { phase: "commit"; root: PreviewElement }
+  | { phase: "event"; click: number; snapshot: StateSnapshot }
+  | {
+      phase: "queue";
+      component: string;
+      state: string;
+      update: "replace";
+      value: Scalar;
+    }
+  | { phase: "queue"; component: string; state: string; update: "functional" }
+  | {
+      phase: "apply";
+      component: string;
+      state: string;
+      before: Scalar;
+      after: Scalar;
+    }
+  | { phase: "unchanged" }
+) & { at: Position };
 export type FailureKind =
   | "syntax"
   | "unsupported"
@@ -36,6 +67,7 @@ export type Result =
   | Failure
   | {
       ok: true;
+      trace: TraceEvent[];
       root: PreviewElement;
       steps: number;
       interaction?: { click: number; value: Scalar };
@@ -53,10 +85,18 @@ export function checkRequest(request: Request): Failure | undefined {
   if (request.source.length > limits.source)
     return failure("limit", "Shorten the source to 20,000 characters.");
   if (
-    request.click !== undefined &&
-    (!Number.isSafeInteger(request.click) ||
-      request.click < 0 ||
-      request.click >= limits.elements)
+    request.clicks !== undefined &&
+    (!Array.isArray(request.clicks) || request.click !== undefined)
   )
-    return failure("interaction", "Choose a button in this example.");
+    return failure(
+      "interaction",
+      "Choose a single click or a replay sequence.",
+    );
+  const clicks =
+    request.clicks ?? (request.click === undefined ? [] : [request.click]);
+  if (clicks.length > limits.clicks)
+    return failure("limit", "Use at most 100 interactions.");
+  for (const click of clicks)
+    if (!Number.isSafeInteger(click) || click < 0 || click >= limits.elements)
+      return failure("interaction", "Choose a button in this example.");
 }

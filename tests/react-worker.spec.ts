@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { build } from "vite";
 import type { runExample } from "../src/labs/react/engine/client";
 
-test("isolated JSX worker runs, reports errors and recovers after cancellation", async ({
+test("JSX worker recovers after cancellation and matches React counter commits", async ({
   page,
 }) => {
   // Build only for this test. No lab route or test entry ships in dist.
@@ -13,7 +13,10 @@ test("isolated JSX worker runs, reports errors and recovers after cancellation",
     build: {
       write: false,
       rolldownOptions: {
-        input: "src/labs/react/engine/client.ts",
+        input: {
+          client: "src/labs/react/engine/client.ts",
+          trusted: "tests/trusted-counter.ts",
+        },
         preserveEntrySignatures: "strict",
       },
     },
@@ -21,8 +24,13 @@ test("isolated JSX worker runs, reports errors and recovers after cancellation",
   if (Array.isArray(bundle) || !("output" in bundle))
     throw new Error("Expected one browser build");
   const files = bundle.output;
-  const entry = files.find((file) => file.type === "chunk" && file.isEntry);
-  if (!entry) throw new Error("Missing worker client");
+  const entry = files.find(
+    (file) => file.type === "chunk" && file.isEntry && file.name === "client",
+  );
+  const oracle = files.find(
+    (file) => file.type === "chunk" && file.isEntry && file.name === "trusted",
+  );
+  if (!entry || !oracle) throw new Error("Missing worker client");
   await page.route("**/*", (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/")
@@ -39,25 +47,54 @@ test("isolated JSX worker runs, reports errors and recovers after cancellation",
     });
   });
   await page.goto("/");
-  const results = await page.evaluate(async (url) => {
-    const client: { runExample: typeof runExample } = await import(url);
-    const source = "const App=()=> <button onClick={()=>2+3}>Try</button>";
-    const controller = new AbortController();
-    const pending = client.runExample({ source }, controller.signal);
-    controller.abort();
-    const cancelled = await pending;
-    const rejected = await client.runExample({
-      source: 'const App=()=> <p>{fetch("no")}</p>',
-    });
-    const start = performance.now();
-    const completed = await client.runExample({ source, click: 0 });
-    return {
-      cancelled,
-      rejected,
-      completed,
-      elapsedMs: performance.now() - start,
-    };
-  }, "/" + entry.fileName);
+  const results = await page.evaluate(
+    async ({ url, fixture }) => {
+      const client: { runExample: typeof runExample } = await import(url);
+      const source = "const App=()=> <button onClick={()=>2+3}>Try</button>";
+      const controller = new AbortController();
+      const pending = client.runExample({ source }, controller.signal);
+      controller.abort();
+      const cancelled = await pending;
+      const rejected = await client.runExample({
+        source: 'const App=()=> <p>{fetch("no")}</p>',
+      });
+      const start = performance.now();
+      const completed = await client.runExample({ source, click: 0 });
+      const elapsedMs = performance.now() - start;
+      const { measureCounter }: typeof import("./trusted-counter") =
+        await import(fixture);
+      const comparisons = [];
+      for (const functional of [false, true]) {
+        const update = functional ? "setCount(n=>n+1);" : "setCount(count+1);";
+        const source =
+          "function App(){const [count,setCount]=useState(0);return <button onClick={()=>{" +
+          update.repeat(3) +
+          "}}>{count}</button>}";
+        const result = await client.runExample({ source, clicks: [0, 0] });
+        if (!result.ok) throw new Error(result.error.message);
+        comparisons.push({
+          native: measureCounter(functional),
+          simulated: result.trace
+            .filter((event) => event.phase === "commit")
+            .map((event) => event.root.children[0]),
+        });
+      }
+      return {
+        comparisons,
+        cancelled,
+        rejected,
+        completed,
+        elapsedMs,
+      };
+    },
+    { url: "/" + entry.fileName, fixture: "/" + oracle.fileName },
+  );
+  expect(results.comparisons.map((pair) => pair.native)).toEqual([
+    ["0", "1", "2"],
+    ["0", "3", "6"],
+  ]);
+  for (const pair of results.comparisons)
+    expect(pair.simulated).toEqual(pair.native);
   expect(results.cancelled).toMatchObject({
     ok: false,
     error: { kind: "cancelled" },

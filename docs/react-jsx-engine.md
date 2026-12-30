@@ -1,20 +1,39 @@
 # React Lab · controlled JSX execution
 
-M16 is an internal engine checkpoint. React remains Coming Soon in the catalogue. The first interactive lesson is scheduled for M18. The JavaScript Lab and guest storage formats are unchanged.
+M17 extends the M16 engine with scalar state and replay. React remains Coming Soon in the catalogue. The first interactive lesson is scheduled for M18. The JavaScript Lab and guest storage formats are unchanged.
 
 ## Local review
 
 Use the pinned Node and pnpm versions in the repository root.
 
 1. Run `pnpm exec vitest run src/labs/react --reporter=verbose`. Inspect [interpreter examples](../src/labs/react/engine/interpret.test.ts) and [worker failure tests](../src/labs/react/engine/client.test.ts).
-2. Run `pnpm build`, then `pnpm exec playwright test tests/react-worker.spec.ts --workers=2` with Chrome installed and port 4175 free. The [browser harness](../tests/react-worker.spec.ts) builds the worker in memory. It intercepts requests only on its test page. It checks cancellation, rejection of a network call and a successful subsequent interaction.
+2. Run `pnpm build`, then `pnpm exec playwright test tests/react-worker.spec.ts --workers=2` with Chrome installed and port 4175 free. The [browser harness](../tests/react-worker.spec.ts) builds the worker in memory. It intercepts requests only on its test page. It checks cancellation, rejection of a network call, a successful subsequent interaction and two independent comparisons with real React.
 3. Open the existing catalogue locally and verify that only JavaScript launches. The test harness is excluded from the deployed app.
 
 The main fixture passes the name Asha and nested children into a card. Its action receives a callback that captures six points. The preview contains an enabled button with ID 0. Requesting click 0 yields the diagnostic value 7. This value helps verify expression handling. React ignores handler return values for rendering. No state update, re-render or learner credit follows from the click.
 
+## M17 state and rendering
+
+For a focused local review, run `pnpm exec vitest run src/labs/react/engine/state.test.ts --reporter=verbose`. The [state cases](../src/labs/react/engine/state.test.ts) include mixed updates, separate counters, remounts and replay. The [browser test](../tests/react-worker.spec.ts) compares visible values with a [fixed React component](../tests/trusted-counter.ts). The native fixture takes only a boolean selecting a known example. Learner text stays in the worker.
+
+| Three updates in one click | Values applied on the first click | Initial, first and second committed values |
+|---|---|---|
+| Each calls `setCount(count + 1)` | 1, 1, 1 | 0 → 1 → 2 |
+| Each calls `setCount(previous => previous + 1)` | 1, 2, 3 | 0 → 3 → 6 |
+
+Each handler captures the state of its render. A replacement reads that snapshot. A functional updater receives the accumulated value when the queue drains. For example, replacing with 5, incrementing and replacing with 42 produces one new commit of 42. Returning the original values records an unchanged event and skips a redundant preview commit.
+
+### Reading the trace
+
+- Declare state at component scope with `const [count, setCount] = useState(0)`. Use scalar initial values, a direct setter call or a block of setter calls in an arrow handler. Updaters must accept one named argument and return a supported expression. Handlers can travel through props. Updates in one handler target its declaring component.
+- The worker first records render snapshots and a committed preview. Each click records an event, all queue entries in source order, then each applied before/after pair. A changed batch renders the affected subtree and commits the next preview. Source positions are one-based. Trace events are educational checkpoints. Internal operation counts, React scheduling and Fiber details are separate concerns.
+- The identity path includes ancestor types, host elements, child positions and component names. Unmounted instances lose their state. Unaffected siblings reuse their previous output. This model excludes keys, dynamic lists, memoization, Strict Mode and concurrent scheduling.
+- Pass `clicks: [0, 0]` to run two clicks. Each ID addresses the enabled buttons in that commit. Pass a shorter prefix to replay a settled point or append a different ID to explore a branch. Never combine click and clicks. Preserve the same source for replay and stop if the requested button is missing.
+- The existing operation and output budgets span the entire run. Replay additionally allows at most 100 clicks and 500,000 cumulative JSON characters across trace events. A smaller limit may stop a complex lesson first. The trace stays in memory. No guest data format changes.
+
 ## Execution contract
 
-- Use [runExample](../src/labs/react/engine/client.ts) with source, an optional zero-based click ID and an optional AbortSignal. Preview and click requests each start from the supplied source. Click IDs are valid only for the same source and follow enabled buttons in output order. Each request gets a fresh disposable module worker. Cancellation terminates it even during parsing. The next run starts cleanly.
+- Use [runExample](../src/labs/react/engine/client.ts) with source, an optional zero-based click ID or ordered clicks array and an optional AbortSignal. Preview and click requests each start from the supplied source. Click IDs are valid only for the same source and follow enabled buttons in output order. Each request gets a fresh disposable module worker. Cancellation terminates it even during parsing. The next run starts cleanly.
 - [Compile](../src/labs/react/engine/compile.ts) parses with Babel JSX and converts an explicit set of syntax nodes into data operations. It visits unused declarations, both conditional branches and event bodies. Babel's typed JSX syntax tree and source positions fit this requirement. The existing Acorn interpreter describes JavaScript lessons and has no JSX node model. Both Babel dependencies were already transitive and are now explicitly pinned. No Babel transform or generated code is executed.
 - [Interpret](../src/labs/react/engine/interpret.ts) uses local maps for bindings, props and captured handler values. Only the worker and trusted tests call this module directly. Return values contain plain preview data or a categorized diagnostic with one-based line and column. The worker sends no functions, parser tree or environment. No DOM mutation, native learner code execution, network access or persistence is provided by the language.
 - Future views must treat strings as text, map only explicitly supported attributes and route interactions through the engine. Never insert raw HTML or forward untrusted props wholesale. Display source locations where available and preserve the editor on errors. Diagnostic messages at this internal checkpoint are English. Localization belongs in the learner-facing integration.
@@ -23,7 +42,7 @@ The main fixture passes the name Asha and nested children into a card. Its actio
 
 Define a top-level App function or const arrow. A named default function export for App is accepted. Components may render other declared components. Allow one props parameter or simple object destructuring with aliases, local const declarations, one final return, JSX text, children, direct prop access, primitive literals, arithmetic (+, -, *), strict equality and inequality, logical conditions and ternaries. Use explicit props and synchronous zero-argument arrow handlers returning a scalar. Handler identifiers may pass through props.
 
-The root must resolve to one supported element. The tag and attribute allowlists live in the compiler. Missing props currently resolve to null. Booleans and null are omitted from visible children. Computed properties, arbitrary calls, imports, loops, mutation, raw HTML, spread, fragments, arrays, hooks and event objects remain unsupported here. M17 covers state and render semantics. M19 covers effects and cleanup.
+The root must resolve to one supported element. The tag and attribute allowlists live in the compiler. Missing props currently resolve to null. Booleans and null are omitted from visible children. Computed properties, arbitrary calls, imports, loops, mutation, raw HTML, spread, fragments, general arrays, other hooks and event objects remain unsupported here. M19 covers effects and cleanup.
 
 ## Limits and recovery
 
