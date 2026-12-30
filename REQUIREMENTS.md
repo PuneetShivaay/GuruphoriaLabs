@@ -1,5 +1,11 @@
 # GuruphoriaLabs product requirements
 
+## Approved React Lab expansion
+
+[Sections 1–6](docs/react-lab.md) define the approved React requirements and decision record. [Section 7](ARCHITECTURE.md#react-lab-architecture) specifies technical constraints. [Section 8](ROADMAP.md#react-lab-roadmap) governs v1.1.0 scope and follow-ups. React remains informational in v1.0.0 until release verification and approval.
+
+## JavaScript Lab and original platform requirements
+
 Planning decisions as of 28 December 2026. The product supports independent practice and mentor-led classes. The challenge release depends on the confirmed workshop window. These requirements describe intended behaviour, not shipped features.
 
 ## 1. Header and navigation

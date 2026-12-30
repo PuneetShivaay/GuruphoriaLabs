@@ -1,5 +1,13 @@
 # GuruphoriaLabs
 
+## Approved expansion · v1.1.0
+
+Help learners with basic JavaScript explain React behaviour through ten interactive lessons. Preserve the familiar GuruphoriaLabs experience across independent learning and live teaching. Validate the approach with state batching before expanding the curriculum. Keep guest access free, browser-first and bilingual. Protect the existing JavaScript release and its saved work.
+
+[Product decisions](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Milestones 14–29](ROADMAP.md#react-lab-roadmap)
+
+## Original release brief
+
 *See it. Experiment with it. Understand it.*
 
 **Project brief · Milestone 13**

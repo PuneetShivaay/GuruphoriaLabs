@@ -1,5 +1,44 @@
 # GuruphoriaLabs development roadmap
 
+## React Lab roadmap
+
+Section 8 approved 29 December 2026. M14 is ready for PR review on `feat/m14-multi-lab-foundation`. M15–29 are pending. See the [M14 verification record](evidence/EVIDENCE-PACK.md#milestone-14). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
+
+Target v1.1.0 as a backward-compatible addition to v1.0.0. Reserve v1.0.x for maintenance, v1.2.0 for a later major capability and v2.0.0 for major platform evolution. Checkpoint labels below are proposed v1.1.0 suffixes. Permanent tags require a significant verified release and authorization.
+
+| Phase | M | Checkpoint | Deliverable and founder review criterion |
+|---|---|---|---|
+| Foundation | 14 | alpha.1 | Capture JS behaviour and performance, introduce lab registration, capabilities and compatibility safeguards. Verify routes and saved progress. |
+| Foundation | 15 | alpha.2 | Extract playback, learning modes, navigation, editing, language, teaching, diagnostics and accessibility incrementally. Verify JS after each extraction. |
+| Engine | 16 | alpha.3 | Evaluate JSX parsing, validate components, props, expressions and handlers. Demonstrate bounded worker execution, diagnostics and cancellation. |
+| Engine | 17 | alpha.4 | Trace identity, snapshots, queues, batching, rendering and commits. Verify replacement and functional counter results against trusted React fixtures and replay. |
+| Engine | 18 | alpha.5 | Teach lesson 5 end to end with preview, tree, queues, highlights, playback, both languages and basic Learn, Predict and Experiment. Resolve teaching and usability issues before expansion. |
+| Engine | 19 | alpha.6 | Verify effect dependencies, cleanup, unmount, virtual resources, identity, memo and optional Strict Mode comparisons across curriculum needs. |
+| Curriculum | 20 | alpha.7 | Complete lessons 1–4 with guidance, practice, mistakes, questions and prompts. Check independent beginner progression. |
+| Curriculum | 21 | alpha.8 | Complete lessons 5–8 including batching refinements, immutable updates, rerenders and shared state. |
+| Curriculum | 22 | beta.1 | Complete lessons 9–10. Validate all five modules, both navigation paths, prerequisites, JS links and translations. |
+| Curriculum | 23 | beta.2 | Verify 30 predictions, answer masking, retries, replay, five assessments with 25 questions total, ten interview questions and proficiency. |
+| Curriculum | 24 | beta.3 | Verify manual and optional automatic runs, edits, comparisons, diagnostics, fixes, recovery and saved experiments. |
+| Classroom and history | 25 | beta.4 | Rehearse teaching and OBS with reveals, checkpoints, live edits, temporary sequences, shortcuts, QR links, scaling and learner isolation. |
+| Classroom and history | 26 | beta.5 | Complete persistence started in earlier milestones. Verify multi-lab resume, saves, bookmarks, backup, sharing, import, migration, conflicts, recovery and teacher isolation. |
+| Integration | 27 | beta.6 | Verify catalogue, discovery, search, cross-links, paths, topics, progress, branding, footer and mobile navigation across labs. |
+| Integration | 28 | rc.1 | Verify JS regression, React accuracy, curriculum, execution limits, storage recovery, browsers, accessibility, themes, languages, performance, memory, teaching, sharing, build, preview and founder acceptance. |
+| Release | 29 | v1.1.0 | Finalize docs, release notes, syntax limits, handoff, evidence and archive. Review final PR, verify production after merge and tag the approved revision. |
+
+### Release scope
+
+Require all ten lessons, both navigation paths, three learning modes, interactive preview and trace, assessments, interviews, classroom presentation and recording, guest resume, named saves, basic bookmarks, sharing, QR, backups, bilingual content, themes, accessibility, responsive behaviour and JS compatibility. Build one complete lesson early to test educational assumptions before repeating them across the curriculum.
+
+Schedule advanced teacher libraries, persistent playlists, private teaching notes, synchronized comparisons, contextual bookmarks, advanced conflict resolution, portable teacher libraries and advanced compression for v1.1.x. Retain basic conflict protection and portable examples in v1.1.0. Lab-specific backup is secondary. Revisit full offline installation, accounts, sync, classroom administration and further labs separately.
+
+### Effort and review policy
+
+Estimate 82–138 focused engineering hours across the six phases (8–14, 24–40, 20–32, 14–24, 12–20 and 4–8 respectively). Exclude review waits and unexpected scope changes. Reassess after M17 and M18 before projecting release timing.
+
+Within each authorized milestone, resolve routine issues independently on a focused branch. Run relevant checks continuously and complete verification before release. Maintain concise handoff, decisions and sanitized eight-stage evidence. Stop for local founder review before commits or PR creation. After authorization use meaningful commits and one PR per milestone. Verify merge and wait for authorization before proceeding. Record skipped checks, failures and rechecks. Consolidate reports at release and archive by version with private records kept separate.
+
+## JavaScript release history
+
 On 28 December 2026, the founder approved all 13 milestones, the version plan and review at each milestone. The sequence follows the [approved architecture](ARCHITECTURE.md) and [product requirements](REQUIREMENTS.md). M1–M2 shipped as a source tag [v0.1.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.1.0). M3–M4 are merged and tagged [v0.2.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.2.0). [M5](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/5) is merged and tagged [v0.3.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.3.0). [M6](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/6) is merged and tagged [v0.4.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.4.0). [M7](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/7) is merged. [M8](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/8) is merged. The [v0.5.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.5.0) covers M7 and M8. [M9](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/10) is merged and tagged [v0.6.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.6.0). [M10](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/11) merged at 76ccf01 and is tagged [v0.7.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.7.0). M11 delivers 15 lessons, typed predictions and edited experiment links in [PR #12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/12). M11 merged at 006599f and is tagged [v0.8.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.8.0). [M12](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/13) merged at 9d4a9d4 and is verified on production as [v0.9.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v0.9.0). [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14) merged and [v1.0.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) was published after production verification. Manual submission and confirmation remain pending. Calendar dates depend on the verified challenge window.
 
 ## Milestone reviews
