@@ -1,13 +1,8 @@
+import { javascriptLab, upcomingLabs } from "../../labs/registry";
 import { Link } from "react-router";
-import {
-  Atom,
-  BrainCircuit,
-  ArrowRight,
-  ChevronRight,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
 import { copy, lab, topics, type Language } from "../../content";
-import { published, minutes, upcoming, words, type journey } from "./catalogue";
+import { published, minutes, words, type journey } from "./catalogue";
 import { Recent } from "../history/Progress";
 import { Demo } from "./Demo";
 import "./catalogue.css";
@@ -31,7 +26,7 @@ export function Catalogue({
               {done ? t.review : t.resume} · {count}/{published.length}
             </p>
             <h2>
-              {done ? "JavaScript Lab" : next.title[language]}
+              {done ? javascriptLab.name : next.title[language]}
               {step > 0 && " · " + t.step + " " + (step + 1)}
             </h2>
             <small>{c.local}</small>
@@ -52,7 +47,7 @@ export function Catalogue({
               <span className="availability live">{t.live}</span>
             </div>
             <h3>
-              <Link to={lab}>JavaScript Lab</Link>
+              <Link to={lab}>{javascriptLab.name}</Link>
             </h3>
             <small>
               {t.beginner} · {published.length} {t.lessons} · {minutes} min
@@ -79,24 +74,34 @@ export function Catalogue({
               {started && <Link to={lab}>{t.path}</Link>}
             </div>
           </article>
-          {upcoming.map(({ name, level, description, concepts }, i) => (
-            <article className="panel" key={name}>
-              <div className="card-top">
-                <span className="tile">
-                  {i ? <BrainCircuit size={29} /> : <Atom size={31} />}
-                </span>
-                <span className="availability">{t.soon}</span>
-              </div>
-              <h3>{name}</h3>
-              <small>{t[level]}</small>
-              <p>{description[language]}</p>
-              <div className="tags">
-                {concepts.map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-            </article>
-          ))}
+          {upcomingLabs.map(
+            ({
+              id,
+              name,
+              level,
+              description,
+              concepts,
+              icon: LabIcon,
+              iconSize,
+            }) => (
+              <article className="panel" key={id}>
+                <div className="card-top">
+                  <span className="tile">
+                    <LabIcon size={iconSize} />
+                  </span>
+                  <span className="availability">{t.soon}</span>
+                </div>
+                <h3>{name}</h3>
+                <small>{t[level]}</small>
+                <p>{description[language]}</p>
+                <div className="tags">
+                  {concepts.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </section>
       {home && (
@@ -135,7 +140,7 @@ export function Overview({
         <p className="label">
           {language === "en" ? "Learn by Path" : "Path se seekhein"}
         </p>
-        <h1>JavaScript Lab</h1>
+        <h1>{javascriptLab.name}</h1>
         <p className="lead">{t.goal}</p>
         <p>{t.before}</p>
         <Link className="primary" to={progress.next.url}>

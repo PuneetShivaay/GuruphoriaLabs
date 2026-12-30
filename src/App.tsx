@@ -1,3 +1,4 @@
+import { javascriptLab } from "./labs/registry";
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router";
 import { BookOpen } from "lucide-react";
@@ -56,7 +57,7 @@ function Topic({ t, language, completed }: PageProps) {
     <>
       <div>
         <Link className="crumb" to={lab}>
-          JavaScript Lab
+          {javascriptLab.name}
         </Link>
         <h1>{current.name}</h1>
         <p className="lead">{current.question[language]}</p>
