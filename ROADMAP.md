@@ -2,7 +2,7 @@
 
 ## React Lab roadmap
 
-Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. M15 is ready for PR review on `feat/m15-shared-learning-infrastructure`. M16–29 are pending. See [M15 verification](evidence/EVIDENCE-PACK.md#milestone-15). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
+Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. M16 is ready for PR review on `feat/m16-controlled-jsx`. M17–29 are pending. See [M16 verification](evidence/EVIDENCE-PACK.md#milestone-16). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
 
 Target v1.1.0 as a backward-compatible addition to v1.0.0. Reserve v1.0.x for maintenance, v1.2.0 for a later major capability and v2.0.0 for major platform evolution. Checkpoint labels below are proposed v1.1.0 suffixes. Permanent tags require a significant verified release and authorization.
 
