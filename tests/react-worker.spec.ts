@@ -61,8 +61,10 @@ test("JSX worker recovers after cancellation and matches React counter commits",
       const start = performance.now();
       const completed = await client.runExample({ source, click: 0 });
       const elapsedMs = performance.now() - start;
-      const { measureCounter }: typeof import("./trusted-counter") =
-        await import(fixture);
+      const {
+        measureCounter,
+        measureEffects,
+      }: typeof import("./trusted-counter") = await import(fixture);
       const comparisons = [];
       for (const functional of [false, true]) {
         const update = functional ? "setCount(n=>n+1);" : "setCount(count+1);";
@@ -79,7 +81,19 @@ test("JSX worker recovers after cancellation and matches React counter commits",
             .map((event) => event.root.children[0]),
         });
       }
+      const effects = await client.runExample({
+        source:
+          "function App(){const [count,set]=useState(0);useEffect(()=>{document.title='setup:'+count;return ()=>{document.title='cleanup:'+count}},[count]);return <button onClick={()=>set(count+1)}>{count}</button>}",
+        clicks: [0, 0],
+        unmount: true,
+      });
+      if (!effects.ok) throw new Error(effects.error.message);
       return {
+        effects: effects.trace.flatMap((event) =>
+          "title" in event ? [event.title] : [],
+        ),
+        actual: measureEffects(),
+        title: document.title,
         comparisons,
         cancelled,
         rejected,
@@ -89,6 +103,16 @@ test("JSX worker recovers after cancellation and matches React counter commits",
     },
     { url: "/" + entry.fileName, fixture: "/" + oracle.fileName },
   );
+  expect(results.actual).toEqual([
+    "setup:0",
+    "cleanup:0",
+    "setup:1",
+    "cleanup:1",
+    "setup:2",
+    "cleanup:2",
+  ]);
+  expect(results.effects).toEqual(results.actual);
+  expect(results.title).toBe("Worker test");
   expect(results.comparisons.map((pair) => pair.native)).toEqual([
     ["0", "1", "2"],
     ["0", "3", "6"],

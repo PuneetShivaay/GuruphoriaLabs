@@ -1,0 +1,166 @@
+.effects-preview > p {
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 10px 0 20px;
+}
+.effect-options,
+.effect-options label,
+.effect-path,
+.effect-path button,
+.effect-state {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.effect-options,
+.effect-path {
+  padding: 16px;
+  flex-wrap: wrap;
+}
+.effect-options {
+  gap: 16px 26px;
+  margin-bottom: 16px;
+}
+.effect-options label {
+  font-weight: 600;
+  gap: 8px;
+  cursor: pointer;
+}
+.effect-options input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.effect-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.effect-grid > * {
+  min-width: 0;
+}
+.effect-path {
+  gap: 6px;
+  border-bottom: var(--edge);
+}
+.effect-path button {
+  width: auto;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 30px;
+  color: var(--primary);
+  background: var(--soft);
+}
+.effect-path button[aria-current] {
+  color: white;
+  background: linear-gradient(110deg, #0d549c, #0076ac);
+}
+.effect-path button span {
+  font-size: 0.74rem;
+}
+.effect-state {
+  padding: 28px 16px;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, #0295d91c, transparent 72%),
+    linear-gradient(90deg, #6793bf14 1px, transparent 1px),
+    linear-gradient(#6793bf14 1px, transparent 1px);
+  background-size:
+    auto,
+    26px 26px,
+    26px 26px;
+}
+.effect-state div {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 155px;
+  max-width: 230px;
+  text-align: center;
+  background: var(--card);
+  border: var(--edge);
+  border-radius: 16px;
+  padding: 10px;
+  color: var(--primary);
+  box-shadow: 0 5px 14px #0d549c12;
+}
+.effect-state b {
+  font: 600 clamp(1rem, 2vw, 1.5rem) Poppins;
+  color: var(--ink);
+}
+.effect-explanation {
+  padding: 18px;
+  line-height: 1.65;
+  min-height: 130px;
+  border-top: var(--edge);
+}
+.effect-explanation strong {
+  font: 600 1rem Poppins;
+  color: var(--primary);
+}
+.effect-grid .transport {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.effect-grid .timebar {
+  flex-basis: 100%;
+}
+.effect-grid pre {
+  font:
+    0.85rem/1.55 Consolas,
+    monospace;
+  overflow: auto;
+  color: #d9f0ff;
+  margin: 0;
+  padding: 10px 0;
+}
+.effect-grid pre span {
+  display: block;
+  padding: 0 14px;
+  min-width: max-content;
+}
+.effect-grid pre [aria-current] {
+  background: #174673;
+  box-shadow: inset 3px 0 #79d1ff;
+}
+@media (max-width: 850px) {
+  .effect-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .effect-state {
+    padding: 14px 8px;
+    gap: 5px;
+  }
+  .effect-options {
+    gap: 10px;
+  }
+  .effect-grid .transport {
+    position: static;
+  }
+  .effect-grid pre {
+    font-size: 0.77rem;
+  }
+}
+.effect-options select {
+  width: auto;
+  min-width: 116px;
+}
+.effect-values {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.effect-values code {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--primary);
+}
+.effect-explanation {
+  min-height: 184px;
+}

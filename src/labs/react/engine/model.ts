@@ -24,12 +24,26 @@ export type Request = {
   source: string;
   click?: number;
   clicks?: readonly number[];
+  strictEffects?: boolean;
+  unmount?: boolean;
+};
+export type EffectEvent = {
+  phase: "setup" | "cleanup" | "skip";
+  reason: "mount" | "changed" | "always" | "stable" | "unmount" | "strict";
+  component: string;
+  slot: number;
+  dependencies: Scalar[] | null;
+  title: string;
+  intervals: { id: number; delay: number }[];
+  at: Position;
 };
 export type StateSnapshot = {
   component: string;
   state: Record<string, Scalar>;
 };
 export type TraceEvent = (
+  | EffectEvent
+  | { phase: "memo" | "unmount"; component: string }
   | { phase: "render"; snapshot: StateSnapshot }
   | { phase: "commit"; root: PreviewElement }
   | { phase: "event"; click: number; snapshot: StateSnapshot }
@@ -84,6 +98,9 @@ export function checkRequest(request: Request): Failure | undefined {
     return failure("syntax", "Provide a JSX source string.");
   if (request.source.length > limits.source)
     return failure("limit", "Shorten the source to 20,000 characters.");
+  for (const flag of [request.strictEffects, request.unmount])
+    if (flag !== undefined && typeof flag !== "boolean")
+      return failure("interaction", "Use boolean lifecycle options.");
   if (
     request.clicks !== undefined &&
     (!Array.isArray(request.clicks) || request.click !== undefined)

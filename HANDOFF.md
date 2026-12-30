@@ -4,13 +4,13 @@ Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M18 · React state and batching · PR review.** Branch `feat/m18-react-batching` starts at [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20) merge `84f61ba`. Founder approved publication for [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). Wait for separate merge approval. No M19 or release authorization.
+**M19 · React effects and cleanup · PR review.** Local branch `feat/m19-react-effects` starts at [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21) merge `aea7cb3`. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Wait for separate merge approval. No release or M20 work authorized.
 
-1. Run `pnpm dev` and open [lesson 5](http://127.0.0.1:5173/preview/react/state-updates/batching). Use the development server. Production builds keep the React catalogue entry informational and exclude the lesson.
-2. Click the preview button or use Play. Compare three replacement calls (1) with three functional increments (3). Rewind one step from the final commit and open Inspect component tree. The latest render has calculated the new count while the button still shows 0. Try another click after commit.
-3. Switch to Predict and retry. In Experiment, choose four functional calls, change each `n + 1` to `n + 2`, choose Run and move to the final step (8). Check recovery, Hinglish, light and dark themes and phone widths. See [review notes](docs/react-jsx-engine.md#m18-batching-preview) and [evidence](evidence/EVIDENCE-PACK.md#milestone-18).
-4. Local pnpm check passed (185 tests). The browser run passed 91/92. One JavaScript prediction case timed out during page setup and all four prediction cases passed on serial rerun.
-5. Only lesson 5 is interactive. Temporary mode and example state stays in this preview. No new saved history, sharing, classroom or assessment integration. Keep the JavaScript production flow intact. M19–29 remain after approval. Next scope is effects and cleanup.
+1. Run `pnpm dev` and open the [effects inspector](http://127.0.0.1:5173/preview/react/effects). This is the M19 engine demonstration. React remains Coming Soon in production. The [batching preview](http://127.0.0.1:5173/preview/react/state-updates/batching) remains available locally.
+2. Play the default sequence. On step 3, count is 1 but the old cleanup reads 0. Step 4 creates a fresh interval. End on Closed 1 with zero active intervals. Rewind, compare [] and No list, then enable React.memo to skip an unrelated render.
+3. With [count], turn on Strict Mode and turn off Cleanup. The last step should show three virtual intervals still active. Restore Cleanup and replay to see zero. No real intervals run. Strict Mode models the extra mount effect cycle only. See [review notes](docs/react-jsx-engine.md#m19-effects-and-cleanup) and [M19 evidence](evidence/EVIDENCE-PACK.md#milestone-19).
+4. pnpm check passed with 203 tests. The full Chrome rerun passed 93/94. After fixing the title assertion timing, all 12 React browser cases passed. The final pre-push run passed all 94 Chrome cases. See evidence for the initial range issue.
+5. The preview tests now share `tests/react-previews.spec.ts`. Keep learner text in the controlled interpreter and only fixed React fixtures in the browser oracle. No new packages or history schema changes. After M19 approval, ten numbered milestones remain. M20 covers lessons 1–4. Full effects lessons belong to M22.
 
 ## Verified v1.0.0 baseline
 

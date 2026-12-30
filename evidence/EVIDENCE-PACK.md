@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 19
+
+30 December 2026 IST · Local review on `feat/m19-react-effects` after [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21) merged at `aea7cb3`.
+
+**Understand and plan.** The founder requested effects and cleanup within the approved architecture. Compare stable and changing dependencies, captured values, positional identity, removal, memo skips and optional development effect replay. Reserve full lessons 9 and 10 for M22.
+
+**Build.** The [restricted syntax](../src/labs/react/engine/effectSyntax.ts) and [per-run runtime](../src/labs/react/engine/effects.ts) produce dependency and resource snapshots after commits. The [local inspector](../src/labs/react/lesson/EffectsPreview.tsx) follows mount, unrelated parent work, changed count and unmount. Titles and interval handles are virtual. Strict Mode demonstrates only the mount effect replay. No learner callback reaches a native timer, React or the DOM.
+
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 203 unit tests across 17 files and production build. [18 new cases](../src/labs/react/engine/effects.test.ts) cover ordering, resource leaks, identity, memo, replay and rejected operations. The [trusted React comparison](../tests/react-worker.spec.ts) matched setup 0 → cleanup 0 → setup 1 → cleanup 1 → setup 2 → cleanup 2. Inspected Chrome at 1280 and 360 CSS pixels. The first full run exposed two stale slider failures after switching settings. Resetting the range input on length changes fixed four consecutive reproductions. The next full run passed 93/94 with one desktop title assertion reading the page before navigation settled. After waiting for the loaded title, all 12 [React preview](../tests/react-previews.spec.ts) and worker cases passed on desktop and emulated mobile. The final pre-push run passed all 94 Chrome cases with three workers. No Firefox or physical device run.
+
+**Document, ship and automate.** Updated the [review guide](../docs/react-jsx-engine.md#m19-effects-and-cleanup), architecture, roadmap, README and [handoff](../HANDOFF.md). Existing test discovery runs the new cases. Production excludes the development preview. Founder approved publication for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Merge and deployment remain pending.
+
 ## Milestone 18
 
 30 December 2026 IST · Local review on `feat/m18-react-batching` from [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20) merge `84f61ba`.
@@ -8,9 +20,9 @@
 
 **Build.** The development-only [lesson](../src/labs/react/lesson/BatchingLesson.tsx) sends controlled examples and ordered clicks to the M17 worker. The [trace projection](../src/labs/react/lesson/batching.ts) and [diagram](../src/labs/react/lesson/BatchDiagram.tsx) separate the event snapshot, queue, intermediate values, latest render and committed text. Learn uses playback and highlighted JSX. Predict hides the trace before an answer and on retry. Experiment supports editable counter code, presets, explicit Run and diagnostics. Session state is temporary and isolated from JavaScript history.
 
-**Test and review.** Local pnpm check passed formatting, lint, strict types, 185 tests across 16 files and production build. [Five projection tests](../src/labs/react/lesson/batching.test.ts) cover update strategies, repeat clicks, unchanged state and unsupported templates. [Eight browser cases](../tests/react-batching.spec.ts) passed across Chrome desktop and emulated mobile, including the production route boundary. Captured the queue at 1440 and 360 CSS pixels. Three replacement calls yielded 1, three functional increments yielded 3, a second functional click reached 6, and four edited increments of 2 reached 8. The full four-worker run passed 91 of 92 cases. A desktop JavaScript prediction case timed out during page setup. All four prediction cases passed on a serial rerun without code changes. No Firefox, physical device or classroom walkthrough was performed.
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 185 tests across 16 files and production build. [Five projection tests](../src/labs/react/lesson/batching.test.ts) cover update strategies, repeat clicks, unchanged state and unsupported templates. [Eight browser cases](../tests/react-previews.spec.ts) passed across Chrome desktop and emulated mobile, including the production route boundary. Captured the queue at 1440 and 360 CSS pixels. Three replacement calls yielded 1, three functional increments yielded 3, a second functional click reached 6, and four edited increments of 2 reached 8. The full four-worker run passed 91 of 92 cases. A desktop JavaScript prediction case timed out during page setup. All four prediction cases passed on a serial rerun without code changes. No Firefox, physical device or classroom walkthrough was performed.
 
-**Document, ship and automate.** Updated [review instructions](../docs/react-jsx-engine.md#m18-batching-preview), [roadmap](../ROADMAP.md) and [handoff](../HANDOFF.md). Playwright starts an isolated development server for preview tests and checks the regular build separately. No dependency, cloud service or database changes. Founder approved publication for [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). Merge and M19 remain pending.
+**Document, ship and automate.** Updated [review instructions](../docs/react-jsx-engine.md#m18-batching-preview), [roadmap](../ROADMAP.md) and [handoff](../HANDOFF.md). Playwright starts an isolated development server for preview tests and checks the regular build separately. No dependency, cloud service or database changes. Founder approved publication for [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). Merged at `aea7cb3`.
 
 ## JavaScript Event Loop pilot
 

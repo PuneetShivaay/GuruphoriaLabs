@@ -2,6 +2,24 @@
 
 M17 extends the M16 engine with scalar state and replay. React remains Coming Soon in the catalogue. M18 introduces a development preview. The JavaScript Lab and guest storage formats are unchanged.
 
+## M19 effects and cleanup
+
+Run `pnpm dev` and open [/preview/react/effects](http://127.0.0.1:5173/preview/react/effects). This development inspector replays one fixed example in the worker. It shows lifecycle events only. The initial mount is followed by an unrelated parent update, a count change and final unmount.
+
+| Try | Observe |
+|---|---|
+| Default [count] | Setup shows Count 0. The parent update skips the effect. Cleanup shows Closed 0 before the next setup shows Count 1. Last cleanup leaves zero intervals. |
+| Empty list | Both updates skip the effect. Cleanup still sees the original 0. |
+| No list | Each committed Display render replaces the interval. React.memo skips the unrelated render when props are equal. |
+| Strict Mode | Fresh mounts repeat setup after a cleanup pass. Turn off Cleanup with [count] and three virtual handles remain after unmount. |
+| Rewind | Title, dependency values, resources and highlighted source return to the selected event. |
+
+The [compiler](../src/labs/react/engine/effectSyntax.ts) accepts top-level useEffect calls inside components with a synchronous arrow block, optional inline scalar dependency list, and optional returned cleanup arrow. Supported actions are assigning a virtual document.title, declaring one interval with an empty callback and integer delay, and clearing that same handle in cleanup. The syntax is deliberately narrow. There is no browser access, clock advancement, timer callback execution or state update inside effects.
+
+The [runtime](../src/labs/react/engine/effects.ts) tracks slots by component identity and effect declaration order. It compares dependency values with Object.is, retains the original cleanup environment on stable inputs, cleans up removed instances, and flushes changed cleanups before new setups after commit. Interval IDs and titles belong to one run. An omitted cleanup leaves a visible simulated leak only in that trace. The optional unmount flag appends teardown after the final interaction. The returned root is the last committed preview before teardown.
+
+Memo comparisons support memo or React.memo around one arrow component with shallow prop comparison. Own state updates remain active. The strictEffects flag demonstrates the extra mount effect cycle only. It does not model double rendering, DOM refs, scheduling or every Strict Mode behavior. The fixed React oracle in [browser verification](../tests/react-worker.spec.ts) compares observable setup and cleanup order for two clicks and root unmount. Learner code never enters the oracle.
+
 ## M18 batching preview
 
 Run `pnpm dev` and open `/preview/react/state-updates/batching`. The development-only route loads [lesson 5](../src/labs/react/lesson/BatchingLesson.tsx) on demand. The lesson accepts one numeric count in App and a button with text. The worker validates JSX and returns a bounded trace. No learner HTML, attributes or event handlers are mounted in the browser.
@@ -36,7 +54,7 @@ Each handler captures the state of its render. A replacement reads that snapshot
 
 - Declare state at component scope with `const [count, setCount] = useState(0)`. Use scalar initial values, a direct setter call or a block of setter calls in an arrow handler. Updaters must accept one named argument and return a supported expression. Handlers can travel through props. Updates in one handler target its declaring component.
 - The worker first records render snapshots and a committed preview. Each click records an event, all queue entries in source order, then each applied before/after pair. A changed batch renders the affected subtree and commits the next preview. Source positions are one-based. Trace events are educational checkpoints. Internal operation counts, React scheduling and Fiber details are separate concerns.
-- The identity path includes ancestor types, host elements, child positions and component names. Unmounted instances lose their state. Unaffected siblings reuse their previous output. This model excludes keys, dynamic lists, memoization, Strict Mode and concurrent scheduling.
+- The identity path includes ancestor types, host elements, child positions and component names. Unmounted instances lose their state. Unaffected siblings reuse their previous output. Keys, dynamic lists and concurrent scheduling remain outside this model. See M19 above for the supported memo and Strict Mode comparisons.
 - Pass `clicks: [0, 0]` to run two clicks. Each ID addresses the enabled buttons in that commit. Pass a shorter prefix to replay a settled point or append a different ID to explore a branch. Never combine click and clicks. Preserve the same source for replay and stop if the requested button is missing.
 - The existing operation and output budgets span the entire run. Replay additionally allows at most 100 clicks and 500,000 cumulative JSON characters across trace events. A smaller limit may stop a complex lesson first. The trace stays in memory. No guest data format changes.
 
@@ -51,7 +69,7 @@ Each handler captures the state of its render. A replacement reads that snapshot
 
 Define a top-level App function or const arrow. A named default function export for App is accepted. Components may render other declared components. Allow one props parameter or simple object destructuring with aliases, local const declarations, one final return, JSX text, children, direct prop access, primitive literals, arithmetic (+, -, *), strict equality and inequality, logical conditions and ternaries. Use explicit props and synchronous zero-argument arrow handlers returning a scalar. Handler identifiers may pass through props.
 
-The root must resolve to one supported element. The tag and attribute allowlists live in the compiler. Missing props currently resolve to null. Booleans and null are omitted from visible children. Computed properties, arbitrary calls, imports, loops, mutation, raw HTML, spread, fragments, general arrays, other hooks and event objects remain unsupported here. M19 covers effects and cleanup.
+The root must resolve to one supported element. The tag and attribute allowlists live in the compiler. Missing props currently resolve to null. Booleans and null are omitted from visible children. Computed properties, arbitrary calls, imports, loops, mutation, raw HTML, spread, fragments, general arrays, other hooks and event objects remain unsupported here. The narrow M19 effect syntax is described above.
 
 ## Limits and recovery
 

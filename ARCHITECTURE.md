@@ -2,7 +2,7 @@
 
 ## React Lab architecture
 
-Section 7 · All 24 decisions approved for v1.1.0, M14 and M15 merged. M16 merged. [M17 state and rendering](docs/react-jsx-engine.md#m17-state-and-rendering) merged in [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
+Section 7 · All 24 decisions approved for v1.1.0, M14 and M15 merged. M16 merged. [M17 state and rendering](docs/react-jsx-engine.md#m17-state-and-rendering) merged in [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). M18 batching merged in [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). The [M19 lifecycle engine](docs/react-jsx-engine.md#m19-effects-and-cleanup) passed local review for [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). The worker owns resource lifetimes, dependency comparisons and cleanup ordering. The preview reads trace snapshots without invoking learner callbacks. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
 
 | Decision | Engineering constraint |
 |---|---|
