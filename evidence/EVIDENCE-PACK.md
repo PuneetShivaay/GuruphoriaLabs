@@ -1,5 +1,29 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## JavaScript Event Loop pilot
+
+30 December 2026 IST · Local review on `feat/shared-visual-workspace`, following the shared layout on this branch.
+
+**Understand and plan.** The founder requested the approved animated Event Loop mockup before M18. Use the actual JavaScript trace to show why a queued timer waits for the current script and pending microtasks.
+
+**Build.** [EventLoopView](../src/labs/javascript/lesson/EventLoopView.tsx) connects timer registration, queue transfers, dispatch and logging to animated SVG paths. Existing stack, queues and console remain readable with reduced motion. The two example buttons reuse the existing lesson selection and drafts. Experiment presets adjust the timer in recognized examples and disappear for custom edits. Execution stays in the controlled simulator. The annotated timeline represents teaching steps and virtual time, not elapsed browser time.
+
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 180 unit tests and production build. All 84 desktop and emulated mobile Chrome cases passed. Screenshot inspection at 1440 and 360 CSS pixels caught overlapping Web APIs and Promise cards. Fixed selector precedence, checked both captures again and added a geometry assertion. Repeated pnpm check and all 14 [Event Loop browser cases](../tests/event-loop.spec.ts) successfully after that fix. Coverage includes queue order, rewind, masking, 500 ms virtual time, reduced motion and preserving edits. Firefox and physical devices were not tested.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md) and [roadmap](../ROADMAP.md). Existing Playwright discovery includes the new tests. The founder approved both changes for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). Merge and deployment are pending.
+
+## Shared visual workspace
+
+30 December 2026 IST · [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19) merged at `91325cc`. Local review branch `feat/shared-visual-workspace`.
+
+**Understand and plan.** The founder asked to keep the product simple. Use the two approved mockups and [shared acceptance criteria](../ROADMAP.md#shared-acceptance-criteria). Reuse M15 controls and the real JavaScript trace. Keep animated Event Loop diagrams and React lesson 5 for later review.
+
+**Build.** The [workspace](../src/features/learning/VisualWorkspace.tsx) accepts lesson links, progress, visualization, controls, guidance and code. The [JavaScript lesson](../src/labs/javascript/lesson/Lesson.tsx) retains prediction masking, execution, local progress and isolated teaching and preview flows. Secondary actions follow the workspace. No new dependencies or cloud storage.
+
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 180 tests and production build. Scoped global navigation styles after a clipped sidebar appeared. The first Chrome suite had 18 failures from duplicate step labels. Kept one numeric counter and reran all 80 cases successfully, including [path navigation, rewind and masking](../tests/visual-workspace.spec.ts). Checked 1440, 1150, 820 and 360 CSS pixels. A sticky mobile bar obscured queues, so moved playback above the diagram on small screens. Verified non-overlap at 360px and reran all 40 emulated mobile cases successfully. No Firefox or physical device run.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md) and merge status. Existing Playwright discovery includes the new cases. Local review passed. Included with the Event Loop pilot in [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20).
+
 ## Milestone 17
 
 30 December 2026 IST · GitHub confirmed [PR #18](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) merged at `da6b65e`. Local branch `feat/m17-react-rendering-state`.
@@ -10,7 +34,7 @@
 
 **Test and Review.** Local pnpm check passed formatting, lint, strict types, 180 tests across 15 files and production build. [18 state cases](../src/labs/react/engine/state.test.ts) include mixed updates, no-op batches, siblings, remounts, branching and invalid histories. The [worker comparison](../tests/react-worker.spec.ts) matched [fixed React fixtures](../tests/trusted-counter.ts) after each of two clicks. Replacement values were 0 → 1 → 2 and functional values 0 → 3 → 6. The comparison covers visible counter results, not React internals. Both isolated Chrome runs and all 78 cases in the full desktop and emulated mobile suite passed. No Firefox or physical devices tested.
 
-**Document, Ship and Automate.** Updated the [engine guide](../docs/react-jsx-engine.md#m17-state-and-rendering), [effort reassessment](../ROADMAP.md#effort-and-review-policy), architecture, README and [handoff](../HANDOFF.md). New tests run under existing discovery. No public React route, production UI changes or data migration. The founder approved M17 for [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Merge, CI outcome and release remain separate checks.
+**Document, Ship and Automate.** Updated the [engine guide](../docs/react-jsx-engine.md#m17-state-and-rendering), [effort reassessment](../ROADMAP.md#effort-and-review-policy), architecture, README and [handoff](../HANDOFF.md). New tests run under existing discovery. No public React route, production UI changes or data migration. The founder approved M17 for [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Merged at `91325cc`.
 
 **Visual framework review · 30 December 2026 IST.** The founder reviewed and approved two standalone mockups. The JavaScript example compared timer-only execution with a Promise, and the React example compared replacement and functional state updates. Local Chrome checks exercised switching examples, prediction and experiment controls and checked page width at 390 CSS pixels. These were scripted walkthroughs with sample progress. They do not establish production integration or mobile device coverage. The [roadmap](../ROADMAP.md#visual-learning-framework) records the shared controls, browser-local storage, JavaScript pilot and React follow-up. Private previews remain outside the repository.
 

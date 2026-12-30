@@ -2,7 +2,7 @@
 
 ## React Lab roadmap
 
-Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. [M16 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) at `da6b65e`. M17 passed founder review and is pending merge on `feat/m17-react-rendering-state`. M18–29 are pending. See [M17 verification](evidence/EVIDENCE-PACK.md#milestone-17). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
+Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. [M16 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) at `da6b65e`. [M17 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19) at `91325cc`. The shared workspace and JavaScript Event Loop pilot passed local review for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). M18–29 are pending. See [M17 verification](evidence/EVIDENCE-PACK.md#milestone-17). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
 
 ## Visual learning framework
 

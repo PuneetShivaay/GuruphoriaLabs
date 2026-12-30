@@ -4,12 +4,12 @@ Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M17 rendering and state engine passed founder review.** Local branch `feat/m17-react-rendering-state` starts at verified [PR #18 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) `da6b65e`. The v1.0.0 tag still resolves to `efb400e`. The founder authorized commit, push and [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Leave the PR open for review. Verify merge status on return.
+**Shared workspace and JavaScript Event Loop pilot · pull request review.** Branch `feat/shared-visual-workspace` starts at [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19) merge `91325cc`. The founder approved both changes for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). Verify review status on return and wait for explicit merge approval. No release or M18 authorization.
 
-1. Start with the [M17 review guide](docs/react-jsx-engine.md#m17-state-and-rendering), [evidence](evidence/EVIDENCE-PACK.md#milestone-17), [architecture](ARCHITECTURE.md), [React decisions](docs/react-lab.md) and [roadmap](ROADMAP.md#react-lab-roadmap). Local pnpm check passed with 180 tests. All 78 Chrome desktop and emulated mobile cases passed with four workers.
-2. React remains Coming Soon. Test the internal worker through the isolated harness. Replacement and functional updates produce 0 → 1 → 2 and 0 → 3 → 6 over two clicks. React comparisons use a fixed test component only. Keep learner source inside the interpreter.
-3. The founder approved both interactive references. See the [framework plan](ROADMAP.md#visual-learning-framework). Local previews live in `evidence/private/GuruphoriaLabs-References/visual-framework/` as React-batching.html and JS-event-loop.html. They are scripted examples with sample progress, excluded from Git.
-4. After merge and authorization, extend the shared workspace, pilot the JavaScript Event Loop, then connect React batching in M18. Preserve existing learner progress and use real traces. Broader workspace options remain proposals. No framework implementation or M18 work is included here.
+1. Start with `pnpm dev` and open [Zero-delay timers](http://127.0.0.1:5173/labs/javascript/event-loop/zero-delay-timers). Choose Timer only, reset and play. Switch to + Promise and watch the queued timer wait for the Promise microtask. Seek backward and compare the diagram, code and output. Expect Start → End → Promise → Timer.
+2. In Experiment, choose 100 or 500 ms and step to the end to see simulated time. Delay buttons are offered only for recognized timer and Promise templates. Custom source remains editable. Use Restore code to return to Learn or Predict. Verify prediction masking, reduced motion and phone layout.
+3. The [shared workspace](src/features/learning/VisualWorkspace.tsx) is used on JavaScript learner routes. [EventLoopView](src/labs/javascript/lesson/EventLoopView.tsx) adds trace-driven animation on Event Loop topic lessons. Teacher and shared-link previews retain their isolated views. No new dependency, backend, or progress schema. See [pilot evidence](evidence/EVIDENCE-PACK.md#javascript-event-loop-pilot).
+4. Next, after review and authorization, M18 connects React batching to the shared layout. React remains Coming Soon. Twelve numbered milestones remain (M18–29). Keep private reference mockups and review captures under `evidence/private/GuruphoriaLabs-References/visual-framework/` out of Git.
 
 ## Verified v1.0.0 baseline
 

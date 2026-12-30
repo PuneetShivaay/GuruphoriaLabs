@@ -1,6 +1,6 @@
 # GuruphoriaLabs
 
-**Release status** · v1.0.0 includes JavaScript Lab. [React Lab](docs/react-lab.md) is planned for [v1.1.0](ROADMAP.md#react-lab-roadmap). The multi-lab foundation is merged. Shared learning infrastructure is merged. The [state and rendering engine](docs/react-jsx-engine.md#m17-state-and-rendering) has passed local review and awaits merge. React lessons remain unavailable.
+**Release status** · v1.0.0 includes JavaScript Lab. [React Lab](docs/react-lab.md) is planned for [v1.1.0](ROADMAP.md#react-lab-roadmap). The multi-lab foundation is merged. Shared learning infrastructure is merged. The [state and rendering engine](docs/react-jsx-engine.md#m17-state-and-rendering) merged in [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). React lessons remain unavailable.
 
 [Live demo](https://guruphorialabs.netlify.app/) · [Verified release](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
 

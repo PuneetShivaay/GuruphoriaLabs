@@ -113,3 +113,84 @@ test("virtual timer deadlines rewind without real-time waits", async ({
   await timeline.press("Home");
   await expect(page.locator(".clock")).toContainText("0 ms");
 });
+
+test("runtime shows each dispatch from the trace and masks predictions", async ({
+  page,
+}) => {
+  const result = await simulate(promiseSource);
+  if (!result.ok) throw new Error(result.error.message);
+  await page.goto(timers);
+  await page.getByRole("button", { name: "+ Promise", exact: true }).click();
+  const timeline = page.getByRole("slider");
+  await expect(timeline).toHaveAttribute(
+    "max",
+    String(result.steps.length - 1),
+  );
+  const runtime = page.locator(".runtime");
+  const timersPanel = await runtime
+    .locator('[data-lane="Web APIs"]')
+    .boundingBox();
+  const promisesPanel = await runtime
+    .locator('[data-lane="Promises"]')
+    .boundingBox();
+  expect(timersPanel!.x + timersPanel!.width).toBeLessThan(promisesPanel!.x);
+  for (const key of [
+    "timer",
+    "queued",
+    "pending",
+    "microtask",
+    "task",
+  ] as const) {
+    const index = result.steps.findIndex((step) => step.event.key === key);
+    await timeline.fill(String(index));
+    await expect(runtime.locator("[data-transfer]")).toHaveAttribute(
+      "data-transfer",
+      key,
+    );
+    if (key === "microtask") {
+      await expect(runtime.locator('[data-lane="Task queue"]')).toContainText(
+        "T1 callback",
+      );
+      await expect(runtime.locator('[data-lane="Microtasks"]')).toContainText(
+        "Empty",
+      );
+    }
+  }
+  await timeline.press("End");
+  await expect(runtime.locator(".output pre")).toHaveText([
+    "› Start",
+    "› End",
+    "› Promise",
+    "› Timer",
+  ]);
+  await page.getByRole("button", { name: "Timer only" }).click();
+  await expect(timeline).toHaveAttribute("max", "15");
+  await page.getByRole("button", { name: "Predict", exact: true }).click();
+  await expect(runtime).toHaveCount(0);
+});
+
+test("delay presets update the experiment trace and preserve custom edits", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(timers);
+  await page.getByRole("button", { name: "Experiment", exact: true }).click();
+  await page.getByRole("button", { name: "500 ms" }).click();
+  await expect(page.locator(".cm-content")).toContainText("500");
+  const timeline = page.getByRole("slider");
+  await expect(timeline).toBeEnabled();
+  await timeline.press("End");
+  await expect(page.locator(".clock")).toContainText("500 ms");
+  await expect(page.locator(".output pre")).toHaveText([
+    "› Start",
+    "› End",
+    "› Timer",
+  ]);
+  await timeline.fill("4");
+  await expect(page.locator(".flow-token")).toHaveCount(1);
+  await expect(page.locator(".flow-token")).toBeHidden();
+  await page.locator(".cm-content").press("Control+End");
+  await page.keyboard.insertText(" // custom");
+  await expect(page.locator(".delay-bar")).toHaveCount(0);
+  await expect(page.locator(".cm-content")).toContainText("// custom");
+});

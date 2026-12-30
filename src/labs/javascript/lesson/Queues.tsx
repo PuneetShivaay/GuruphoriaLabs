@@ -50,10 +50,13 @@ export function Queues({
         {hi ? "Simulated samay" : "Simulated time"} <b>{state?.now ?? 0} ms</b>
       </div>
       {panels.map(({ title, icon: Icon, items }) => (
-        <div key={title} className="lane">
+        <div key={title} className="lane" data-lane={title}>
           <strong>
             <Icon size={15} />
             {title}
+            {items && items.length > 1 && (
+              <small className="job-count">{items.length}</small>
+            )}
           </strong>
           <div className="jobs" tabIndex={items?.length ? 0 : undefined}>
             {items?.length ? (

@@ -108,7 +108,7 @@ header {
 }
 .bar,
 .brand,
-nav,
+header nav,
 .tools,
 .language,
 .panelHead,
@@ -141,16 +141,16 @@ nav,
 .brand span span {
   color: var(--accent);
 }
-nav {
+header nav {
   gap: 32px;
 }
-nav a {
+header nav a {
   font-weight: 500;
   color: var(--muted);
   min-height: 44px;
 }
-nav a:hover,
-nav a.active {
+header nav a:hover,
+header nav a.active {
   color: var(--primary);
   box-shadow: 0 2px var(--accent);
 }
@@ -450,7 +450,7 @@ h2 a:hover {
   .tools {
     order: 0;
   }
-  nav {
+  header nav {
     display: none;
     position: absolute;
     top: 100%;
@@ -462,7 +462,7 @@ h2 a:hover {
     gap: 8px;
     align-items: stretch;
   }
-  nav[data-open="true"] {
+  header nav[data-open="true"] {
     display: flex;
     flex-direction: column;
   }

@@ -55,6 +55,7 @@ import { usePlayback } from "../../../features/playback/usePlayback";
 import { simulate } from "../engine/simulate";
 import type { Result, Step } from "../engine/model";
 import type { LessonContent } from "./lessons";
+import { EventLoopView } from "./EventLoopView";
 import { Queues } from "./Queues";
 import { labels, explain, nextLine, show } from "./guide";
 import "./lesson.css";
@@ -67,6 +68,16 @@ import {
 } from "../../../features/prediction/Prediction";
 import { questionFor } from "./questions";
 
+import { VisualWorkspace } from "../../../features/learning/VisualWorkspace";
+function linksFor(language: Language) {
+  return published.map((item) => ({
+    id: item.content.id,
+    title: item.title[language],
+    group: item.name,
+    url: item.url,
+  }));
+}
+const lessonLinks = { en: linksFor("en"), "hi-Latn": linksFor("hi-Latn") };
 const Editor = lazy(() => import("./Editor"));
 
 type Props = {
@@ -412,6 +423,96 @@ function Workspace({
     });
   }
 
+  function changeDelay(code: string) {
+    edit(code);
+    player.restore(0, speed);
+    setSeed({ code, manual: false });
+    setRevision((value) => value + 1);
+  }
+
+  const codePanel = (
+    <section className="code-pane" aria-label={t.editor}>
+      <div className="file-bar">
+        <b>JS</b>main.js
+        <button
+          disabled={original}
+          title={t.restore}
+          aria-label={t.restore}
+          onClick={() => resetCode(choice)}
+        >
+          <Undo2 size={17} />
+        </button>
+        <button className="run" onClick={run} disabled={!source.trim()}>
+          {!busy && <Play size={14} fill="currentColor" />}
+          {busy ? t.cancel : t.run}
+        </button>
+      </div>
+      <Suspense
+        fallback={<pre className="editor-loading">{example.source}</pre>}
+      >
+        <Editor
+          key={example.id + revision}
+          initial={seed.code}
+          label={t.editor}
+          line={error?.at.line ?? line}
+          invalid={!!error}
+          onEdit={edit}
+        />
+      </Suspense>
+      <div className="line-info">
+        {line ? (
+          <>
+            <ArrowRight size={15} />
+            {t.instruction} · {line}
+          </>
+        ) : error ? (
+          t.error
+        ) : busy ? (
+          t.loading
+        ) : finished ? (
+          t.done
+        ) : step ? (
+          step.loop ? (
+            "Event loop"
+          ) : (
+            t.ending
+          )
+        ) : (
+          t.edit
+        )}
+      </div>
+    </section>
+  );
+  const statePanels = (
+    <StatePanels language={language} step={step} limit={limit} />
+  );
+  const queuePanel = (topic.slug !== "call-stack" || steps.at(-1)?.loop) && (
+    <Queues
+      language={language}
+      state={step?.loop}
+      hideValues={limit !== Infinity}
+    />
+  );
+  const guidance = (display.guide || error) && (
+    <Guidance language={language} diagnostic={error}>
+      {guide ? (
+        <>
+          <strong>
+            {finished && guided && !isolated ? t.complete : guide[0]}
+          </strong>
+          <p>
+            {step?.event.key === "start" && original
+              ? content.goal[language]
+              : guide[1]}{" "}
+            {finished && !guided && !completed && !isolated ? t.finish : ""}
+          </p>
+        </>
+      ) : (
+        <strong>{busy ? t.loading : source.trim() ? t.edit : t.noCode}</strong>
+      )}
+    </Guidance>
+  );
+  const controls = <Controls player={player} language={language} />;
   return (
     <article
       ref={workspace}
@@ -522,27 +623,6 @@ function Workspace({
           )}
         </div>
       </div>
-      {!isolated && (
-        <LessonActions
-          key={example.id}
-          language={language}
-          lesson={lesson}
-          example={example.id}
-          playing={player.running}
-          busy={busy}
-          stale={stale}
-        />
-      )}
-      {!isolated && (
-        <Sharing
-          key={example.id + revision + String(!!result)}
-          en={en}
-          id={lesson}
-          example={example.id}
-          edited={original ? undefined : source}
-          valid={!!result?.ok && !busy && !!source.trim()}
-        />
-      )}
       {stale && (
         <p role="alert">
           {en
@@ -589,93 +669,59 @@ function Workspace({
       )}
       {(mode !== "Predict" || revealed) && (
         <>
-          <div className="work-grid">
-            <section className="code-pane" aria-label={t.editor}>
-              <div className="file-bar">
-                <b>JS</b>main.js
-                <button
-                  disabled={original}
-                  title={t.restore}
-                  aria-label={t.restore}
-                  onClick={() => resetCode(choice)}
-                >
-                  <Undo2 size={17} />
-                </button>
-                <button className="run" onClick={run} disabled={!source.trim()}>
-                  {!busy && <Play size={14} fill="currentColor" />}
-                  {busy ? t.cancel : t.run}
-                </button>
+          {isolated ? (
+            <>
+              <div className="work-grid">
+                {codePanel}
+                {statePanels}
               </div>
-              <Suspense
-                fallback={
-                  <pre className="editor-loading">{example.source}</pre>
-                }
-              >
-                <Editor
-                  key={example.id + revision}
-                  initial={seed.code}
-                  label={t.editor}
-                  line={error?.at.line ?? line}
-                  invalid={!!error}
-                  onEdit={edit}
-                />
-              </Suspense>
-              <div className="line-info">
-                {line ? (
-                  <>
-                    <ArrowRight size={15} />
-                    {t.instruction} · {line}
-                  </>
-                ) : error ? (
-                  t.error
-                ) : busy ? (
-                  t.loading
-                ) : finished ? (
-                  t.done
-                ) : step ? (
-                  step.loop ? (
-                    "Event loop"
-                  ) : (
-                    t.ending
-                  )
-                ) : (
-                  t.edit
-                )}
-              </div>
-            </section>
-            <StatePanels language={language} step={step} limit={limit} />
-          </div>
-          {(topic.slug !== "call-stack" || steps.at(-1)?.loop) && (
-            <Queues
+              {queuePanel}
+              {guidance}
+              {controls}
+            </>
+          ) : (
+            <VisualWorkspace
               language={language}
-              state={step?.loop}
-              hideValues={limit !== Infinity}
+              lessons={lessonLinks[language]}
+              current={lesson}
+              completed={history.completed}
+              step={player.index + 1}
+              total={player.length}
+              visualization={
+                topic.slug === "event-loop" ? (
+                  <EventLoopView
+                    step={step}
+                    previous={steps[index - 1]}
+                    index={index}
+                    speed={speed}
+                    language={language}
+                    comparison={
+                      lesson === "js-zero-delay-timers"
+                        ? {
+                            choice,
+                            select: resetCode,
+                            source,
+                            experiment: mode === "Experiment",
+                            changeDelay,
+                          }
+                        : undefined
+                    }
+                  >
+                    {statePanels}
+                    {queuePanel}
+                  </EventLoopView>
+                ) : (
+                  <>
+                    {statePanels}
+                    {queuePanel}
+                  </>
+                )
+              }
+              guidance={guidance}
+              code={codePanel}
+              controls={controls}
             />
           )}
-          {(display.guide || error) && (
-            <Guidance language={language} diagnostic={error}>
-              {guide ? (
-                <>
-                  <strong>
-                    {finished && guided && !isolated ? t.complete : guide[0]}
-                  </strong>
-                  <p>
-                    {step?.event.key === "start" && original
-                      ? content.goal[language]
-                      : guide[1]}{" "}
-                    {finished && !guided && !completed && !isolated
-                      ? t.finish
-                      : ""}
-                  </p>
-                </>
-              ) : (
-                <strong>
-                  {busy ? t.loading : source.trim() ? t.edit : t.noCode}
-                </strong>
-              )}
-            </Guidance>
-          )}
-          <Controls player={player} language={language} />
           {finished && !original && limit === Infinity && (
             <section className="comparison">
               <div>
@@ -701,6 +747,27 @@ function Workspace({
             </section>
           )}
         </>
+      )}
+      {!isolated && (
+        <LessonActions
+          key={example.id}
+          language={language}
+          lesson={lesson}
+          example={example.id}
+          playing={player.running}
+          busy={busy}
+          stale={stale}
+        />
+      )}
+      {!isolated && (
+        <Sharing
+          key={example.id + revision + String(!!result)}
+          en={en}
+          id={lesson}
+          example={example.id}
+          edited={original ? undefined : source}
+          valid={!!result?.ok && !busy && !!source.trim()}
+        />
       )}
     </article>
   );

@@ -1,0 +1,185 @@
+.layout:has(.visual-workspace) {
+  width: 96%;
+  max-width: 1550px;
+}
+.visual-workspace {
+  display: grid;
+  grid-template-columns: clamp(210px, 17vw, 260px) minmax(0, 1fr) clamp(
+      330px,
+      27vw,
+      435px
+    );
+  gap: 16px;
+  align-items: start;
+  margin: 14px 0 20px;
+}
+.visual-workspace > * {
+  min-width: 0;
+}
+.visual-workspace progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--soft);
+  accent-color: var(--primary);
+}
+.visual-workspace progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+.visual-workspace progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #0d549c, #0295d9);
+  border-radius: 12px;
+}
+.learning-path {
+  padding: 16px 12px;
+}
+.path-heading,
+.path-heading span,
+.learning-path a,
+.step-position {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.path-heading {
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font: 600 0.91rem Poppins;
+}
+.path-heading strong,
+.step-position {
+  font: 600 0.78rem Inter;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.learning-path .path-heading button {
+  display: none;
+}
+.learning-path li {
+  border: 0;
+}
+.learning-path ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: clamp(420px, 58vh, 620px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.learning-path h3 {
+  font: 600 0.84rem Poppins;
+  margin: 16px 8px 5px;
+}
+.learning-path a {
+  border-radius: 10px;
+  padding: 9px 8px;
+  line-height: 1.5;
+  font-size: 0.8rem;
+  color: var(--muted);
+  outline-offset: -3px;
+}
+.learning-path svg {
+  margin: 0;
+  flex: none;
+  color: var(--primary);
+}
+.learning-path a:is(:hover, [aria-current]) {
+  background: var(--soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+.visual-stage,
+.step-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.visual-stage {
+  align-self: start;
+}
+.visual-stage .surface.transport {
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 9px 12px;
+}
+.visual-stage .timebar {
+  flex-basis: 100%;
+}
+.step-position {
+  padding: 16px 18px 0;
+  gap: 16px;
+}
+.step-card .guide {
+  background: transparent;
+  margin: 0;
+  padding: 16px;
+  align-items: flex-start;
+  border: 0;
+}
+.step-card .guide.invalid {
+  border: 2px solid #d96262;
+}
+.step-card .guide svg {
+  margin-top: 3px;
+}
+.step-card .guide strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.step-card .guide p {
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.step-detail .source .cm-scroller {
+  font-size: 0.82rem;
+}
+.step-detail .source .cm-lineNumbers .cm-gutterElement {
+  width: 34px;
+  padding: 0 7px;
+}
+.step-detail .source .cm-line {
+  padding-left: 6px;
+}
+@media (max-width: 1140px) {
+  .visual-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(312px, 38%);
+    gap: 12px;
+  }
+  .learning-path {
+    grid-column: 1/-1;
+    padding: 6px 14px 12px;
+  }
+  .path-heading {
+    margin-bottom: 4px;
+  }
+  .learning-path .path-heading button {
+    display: flex;
+    width: auto;
+    padding: 0;
+    color: var(--primary);
+  }
+  .path-heading span,
+  .learning-path ol:not(.expanded) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .layout:has(.visual-workspace) {
+    width: 92%;
+  }
+  .visual-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual-stage .surface.transport {
+    order: -1;
+    margin: 0;
+    position: static;
+    padding: 7px;
+  }
+}

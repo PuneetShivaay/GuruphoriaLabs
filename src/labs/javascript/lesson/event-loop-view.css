@@ -1,0 +1,357 @@
+.runtime {
+  container-type: inline-size;
+}
+.runtime-bar,
+.runtime-bar strong,
+.runtime-options,
+.loop-map .console,
+.loop-map .output {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.runtime-bar {
+  padding: 12px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: var(--edge);
+}
+.runtime-bar strong {
+  font: 600 0.94rem Poppins;
+}
+.runtime-bar svg {
+  color: var(--primary);
+}
+.runtime-options {
+  padding: 3px;
+  gap: 2px;
+  border: var(--edge);
+  background: var(--soft);
+  border-radius: 24px;
+}
+.runtime-options button {
+  font-size: 0.77rem;
+  padding: 0 13px;
+  color: var(--muted);
+  width: auto;
+  height: 34px;
+  border-radius: 24px;
+}
+.runtime-options button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: 0 2px 6px #0b1d2d20;
+}
+.delay-bar {
+  padding-block: 6px;
+}
+.delay-bar strong {
+  font: 600 0.8rem Inter;
+}
+.loop-map {
+  --height: clamp(395px, 58cqw, 465px);
+  position: relative;
+  padding: var(--height) 2.5% 14px;
+  background:
+    radial-gradient(ellipse at center, #0295d919, transparent 69%),
+    linear-gradient(90deg, #6793bf14 1px, transparent 1px),
+    linear-gradient(#6793bf14 1px, transparent 1px);
+  background-size:
+    auto,
+    25px 25px,
+    25px 25px;
+  font-size: clamp(0.78rem, 2cqw, 0.93rem);
+}
+.loop-map .state-panels,
+.loop-map .queue-board {
+  display: contents;
+}
+.loop-map .flow-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--height);
+  overflow: visible;
+}
+.loop-map .lane,
+.loop-map .stack,
+.loop-hub,
+.runtime .loop-map .clock {
+  position: absolute;
+  background: var(--card);
+  border: var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 6px 15px #0d549c12;
+}
+.runtime .loop-map .clock {
+  left: 2.5%;
+  width: 28.5%;
+  top: calc(0.045 * var(--height));
+  height: calc(0.19 * var(--height));
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9em;
+  text-align: center;
+}
+.runtime .loop-map .clock svg {
+  display: none;
+}
+.runtime .loop-map .clock b {
+  font: 600 1.1em Poppins;
+}
+.loop-map .stack {
+  left: 2.5%;
+  top: calc(0.31 * var(--height));
+  width: 28.7%;
+  height: calc(0.61 * var(--height));
+}
+.loop-map .stack h2,
+.loop-map .lane strong {
+  font: 600 1em Poppins;
+  gap: 5px;
+  justify-content: center;
+  padding: 0;
+  letter-spacing: -0.025em;
+  height: 27px;
+  border: 0;
+}
+.loop-map .stack h2 {
+  height: 40px;
+}
+.loop-map .count {
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 0.82em;
+}
+.loop-map .frames {
+  height: calc(100% - 40px);
+  padding: 6px 8px;
+  gap: 6px;
+  background: none;
+}
+.loop-map .frame {
+  flex-wrap: wrap;
+  padding: 8px;
+  gap: 3px;
+  justify-content: center;
+}
+.loop-map .frame strong {
+  font-size: 1em;
+}
+.loop-map .frame code {
+  display: block;
+  margin: 0;
+}
+.loop-map .frame.current {
+  background: linear-gradient(110deg, #0d549c, #0274af);
+  color: white;
+}
+.runtime .loop-map .lane {
+  left: 69%;
+  width: 28.5%;
+  padding: 2px 6px 4px;
+  height: calc(0.235 * var(--height));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.runtime .loop-map [data-lane="Web APIs"] {
+  left: 35%;
+  width: 29.5%;
+}
+.runtime .loop-map [data-lane="Web APIs"],
+.runtime .loop-map [data-lane="Promises"] {
+  top: calc(0.04 * var(--height));
+}
+.runtime .loop-map [data-lane="Microtasks"] {
+  top: calc(0.375 * var(--height));
+}
+.runtime .loop-map [data-lane="Task queue"] {
+  top: calc(0.685 * var(--height));
+}
+.loop-map .jobs {
+  flex: 1;
+  margin: 0;
+  max-height: none;
+  min-height: 0;
+  font-size: 0.86em;
+  text-align: center;
+  align-content: start;
+  scrollbar-width: thin;
+}
+.loop-map .jobs :is(code, span) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 26px;
+  font: 500 1em Inter;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 3px;
+}
+.loop-map .jobs :only-child {
+  min-height: 100%;
+}
+.loop-map .jobs code {
+  background: linear-gradient(110deg, #0d549c, #0274af);
+  color: white;
+}
+.runtime .loop-map [data-lane="Microtasks"] code {
+  background: #00786e;
+}
+.loop-hub {
+  left: 50%;
+  top: calc(0.56 * var(--height));
+  width: 19%;
+  max-width: 132px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  font: 600 clamp(0.76rem, 2.65cqw, 1.16rem)/1.17 Poppins;
+}
+.loop-hub svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.loop-map .console {
+  background: #0b1d2d;
+  padding: 10px 14px;
+  color: white;
+  min-height: 70px;
+  gap: 14px;
+}
+.loop-map .console h2 {
+  font: 600 1em Inter;
+  color: #b2e1ff;
+  border: 0;
+  padding: 0;
+  gap: 6px;
+}
+.loop-map .console svg,
+.loop-map .output pre span {
+  color: #7dd4ff;
+}
+.loop-map .output {
+  height: auto;
+  min-width: 0;
+  overflow: auto;
+  flex-wrap: wrap;
+  max-height: 125px;
+  padding: 0;
+  color: #d3e9fc;
+  font-size: 0.93em;
+}
+.loop-map .output pre {
+  color: white;
+  background: #193e5e;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font: 500 1em/1.4 Inter;
+  max-width: 100%;
+}
+.loop-map .lane:has(code) {
+  border-color: #6eb5e7;
+}
+.runtime .loop-map [data-lane="Microtasks"]:has(code) {
+  border-color: #009f92;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loop-hub .turn {
+    animation: loop-turn 0.8s ease-in-out;
+  }
+  .loop-map .jobs code,
+  .loop-map .output pre {
+    animation: loop-enter 0.3s ease-out;
+  }
+}
+@keyframes loop-turn {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+@keyframes loop-enter {
+  from {
+    opacity: 0.25;
+    transform: translateY(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-token {
+    display: none;
+  }
+}
+@container (max-width:540px) {
+  .runtime-bar {
+    padding: 8px;
+    gap: 5px;
+  }
+  .runtime-bar strong {
+    font-size: 0.81rem;
+  }
+  .runtime-options button {
+    font-size: 0.7rem;
+    padding: 0 7px;
+  }
+  .loop-map .lane svg,
+  .loop-map .stack svg,
+  .runtime-bar svg {
+    display: none;
+  }
+  .loop-map .lane,
+  .loop-map .frames {
+    padding: 4px;
+  }
+  .loop-map .lane strong,
+  .loop-map .stack h2 {
+    font-size: 0.92em;
+    gap: 2px;
+  }
+  .loop-map .frame {
+    padding: 5px;
+  }
+  .runtime .loop-map .clock {
+    padding: 2px;
+  }
+  .loop-map .console {
+    display: block;
+    padding: 8px;
+  }
+  .loop-map .console h2 {
+    height: 25px;
+  }
+  .loop-map .output {
+    gap: 4px;
+  }
+  .loop-map .output pre {
+    padding: 5px;
+  }
+}
+.job-count {
+  display: none;
+}
+.loop-map .job-count {
+  display: inline;
+  color: var(--primary);
+}
+.loop-map .jobs:has(code + code) {
+  gap: 2px;
+}
+.loop-map .jobs code {
+  overflow-wrap: anywhere;
+  line-height: 1.12;
+  padding: 1px;
+}
+@container (max-width:540px) {
+  .loop-map .lane strong {
+    height: 25px;
+    font-size: 0.88em;
+  }
+  .loop-map .jobs {
+    font-size: 0.89em;
+  }
+}
