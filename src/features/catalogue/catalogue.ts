@@ -1,27 +1,7 @@
-import { units } from "../../labs/javascript/lesson/curriculum";
-import { topics, lessonPath, type Language } from "../../content";
-import { lessons } from "../../labs/javascript/lesson/lessons";
-
+import type { Language } from "../../content";
+import { published } from "../../labs/javascript/catalogue";
+export { published };
 export type Visit = { id: string; step: number };
-export const published = topics.flatMap((topic) => {
-  const lesson = lessons[topic.slug];
-  const first = lesson
-    ? [{ ...topic, key: topic.slug, content: lesson, url: lessonPath(topic) }]
-    : [];
-  const rest = units
-    .filter((u) => u.topic === topic.slug)
-    .map(({ lesson, title, content }) => ({
-      ...topic,
-      lesson,
-      title,
-      content,
-      key: lesson,
-      url: lessonPath({ ...topic, lesson }),
-    }));
-  return topic.slug === "event-loop"
-    ? [...rest, ...first]
-    : [...first, ...rest];
-});
 export const minutes = published.reduce(
   (sum, topic) => sum + topic.content.minutes,
   0,
@@ -51,28 +31,6 @@ export function journey(completed: string[], last?: Visit) {
   };
 }
 
-export const upcoming = [
-  {
-    name: "React Lab",
-    level: "intermediate",
-    concepts: ["State", "Props", "Rendering"],
-    description: {
-      en: "See how state changes trigger renders and update the page.",
-      "hi-Latn":
-        "Dekho kaise state badalne par React render karta hai aur page update hota hai.",
-    },
-  },
-  {
-    name: "AI Lab",
-    level: "beginner",
-    concepts: ["Tokens", "Embeddings", "RAG"],
-    description: {
-      en: "Follow a question from tokens to retrieved context and an answer.",
-      "hi-Latn":
-        "Ek sawaal tokens se relevant context aur phir jawaab tak kaise pahunchta hai, samjho.",
-    },
-  },
-] as const;
 const en = {
   demo: "Try Interactive Demo",
   resume: "Continue Learning",

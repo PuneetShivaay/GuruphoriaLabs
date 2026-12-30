@@ -1,5 +1,48 @@
 # GuruphoriaLabs technical architecture
 
+## React Lab architecture
+
+Section 7 · All 24 decisions approved for v1.1.0, M14 foundation ready for PR review. Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
+
+| Decision | Engineering constraint |
+|---|---|
+| 1. Platform | One modular application. Keep execution rules inside each lab. |
+| 2. Stack | Retain pinned Node and pnpm, React, strict TypeScript, Vite, Router, CodeMirror, Dexie, Zod, Vitest, Playwright, Actions and Netlify. Justify additions. |
+| 3. Execution | Parse, validate and interpret a bounded educational subset in the browser. Never execute learner text as native code. |
+| 4. Reuse | Share verified expression, scope, location, diagnostics and limit utilities selectively. Keep JS and React engines independent. |
+| 5. Syntax | Evaluate JSX parsers at M16. Allow functional and nested components, props, children, conditions, bounded lists, handlers, arrows, destructuring, spread, functional updates, useState, useEffect and selected memo examples. Defer classes, TSX, custom hooks and server components. |
+| 6. Fidelity | Model identity, snapshots, batching, queues, render, commit, dependencies and cleanup. Label educational approximations including Strict Mode. Exclude Fiber scheduling. |
+| 7. Correctness | Compare observable outcomes with trusted developer-authored React fixtures only. Cover replacement and functional updates, mutation, rerenders, cleanup order and unmount. |
+| 8. Processing | Run React parsing and simulation in a cancellable worker behind a typed interface. Measure message overhead and recover stalled jobs. Keep current JS processing until justified. |
+| 9. Events | Emit ordered events and snapshots with source locations. Learning, prediction, replay, comparisons and classroom views consume the same trace. |
+| 10. Replay | Persist source, configuration, versions and ordered interactions. Bound checkpoints and regenerate transient snapshots. Flag incompatible replay explicitly. |
+| 11. Registry | Declare supported modes and visualizations per lab. Load catalogue metadata independently of engines. |
+| 12. Content | Validate stable IDs, references, objectives, module, prerequisites, difficulty, duration, examples, mistakes, questions, prompts, checkpoints, translations and credit rules. |
+| 13. State | Assign separate owners for preferences, history, execution, playback, editor, teacher and preview. Use typed React interfaces and independently testable engine logic. |
+| 14. Persistence | Version one IndexedDB database with separate records for profiles, progress, attempts, assessments, saves, bookmarks, sessions, teaching and migrations. Retain preference compatibility. Test upgrades, rollback and recovery with v1 backups. |
+| 15. Boundaries | Explicitly allow operations. Block dynamic evaluation, imports, external scripts, direct DOM, unsafe HTML, network, storage, files and unrestricted browser APIs. Virtualize timers and titles. Limit steps, depth, recursion, elements, source and history independently of the worker. |
+| 16. Loading | Load engines, editors, teaching and advanced visualization on demand. Set budgets from measured startup, lesson load, interaction latency, cancellation, playback, memory and mobile performance. |
+| 17. Recovery | Distinguish syntax, unsupported features, learning mistakes, limits, worker errors, storage failures and invalid links. Preserve source, isolate faults and offer actionable recovery. |
+| 18. Language | Localize guidance, diagnostics, prompts, feedback and accessible descriptions. Share identifiers, source, answers and scoring rules. |
+| 19. Verification | Test parser boundaries, semantics, fixture comparisons, replay, content, answer masking, imports, migration, teacher isolation, accessibility, responsive browsers, performance and JS regressions. |
+| 20. Migration | Baseline first. Extract and verify one capability at a time. Preserve JS routes, IDs, progress, drafts, attempts, bookmarks, links, preferences and teacher workflows. |
+| 21. Services | Keep persistence replaceable. Use local services only and target ₹0 monthly within hosting allowances. |
+| 22. Versions | Track application, lab, engine, curriculum, database, backup and link compatibility independently. Explain changed semantics before replay. |
+| 23. Delivery | Keep incomplete capabilities unavailable publicly. Verify focused milestone branches, previews where available, production revisions and authorized release tags. |
+| 24. Records | Maintain decision rationale, alternatives, trade-offs, supported semantics, contributor guidance, evidence and version archives. |
+
+**Provisional limits for measurement.** Evaluate 100 interactions per session, 500 learner saves, 250 teacher saves, 50 playlists of 100 items, 10,000 prediction attempts, 2,000 assessment attempts and 20,000 React source characters. Preserve existing JS limits. Never silently discard named work.
+
+### M14 implementation boundary
+
+[Registration](src/labs/registry.ts) associates a stable lowercase lab ID with a display name and publication state. Published entries declare their learning modes and visualizations. Only published entries can supply a lab path. Duplicate IDs and path separators fail at registration. The metadata module imports no runtime curriculum or simulation code. Lookup returns false for unknown and upcoming capabilities.
+
+To announce another lab, add one upcoming entry with a unique ID, name, level, icon, size, concepts and localized description. Keep lab IDs out of shared rendering conditions. Use descriptive variable names and keep curriculum ordering in the owning lab. Publishing a working lab also requires its routes, content, engine and tests.
+
+The existing route, lesson and history consumers use the JavaScript path and [ordered lesson list](src/labs/javascript/catalogue.ts) through their existing exports. Keep the event-loop lesson order and v1 IDs stable. Review every [compatibility snapshot](src/features/catalogue/__snapshots__/compatibility.test.ts.snap) difference against old links and backups before accepting changes. Multi-lab routing, shared lesson controls and database changes remain outside M14.
+
+## JavaScript release architecture
+
 Approved on 28 December 2026. The first interactive lesson uses the React toolchain and quality workflow. The deployment target is a separate Netlify static site. Verify its revision and quotas at release.
 
 [Production](https://guruphorialabs.netlify.app/) passed the release suite at v0.9.0. The shared footer uses route matching to keep lesson pages compact. Teacher Mode hides site navigation and the footer. External web links isolate the opener and internal navigation uses React Router.

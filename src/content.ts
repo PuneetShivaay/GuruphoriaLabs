@@ -1,3 +1,4 @@
+import { javascriptLab, labPath } from "./labs/registry";
 import { Layers, RefreshCw, GitBranch, Clock3 } from "lucide-react";
 
 export type Language = "en" | "hi-Latn";
@@ -79,7 +80,7 @@ export const copy: Record<Language, Copy> = {
     topics: "topics",
   },
 };
-export const lab = "/labs/javascript";
+export const lab = labPath(javascriptLab);
 export const topics = [
   {
     slug: "call-stack",

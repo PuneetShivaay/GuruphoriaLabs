@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`preserve v1 lesson routes, guest IDs and example keys in path order 1`] = `
+[
+  "/labs/javascript/call-stack/basic-execution js-call-stack-basic-execution greeting price",
+  "/labs/javascript/call-stack/nested-calls js-nested-calls nested-calls",
+  "/labs/javascript/call-stack/return-order js-return-order return-order",
+  "/labs/javascript/event-loop/sync-and-async js-sync-and-async sync-and-async",
+  "/labs/javascript/event-loop/timeout js-timeout timeout",
+  "/labs/javascript/event-loop/callback-scheduling js-callback-scheduling callback-scheduling",
+  "/labs/javascript/event-loop/zero-delay-timers js-zero-delay-timers timer promise-before-timer deadlines",
+  "/labs/javascript/promises/resolution js-promise-resolution promise-before-timer chain",
+  "/labs/javascript/promises/microtasks js-microtasks microtasks",
+  "/labs/javascript/promises/promise-vs-timer js-promise-vs-timer promise-vs-timer",
+  "/labs/javascript/promises/chaining js-chaining chaining",
+  "/labs/javascript/async-await/async-functions js-async-functions await-resume await-chain",
+  "/labs/javascript/async-await/suspension js-suspension suspension",
+  "/labs/javascript/async-await/continuations js-continuations continuations",
+  "/labs/javascript/async-await/combined js-combined combined",
+]
+`;

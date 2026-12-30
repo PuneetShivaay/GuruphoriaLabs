@@ -107,6 +107,10 @@ main:has(.progress-page) {
 .learner-tools {
   margin-bottom: 12px;
 }
+/* Keep the toolbar from wrapping as the draft status changes. */
+.learner-tools small.draft-status {
+  min-inline-size: min(100%, 12em);
+}
 .workbench .learner-tools button[aria-pressed="true"],
 .backup .save-form:first-of-type button {
   background: var(--primary);

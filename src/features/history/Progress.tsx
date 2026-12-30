@@ -148,9 +148,16 @@ export function LessonActions({
   lesson,
   example,
   language,
+  playing,
   busy,
   stale,
-}: Local & { lesson: string; example: string; busy: boolean; stale: boolean }) {
+}: Local & {
+  lesson: string;
+  example: string;
+  playing: boolean;
+  busy: boolean;
+  stale: boolean;
+}) {
   const { history, temporary, pending, full } = useGuest();
   const [naming, setNaming] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -158,6 +165,16 @@ export function LessonActions({
     (d) => d.lesson === lesson && d.example === example,
   );
   const en = language === "en";
+  function draftStatus() {
+    if (full) return en ? "Not saved" : "Save nahi hua";
+    if (stale) return en ? "Restart required" : "Restart karo";
+    if (temporary) return en ? "Session only" : "Sirf is session mein";
+    // Each playback step saves a draft. Keep the label steady between writes.
+    if (playing) return en ? "Autosave on" : "Autosave chalu hai";
+    if (pending || busy) return en ? "Saving…" : "Save ho raha hai…";
+    if (saved) return en ? "Experiment saved" : "Experiment save hua";
+    return en ? "Draft saved locally" : "Draft yahin save hua";
+  }
   return (
     <div className="learner-tools">
       <Pin mark={{ lesson, example: null }} language={language} />
@@ -172,31 +189,7 @@ export function LessonActions({
         <Save size={16} />
         {en ? "Save experiment" : "Experiment save karo"}
       </button>
-      <small>
-        {full
-          ? en
-            ? "Not saved"
-            : "Save nahi hua"
-          : stale
-            ? en
-              ? "Restart required"
-              : "Restart karo"
-            : temporary
-              ? en
-                ? "Session only"
-                : "Sirf is session mein"
-              : pending || busy
-                ? en
-                  ? "Saving…"
-                  : "Save ho raha hai…"
-                : saved
-                  ? en
-                    ? "Experiment saved"
-                    : "Experiment save hua"
-                  : en
-                    ? "Draft saved locally"
-                    : "Draft yahin save hua"}
-      </small>
+      <small className="draft-status">{draftStatus()}</small>
       {naming && draft && (
         <SaveForm
           language={language}

@@ -1,8 +1,16 @@
 # GuruphoriaLabs product requirements
 
+## Approved React Lab expansion
+
+[Sections 1–6](docs/react-lab.md) define the approved React requirements and decision record. [Section 7](ARCHITECTURE.md#react-lab-architecture) specifies technical constraints. [Section 8](ROADMAP.md#react-lab-roadmap) governs v1.1.0 scope and follow-ups. React remains informational in v1.0.0 until release verification and approval.
+
+## JavaScript Lab and original platform requirements
+
 Planning decisions as of 28 December 2026. The product supports independent practice and mentor-led classes. The challenge release depends on the confirmed workshop window. These requirements describe intended behaviour, not shipped features.
 
 ## 1. Header and navigation
+
+Default to light on every entry route regardless of device theme. Respect saved theme preferences and restore light when all settings are cleared.
 
 - The existing Guruphoria icon and one-word GuruphoriaLabs name return home. Use primary blue for Guruphoria and accent blue for Labs.
 - Offer Explore Labs, My Progress, English/Hinglish and light/dark controls on mobile and desktop. Link to Guruphoria in the header and footer. Teacher Mode belongs inside labs.

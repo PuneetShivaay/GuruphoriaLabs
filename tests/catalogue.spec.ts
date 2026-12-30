@@ -51,3 +51,21 @@ test("catalogue previews, tour and durable guided resume", async ({ page }) => {
   await page.reload();
   await expect(page.getByText("Step 2 / 10")).toBeVisible();
 });
+
+test("announced labs have no public lesson or overview routes", async ({
+  page,
+}) => {
+  for (const path of [
+    "/labs/react",
+    "/labs/react/state/batching",
+    "/labs/ai",
+  ]) {
+    await page.goto(path);
+    await expect(
+      page.getByRole("heading", { name: "Page not found" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Return home" }),
+    ).toHaveAttribute("href", "/");
+  }
+});
