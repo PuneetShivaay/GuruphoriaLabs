@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 18
+
+30 December 2026 IST · Local review on `feat/m18-react-batching` from [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20) merge `84f61ba`.
+
+**Understand and plan.** The founder approved a single interactive React lesson using the shared workspace and batching mockup. Teach why three calls can yield 1 or 3 and when a rendered value becomes visible. Keep React informational in production.
+
+**Build.** The development-only [lesson](../src/labs/react/lesson/BatchingLesson.tsx) sends controlled examples and ordered clicks to the M17 worker. The [trace projection](../src/labs/react/lesson/batching.ts) and [diagram](../src/labs/react/lesson/BatchDiagram.tsx) separate the event snapshot, queue, intermediate values, latest render and committed text. Learn uses playback and highlighted JSX. Predict hides the trace before an answer and on retry. Experiment supports editable counter code, presets, explicit Run and diagnostics. Session state is temporary and isolated from JavaScript history.
+
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 185 tests across 16 files and production build. [Five projection tests](../src/labs/react/lesson/batching.test.ts) cover update strategies, repeat clicks, unchanged state and unsupported templates. [Eight browser cases](../tests/react-batching.spec.ts) passed across Chrome desktop and emulated mobile, including the production route boundary. Captured the queue at 1440 and 360 CSS pixels. Three replacement calls yielded 1, three functional increments yielded 3, a second functional click reached 6, and four edited increments of 2 reached 8. The full four-worker run passed 91 of 92 cases. A desktop JavaScript prediction case timed out during page setup. All four prediction cases passed on a serial rerun without code changes. No Firefox, physical device or classroom walkthrough was performed.
+
+**Document, ship and automate.** Updated [review instructions](../docs/react-jsx-engine.md#m18-batching-preview), [roadmap](../ROADMAP.md) and [handoff](../HANDOFF.md). Playwright starts an isolated development server for preview tests and checks the regular build separately. No dependency, cloud service or database changes. Founder approved publication for [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). Merge and M19 remain pending.
+
 ## JavaScript Event Loop pilot
 
 30 December 2026 IST · Local review on `feat/shared-visual-workspace`, following the shared layout on this branch.
@@ -10,7 +22,7 @@
 
 **Test and review.** Local pnpm check passed formatting, lint, strict types, 180 unit tests and production build. All 84 desktop and emulated mobile Chrome cases passed. Screenshot inspection at 1440 and 360 CSS pixels caught overlapping Web APIs and Promise cards. Fixed selector precedence, checked both captures again and added a geometry assertion. Repeated pnpm check and all 14 [Event Loop browser cases](../tests/event-loop.spec.ts) successfully after that fix. Coverage includes queue order, rewind, masking, 500 ms virtual time, reduced motion and preserving edits. Firefox and physical devices were not tested.
 
-**Document, ship and automate.** Updated [handoff](../HANDOFF.md) and [roadmap](../ROADMAP.md). Existing Playwright discovery includes the new tests. The founder approved both changes for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). Merge and deployment are pending.
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md) and [roadmap](../ROADMAP.md). Existing Playwright discovery includes the new tests. The founder approved both changes for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). Merged at `84f61ba`. Deployment was not checked during M18.
 
 ## Shared visual workspace
 

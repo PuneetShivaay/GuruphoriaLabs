@@ -9,7 +9,7 @@ type LessonLink = {
   id: string;
   title: string;
   group: string;
-  url: string;
+  url?: string;
 };
 
 type WorkspaceProps = {
@@ -74,20 +74,27 @@ function Curriculum({
           return (
             <li key={id}>
               {lessons[index - 1]?.group !== group && <h3>{group}</h3>}
-              <Link
-                to={url}
-                aria-current={active ? "page" : undefined}
-                aria-label={
-                  done
-                    ? title +
-                      " · " +
-                      (language === "en" ? "Completed" : "Poora hua")
-                    : title
-                }
-              >
-                <Icon size={15} aria-hidden="true" />
-                {title}
-              </Link>
+              {url ? (
+                <Link
+                  to={url}
+                  aria-current={active ? "page" : undefined}
+                  aria-label={
+                    done
+                      ? title +
+                        " · " +
+                        (language === "en" ? "Completed" : "Poora hua")
+                      : title
+                  }
+                >
+                  <Icon size={15} aria-hidden="true" />
+                  {title}
+                </Link>
+              ) : (
+                <span className="future-lesson" aria-disabled="true">
+                  <Circle size={15} />
+                  {title}
+                </span>
+              )}
             </li>
           );
         })}

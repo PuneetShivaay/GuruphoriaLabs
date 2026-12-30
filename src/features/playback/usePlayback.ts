@@ -34,8 +34,8 @@ export function usePlayback(
     speed,
     setSpeed,
     seek,
-    restore: (position: number, speed: number) => {
-      setPlaying(false);
+    restore: (position: number, speed: number, autoplay = false) => {
+      setPlaying(autoplay);
       setIndex(position);
       setSpeed(speed);
     },

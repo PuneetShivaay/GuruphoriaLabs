@@ -4,12 +4,13 @@ Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**Shared workspace and JavaScript Event Loop pilot · pull request review.** Branch `feat/shared-visual-workspace` starts at [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19) merge `91325cc`. The founder approved both changes for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). Verify review status on return and wait for explicit merge approval. No release or M18 authorization.
+**M18 · React state and batching · PR review.** Branch `feat/m18-react-batching` starts at [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20) merge `84f61ba`. Founder approved publication for [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). Wait for separate merge approval. No M19 or release authorization.
 
-1. Start with `pnpm dev` and open [Zero-delay timers](http://127.0.0.1:5173/labs/javascript/event-loop/zero-delay-timers). Choose Timer only, reset and play. Switch to + Promise and watch the queued timer wait for the Promise microtask. Seek backward and compare the diagram, code and output. Expect Start → End → Promise → Timer.
-2. In Experiment, choose 100 or 500 ms and step to the end to see simulated time. Delay buttons are offered only for recognized timer and Promise templates. Custom source remains editable. Use Restore code to return to Learn or Predict. Verify prediction masking, reduced motion and phone layout.
-3. The [shared workspace](src/features/learning/VisualWorkspace.tsx) is used on JavaScript learner routes. [EventLoopView](src/labs/javascript/lesson/EventLoopView.tsx) adds trace-driven animation on Event Loop topic lessons. Teacher and shared-link previews retain their isolated views. No new dependency, backend, or progress schema. See [pilot evidence](evidence/EVIDENCE-PACK.md#javascript-event-loop-pilot).
-4. Next, after review and authorization, M18 connects React batching to the shared layout. React remains Coming Soon. Twelve numbered milestones remain (M18–29). Keep private reference mockups and review captures under `evidence/private/GuruphoriaLabs-References/visual-framework/` out of Git.
+1. Run `pnpm dev` and open [lesson 5](http://127.0.0.1:5173/preview/react/state-updates/batching). Use the development server. Production builds keep the React catalogue entry informational and exclude the lesson.
+2. Click the preview button or use Play. Compare three replacement calls (1) with three functional increments (3). Rewind one step from the final commit and open Inspect component tree. The latest render has calculated the new count while the button still shows 0. Try another click after commit.
+3. Switch to Predict and retry. In Experiment, choose four functional calls, change each `n + 1` to `n + 2`, choose Run and move to the final step (8). Check recovery, Hinglish, light and dark themes and phone widths. See [review notes](docs/react-jsx-engine.md#m18-batching-preview) and [evidence](evidence/EVIDENCE-PACK.md#milestone-18).
+4. Local pnpm check passed (185 tests). The browser run passed 91/92. One JavaScript prediction case timed out during page setup and all four prediction cases passed on serial rerun.
+5. Only lesson 5 is interactive. Temporary mode and example state stays in this preview. No new saved history, sharing, classroom or assessment integration. Keep the JavaScript production flow intact. M19–29 remain after approval. Next scope is effects and cleanup.
 
 ## Verified v1.0.0 baseline
 

@@ -1,6 +1,15 @@
 # React Lab · controlled JSX execution
 
-M17 extends the M16 engine with scalar state and replay. React remains Coming Soon in the catalogue. The first interactive lesson is scheduled for M18. The JavaScript Lab and guest storage formats are unchanged.
+M17 extends the M16 engine with scalar state and replay. React remains Coming Soon in the catalogue. M18 introduces a development preview. The JavaScript Lab and guest storage formats are unchanged.
+
+## M18 batching preview
+
+Run `pnpm dev` and open `/preview/react/state-updates/batching`. The development-only route loads [lesson 5](../src/labs/react/lesson/BatchingLesson.tsx) on demand. The lesson accepts one numeric count in App and a button with text. The worker validates JSX and returns a bounded trace. No learner HTML, attributes or event handlers are mounted in the browser.
+
+- Learn starts at the first commit. Click the preview or play the trace. Each call queues one update. The [diagram](../src/labs/react/lesson/BatchDiagram.tsx) uses [only the visible trace prefix](../src/labs/react/lesson/batching.ts) for state and output. Expand the tree to inspect the last render before the button changes. Rewind and replay keep the same interactions. Another click at the end extends the history.
+- Predict asks for the first click result and masks state, preview, timeline and line highlights until a choice. Retry conceals the result again.
+- Experiment offers two, three or four updates. Edit the supported JSX, run explicitly and inspect the result. For a useful mistake, use three snapshot replacements when the intended increase is three. Switch to functional increments and explain the difference.
+- The original replacement walkthrough earns one temporary completion. Practice, predictions and edits stay isolated from JavaScript history. Future lessons are informational. Leave the route or refresh to clear the session. The queue is an educational model of observable behavior, excluding React scheduling internals.
 
 ## Local review
 

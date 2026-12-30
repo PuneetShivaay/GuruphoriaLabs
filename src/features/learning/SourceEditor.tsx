@@ -19,6 +19,7 @@ export type SourceEditorProps = {
   initial: string;
   line: number | undefined;
   invalid: boolean;
+  readOnly?: boolean;
   onEdit: (code: string) => void;
   label: string;
 };
@@ -28,6 +29,7 @@ export function SourceEditor({
   invalid,
   onEdit,
   label,
+  readOnly = false,
   syntax,
 }: SourceEditorProps & { syntax: Extension }) {
   const host = useRef<HTMLDivElement>(null);
@@ -39,6 +41,7 @@ export function SourceEditor({
       state: EditorState.create({
         doc: initial,
         extensions: [
+          EditorState.readOnly.of(readOnly),
           lineNumbers(),
           history(),
           keymap.of([...defaultKeymap, ...historyKeymap]),
@@ -62,7 +65,7 @@ export function SourceEditor({
       view.destroy();
       editor.current = null;
     };
-  }, [initial, onEdit, syntax, label]);
+  }, [initial, onEdit, syntax, label, readOnly]);
   useLayoutEffect(() => {
     const view = editor.current;
     if (!view) return;
@@ -88,6 +91,6 @@ export function SourceEditor({
           : [EditorView.scrollIntoView(pos, { y: "nearest" })]),
       ],
     });
-  }, [line, invalid, initial, onEdit, syntax, label]);
+  }, [line, invalid, initial, onEdit, syntax, label, readOnly]);
   return <div className="source" ref={host} />;
 }

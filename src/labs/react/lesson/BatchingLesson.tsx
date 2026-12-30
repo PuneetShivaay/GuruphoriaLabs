@@ -1,0 +1,506 @@
+import "../../../features/learning/workbench.css";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { javascript } from "@codemirror/lang-javascript";
+import { Layers, Play, Undo2, Maximize2, Minimize2 } from "lucide-react";
+import type { Language } from "../../../content";
+import { VisualWorkspace } from "../../../features/learning/VisualWorkspace";
+import { ModeSelector } from "../../../features/learning/LessonNavigation";
+import type { LearningMode } from "../../../features/learning/options";
+import {
+  SourceEditor,
+  type SourceEditorProps,
+} from "../../../features/learning/SourceEditor";
+import { Guidance } from "../../../features/learning/Guidance";
+import { learningLabels } from "../../../features/learning/labels";
+import { Controls } from "../../../features/playback/Controls";
+import { usePlayback } from "../../../features/playback/usePlayback";
+import { runExample } from "../engine/client";
+import { limits, type Result } from "../engine/model";
+import {
+  counterSource,
+  counterResult,
+  readFrame,
+  explainFrame,
+  previewPath,
+  type Strategy,
+} from "./batching";
+import { BatchDiagram } from "./BatchDiagram";
+import "../../../features/prediction/prediction.css";
+import "./batching.css";
+
+const jsx = javascript({ jsx: true });
+
+// Keep CodeMirror mounted during edits and seed it again only for explicit resets.
+function CounterEditor(props: SourceEditorProps) {
+  const [initial] = useState(props.initial);
+  return <SourceEditor {...props} initial={initial} syntax={jsx} />;
+}
+const outline = [
+  ["Fundamentals", "JSX and rendering", "Props and component tree"],
+  ["State and events", "Variables and state", "Events and snapshots"],
+  ["State updates", "State updates & batching", "Objects and arrays"],
+  ["Rendering and communication", "Parent and child renders", "Lifting state"],
+  ["Effects", "Dependencies", "Cleanup"],
+].flatMap(([group, ...titles], moduleIndex) =>
+  titles.map((title, i) => {
+    const id = String(moduleIndex * 2 + i + 1);
+    return {
+      id,
+      title,
+      group: group!,
+      ...(id === "5" ? { url: previewPath } : {}),
+    };
+  }),
+);
+
+type Session = {
+  source: string;
+  index: number;
+  calls: number;
+  clicks: number;
+  dirty: boolean;
+  answers: number[];
+  retrying?: boolean;
+};
+
+function newSession(strategy: Strategy, calls = 3): Session {
+  return {
+    source: counterSource(strategy, calls),
+    index: 1,
+    calls,
+    clicks: 1,
+    dirty: false,
+    answers: [],
+  };
+}
+
+export default function BatchingLesson({ language }: { language: Language }) {
+  const [mode, setMode] = useState<LearningMode>("Learn");
+  const [strategy, setStrategy] = useState<Strategy>("replacement");
+  const [saved, setSaved] = useState<Record<string, Session>>({});
+  const [complete, setComplete] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const article = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const change = () =>
+      setFullscreen(document.fullscreenElement === article.current);
+    document.addEventListener("fullscreenchange", change);
+    return () => document.removeEventListener("fullscreenchange", change);
+  }, []);
+  const key = mode + strategy;
+  const en = language === "en";
+  return (
+    <article ref={article} className="workbench batching">
+      <div className="lesson-top">
+        <div>
+          <div className="trail">
+            React Lab · Lesson 05 · {en ? "Local preview" : "Local demo"}
+          </div>
+          <div className="heading">
+            <h1>
+              State updates <span>&amp; batching</span>
+            </h1>
+          </div>
+          <p>
+            {en
+              ? "One click, several updates. What does the button show?"
+              : "Ek click, kai updates. Button par kya dikhega?"}
+          </p>
+        </div>
+        <div className="lesson-tools">
+          {document.fullscreenEnabled && (
+            <button
+              aria-label={
+                fullscreen
+                  ? learningLabels[language].exit
+                  : learningLabels[language].full
+              }
+              onClick={() =>
+                fullscreen
+                  ? document.exitFullscreen()
+                  : article.current?.requestFullscreen()
+              }
+            >
+              {fullscreen ? <Minimize2 /> : <Maximize2 />}
+            </button>
+          )}
+        </div>
+      </div>
+      <LessonSession
+        key={key}
+        language={language}
+        mode={mode}
+        strategy={strategy}
+        initial={saved[key] ?? newSession(strategy)}
+        completed={complete}
+        finish={() => setComplete(true)}
+        switchTo={(session, nextMode, nextStrategy) => {
+          setSaved({ ...saved, [key]: session });
+          setMode(nextMode);
+          setStrategy(nextStrategy);
+        }}
+      />
+    </article>
+  );
+}
+
+function LessonSession({
+  initial,
+  mode,
+  strategy,
+  language,
+  completed,
+  finish,
+  switchTo,
+}: {
+  initial: Session;
+  mode: LearningMode;
+  strategy: Strategy;
+  language: Language;
+  completed: boolean;
+  finish: () => void;
+  switchTo: (session: Session, mode: LearningMode, strategy: Strategy) => void;
+}) {
+  const en = language === "en";
+  const text = learningLabels[language];
+  const [source, setSource] = useState(initial.source);
+  const [editorRevision, setEditorRevision] = useState(0);
+  const [calls, setCalls] = useState(initial.calls);
+  const [clicks, setClicks] = useState(initial.clicks);
+  const [answers, setAnswers] = useState(initial.answers);
+  const [masked, setMasked] = useState(
+    mode === "Predict" && (!initial.answers.length || !!initial.retrying),
+  );
+  const [result, setResult] = useState<Result>();
+  const [job, setJob] = useState(
+    initial.dirty ? null : { source: initial.source, clicks: initial.clicks },
+  );
+  const [busy, setBusy] = useState(!initial.dirty);
+  useEffect(() => {
+    if (!job) return;
+    const controller = new AbortController();
+    void runExample(
+      { source: job.source, clicks: Array<number>(job.clicks).fill(0) },
+      controller.signal,
+    ).then((response) => {
+      if (controller.signal.aborted) return;
+      setResult(counterResult(response));
+      setBusy(false);
+    });
+    return () => controller.abort();
+  }, [job]);
+
+  const trace = result?.ok ? result.trace : [];
+  const player = usePlayback(trace.length, initial.index, 1600);
+  const frame = trace.length ? readFrame(trace, player.index) : null;
+  const final =
+    mode === "Predict" && trace.length
+      ? readFrame(trace, trace.length - 1)
+      : null;
+  const last = player.index === trace.length - 1;
+  const original = source === counterSource(strategy, calls);
+  useEffect(() => {
+    if (
+      !completed &&
+      mode === "Learn" &&
+      last &&
+      strategy === "replacement" &&
+      trace.length
+    )
+      finish();
+  }, [completed, mode, last, strategy, trace.length, finish]);
+  const edit = useCallback((value: string) => {
+    setJob(null);
+    setSource(value);
+    setResult(undefined);
+    setBusy(false);
+  }, []);
+  function run(code: string, numberOfClicks = 1, position = 1) {
+    setJob({ source: code, clicks: numberOfClicks });
+    setClicks(numberOfClicks);
+    setSource(code);
+
+    setBusy(true);
+    setResult(undefined);
+    player.restore(position, player.speed, numberOfClicks > 1);
+  }
+  function selectCalls(count: number) {
+    if (!original && !window.confirm(text.discard)) return;
+    setCalls(count);
+    setEditorRevision((previous) => previous + 1);
+    run(counterSource(strategy, count));
+  }
+  function switchSession(nextMode: LearningMode, nextStrategy: Strategy) {
+    switchTo(
+      {
+        source,
+        index: player.index,
+        calls,
+        clicks,
+        dirty: !job,
+        answers,
+        retrying: masked,
+      },
+      nextMode,
+      nextStrategy,
+    );
+  }
+  const diagnostic = result && !result.ok ? result.error : undefined;
+  const explanation = frame ? explainFrame(frame, language) : null;
+  const experiment = mode === "Experiment";
+  const heading = en ? "Update queue" : "Update ki queue";
+  const answer = answers.at(-1);
+  const correct = String(answer) === final?.display;
+
+  const canClick =
+    !!frame &&
+    !player.running &&
+    frame.event.phase === "commit" &&
+    (!last || (mode !== "Predict" && clicks < limits.clicks));
+  const error = diagnostic
+    ? {
+        ...diagnostic,
+        message: en
+          ? diagnostic.message
+          : "App mein ek numeric count aur setCount wala button rakho. Code sudhaaro ya restore karo. " +
+            diagnostic.message,
+      }
+    : undefined;
+  return (
+    <>
+      <ModeSelector
+        mode={mode}
+        language={language}
+        original
+        onChange={(next) => switchSession(next, strategy)}
+      />
+      <VisualWorkspace
+        language={language}
+        lessons={outline}
+        current="5"
+        completed={completed ? ["5"] : []}
+        step={player.index + 1}
+        total={masked ? 0 : trace.length}
+        visualization={
+          <section className="surface batch-stage">
+            <div className="batch-toolbar">
+              <strong>
+                <Layers size={18} />
+                {heading}
+              </strong>
+              <div className="batch-segment">
+                {(["replacement", "functional"] as const).map((name) => (
+                  <button
+                    key={name}
+                    aria-pressed={strategy === name}
+                    onClick={() => {
+                      if (name !== strategy) switchSession(mode, name);
+                    }}
+                  >
+                    {name === "functional" ? "Functional" : "Replacement"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {experiment && (
+              <div className="batch-toolbar">
+                <strong>
+                  {en ? "Updates per click" : "Ek click mein updates"}
+                </strong>
+                <div className="batch-segment">
+                  {[2, 3, 4].map((n) => (
+                    <button
+                      key={n}
+                      aria-pressed={calls === n && original}
+                      onClick={() => selectCalls(n)}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {busy ? (
+              <div className="batch-notice" role="status">
+                {text.loading}
+              </div>
+            ) : !frame ? (
+              <div className="batch-notice">
+                {error ? text.error : text.edit}
+                {!experiment && (
+                  <button onClick={() => run(source)}>{text.run}</button>
+                )}
+              </div>
+            ) : masked ? (
+              <div className="batch-notice">
+                <h2>
+                  {en
+                    ? "What will the button show after one click?"
+                    : "Ek click ke baad button par kya dikhega?"}
+                </h2>
+                <div className="choices">
+                  {[0, 1, 2, 3].map((n) => (
+                    <button
+                      key={n}
+                      onClick={() => {
+                        setAnswers([...answers, n]);
+                        setMasked(false);
+                        player.seek(trace.length - 1);
+                      }}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <BatchDiagram
+                frame={frame}
+                language={language}
+                canClick={canClick}
+                interact={() => {
+                  if (last) {
+                    run(source, clicks + 1, trace.length);
+                  } else {
+                    player.seek(player.index + 1);
+                    player.play();
+                  }
+                }}
+              />
+            )}
+          </section>
+        }
+        controls={!masked && <Controls player={player} language={language} />}
+        guidance={
+          <>
+            {mode === "Predict" && !masked && final && (
+              <div className="batch-feedback">
+                <strong>
+                  {correct
+                    ? en
+                      ? "Correct!"
+                      : "Sahi!"
+                    : (en ? "You chose " : "Tumne chuna ") + answer + ". "}
+                  {en ? " Result: " : " Nateeja: "}
+                  {final.display}
+                </strong>
+                <p>
+                  {strategy === "replacement"
+                    ? en
+                      ? "All three calls read 0 and request 1."
+                      : "Teeno calls 0 padhkar 1 maangti hain."
+                    : en
+                      ? "Each updater adds 1 to the last result."
+                      : "Har updater pichhle result mein 1 jodta hai."}
+                </p>
+                <button
+                  onClick={() => {
+                    player.seek(1);
+                    setMasked(true);
+                  }}
+                >
+                  {en ? "Try again" : "Phir koshish karo"}
+                </button>
+              </div>
+            )}
+            <Guidance language={language} diagnostic={error}>
+              {masked ? (
+                <strong>
+                  {en
+                    ? "Read the code and choose a value."
+                    : "Code padho aur ek value chuno."}
+                </strong>
+              ) : explanation ? (
+                <>
+                  <strong>{explanation[0]}</strong>
+                  <p>{explanation[1]}</p>
+                </>
+              ) : busy ? (
+                text.loading
+              ) : (
+                text.edit
+              )}
+            </Guidance>
+            {frame && !masked && (
+              <div className="batch-navigation">
+                <button
+                  disabled={!player.index}
+                  onClick={() => player.seek(player.index - 1)}
+                >
+                  {text.previous}
+                </button>
+                <button
+                  onClick={() =>
+                    last ? player.play() : player.seek(player.index + 1)
+                  }
+                >
+                  {last ? text.replay : text.next}
+                </button>
+              </div>
+            )}
+          </>
+        }
+        code={
+          <section className="code-pane">
+            <div className="file-bar">
+              <b>JSX</b> App.jsx
+              {experiment && (
+                <>
+                  <button
+                    aria-label={text.restore}
+                    disabled={original && clicks === 1}
+                    onClick={() => selectCalls(calls)}
+                  >
+                    <Undo2 size={16} />
+                  </button>
+                  <button
+                    className="run"
+                    disabled={!source.trim()}
+                    onClick={() => {
+                      if (busy) {
+                        edit(source);
+                        player.pause();
+                      } else run(source);
+                    }}
+                  >
+                    <Play size={13} />
+                    {busy ? text.cancel : text.run}
+                  </button>
+                </>
+              )}
+            </div>
+            <CounterEditor
+              key={language + editorRevision}
+              initial={source}
+              label={en ? "React example" : "React ka example"}
+              readOnly={!experiment}
+              invalid={!!error}
+              line={
+                masked ? undefined : (error?.at.line ?? frame?.event.at.line)
+              }
+              onEdit={edit}
+            />
+          </section>
+        }
+      />
+      <div className="batch-note">
+        <span>
+          {en
+            ? "Teaching model · One counter, one state slot. Progress lasts until you leave this preview."
+            : "Learning model · Ek counter, ek state slot. Progress sirf is preview tak rahegi."}
+        </span>
+        <button
+          onClick={() =>
+            switchSession(
+              mode,
+              strategy === "replacement" ? "functional" : "replacement",
+            )
+          }
+        >
+          {en ? "Compare with " : "Tulna karo · "}
+          {strategy === "replacement" ? "Functional" : "Replacement"} →
+        </button>
+      </div>
+    </>
+  );
+}

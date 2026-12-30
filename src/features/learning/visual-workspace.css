@@ -75,6 +75,12 @@
   font: 600 0.84rem Poppins;
   margin: 16px 8px 5px;
 }
+.learning-path .future-lesson {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.learning-path .future-lesson,
 .learning-path a {
   border-radius: 10px;
   padding: 9px 8px;
