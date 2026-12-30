@@ -43,7 +43,11 @@ export function runExample(
           finish(failure("timeout", "Run timed out. Simplify the example.")),
         limits.timeoutMs,
       );
-      worker.postMessage({ source: request.source, click: request.click });
+      worker.postMessage({
+        source: request.source,
+        click: request.click,
+        clicks: request.clicks,
+      });
     } catch {
       failed();
     }

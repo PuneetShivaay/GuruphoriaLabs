@@ -1,4 +1,4 @@
-import { compile, LessonError, type Expression } from "./compile";
+import { compile, LessonError, type Update, type Expression } from "./compile";
 import {
   checkRequest,
   failure,
@@ -8,10 +8,20 @@ import {
   type Request,
   type Result,
   type Scalar,
+  type TraceEvent,
+  type StateSnapshot,
 } from "./model";
 
 type Environment = Map<string, Value>;
-type Handler = { kind: "handler"; body: Expression; environment: Environment };
+type Handler = {
+  kind: "handler";
+  at: Position;
+  body: Expression;
+  updates: Update[];
+  environment: Environment;
+  snapshot: StateSnapshot;
+  setters: Map<string, string>;
+};
 type ElementValue = {
   kind: "element";
   tag: string;
@@ -34,6 +44,25 @@ function scalar(value: Value, at: Position): Scalar {
 function execute(request: Request): Result {
   const components = compile(request.source);
   const handlers: Handler[] = [];
+  const trace: TraceEvent[] = [];
+  let traceSize = 0;
+  function record(event: TraceEvent) {
+    traceSize += JSON.stringify(event).length;
+    if (traceSize > limits.traceCharacters)
+      throw new LessonError(
+        "limit",
+        "Shorten the replay or reduce preview size.",
+        event.at,
+      );
+    trace.push(event);
+  }
+  type Instance = { snapshot: StateSnapshot; setters: Map<string, string> };
+  const owners = new WeakMap<Environment, Instance>();
+  // Reuse ancestors and unrelated siblings when only a child scheduled work.
+  let dirtyRoot: string | undefined;
+  const outputs = new Map<string, Value>();
+  let committed = new Map<string, StateSnapshot>();
+  let rendering = new Map<string, StateSnapshot>();
   let steps = 0,
     elements = 0,
     characters = 0;
@@ -67,7 +96,7 @@ function execute(request: Request): Result {
       case "read":
         return environment.get(node.name) ?? null;
       case "handler":
-        return { kind: "handler", body: node.body, environment };
+        return { ...node, environment, ...owners.get(environment)! };
       case "conditional":
         return read(scalar(read(node.test), at) ? node.yes : node.no);
       case "binary": {
@@ -102,52 +131,91 @@ function execute(request: Request): Result {
         for (const [name, expression] of node.props)
           props.set(name, read(expression));
         const children = node.children.map(read);
-        if (components.has(node.tag)) {
-          if (children.length)
-            props.set(
-              "children",
-              children.length === 1 ? children[0]! : children,
-            );
-          return invoke(node.tag, props, depth + 1);
-        }
         return { kind: "element", tag: node.tag, props, children, at };
       }
     }
   }
-  function invoke(name: string, props: Environment, depth: number): Value {
+  function invoke(
+    name: string,
+    props: Environment,
+    depth: number,
+    path: string,
+  ): Value {
     const component = components.get(name)!;
-    charge(component.output.at, depth);
+    const at = component.output.at;
+    charge(at, depth);
+    const identity = path + "/" + name;
+    const previous = committed.get(identity);
+    if (
+      previous &&
+      dirtyRoot &&
+      identity !== dirtyRoot &&
+      !identity.startsWith(dirtyRoot + "/")
+    ) {
+      rendering.set(identity, previous);
+      return outputs.get(identity)!;
+    }
+    const state: Record<string, Scalar> = Object.create(null);
+    const snapshot = { component: identity, state };
+    rendering.set(identity, snapshot);
     const environment: Environment = new Map();
+    owners.set(environment, { snapshot, setters: component.setters });
     for (const [key, value] of props) environment.set("." + key, value);
     for (const [local, key] of component.parameters)
       environment.set(local, props.get(key) ?? null);
-    for (const [key, expression] of component.locals)
-      environment.set(key, evaluate(expression, environment, depth + 1));
-    return evaluate(component.output, environment, depth + 1);
+    const hooks = new Set(component.setters.values());
+    for (const [key, expression] of component.locals) {
+      if (hooks.has(key)) {
+        const value = previous
+          ? previous.state[key]!
+          : scalar(evaluate(expression, environment, depth + 1), expression.at);
+        state[key] = value;
+        environment.set(key, value);
+      } else environment.set(key, evaluate(expression, environment, depth + 1));
+    }
+    record({ phase: "render", snapshot, at });
+    const output = evaluate(component.output, environment, depth + 1);
+    outputs.set(identity, output);
+    return output;
   }
-
   // Charge each occurrence, even if a child value is repeated many times.
   function append(
     value: Value,
     children: PreviewElement["children"],
     at: Position,
     depth: number,
+    path: string,
   ) {
     charge(at, depth);
     if (value === null || typeof value === "boolean") return;
     if (Array.isArray(value)) {
-      for (const child of value) append(child, children, at, depth + 1);
+      value.forEach((child, index) =>
+        append(child, children, at, depth + 1, path + "." + index),
+      );
     } else if (typeof value === "object") {
       if (value.kind !== "element")
         throw new LessonError("unsupported", "Pass handlers to a button.", at);
-      children.push(materialize(value, depth));
+      if (components.has(value.tag)) {
+        const props = new Map(value.props);
+        if (value.children.length)
+          props.set(
+            "children",
+            value.children.length === 1 ? value.children[0]! : value.children,
+          );
+        const output = invoke(value.tag, props, depth + 1, path);
+        append(output, children, value.at, depth + 1, path + "/" + value.tag);
+      } else children.push(materialize(value, depth, path));
     } else {
       const text = String(value);
       account(text, at);
       children.push(text);
     }
   }
-  function materialize(element: ElementValue, depth: number): PreviewElement {
+  function materialize(
+    element: ElementValue,
+    depth: number,
+    path: string,
+  ): PreviewElement {
     const { tag, at } = element;
     if (++elements > limits.elements)
       throw new LessonError("limit", "Use fewer preview elements.", at);
@@ -170,41 +238,114 @@ function execute(request: Request): Result {
           result.click = handlers.push(value) - 1;
       } else result.attributes[name] = account(scalar(value, at), at);
     }
-    for (const child of element.children)
-      append(child, result.children, at, depth + 1);
+    element.children.forEach((child, index) =>
+      append(
+        child,
+        result.children,
+        at,
+        depth + 1,
+        path + "/" + tag + "." + index,
+      ),
+    );
     return result;
   }
-  const output = invoke("App", new Map(), 0);
   const at = components.get("App")!.output.at;
-  if (
-    !output ||
-    typeof output !== "object" ||
-    Array.isArray(output) ||
-    output.kind !== "element"
-  )
-    throw new LessonError(
-      "unsupported",
-      "Return one root element from App.",
-      at,
+  function render(updatedComponent?: string) {
+    dirtyRoot = updatedComponent;
+    handlers.length = 0;
+    rendering = new Map();
+    const children: PreviewElement["children"] = [];
+    append(invoke("App", new Map(), 0, ""), children, at, 0, "/App");
+    const root = children[0];
+    if (children.length !== 1 || !root || typeof root === "string")
+      throw new LessonError(
+        "unsupported",
+        "Return one root element from App.",
+        at,
+      );
+    for (const key of outputs.keys())
+      if (!rendering.has(key)) outputs.delete(key);
+    committed = rendering;
+    record({ phase: "commit", root, at });
+    return root;
+  }
+  let root = render();
+  let interaction: { click: number; value: Scalar } | undefined;
+  const clicks =
+    request.clicks ?? (request.click === undefined ? [] : [request.click]);
+  for (const click of clicks) {
+    const handler = handlers[click];
+    if (!handler)
+      return failure(
+        "interaction",
+        "Choose an enabled button in this example.",
+        at,
+      );
+    const { snapshot, environment } = handler;
+    record({ phase: "event", click, snapshot, at: handler.at });
+    const value = account(
+      scalar(evaluate(handler.body, environment, 0), handler.body.at),
+      handler.body.at,
     );
-  const root = materialize(output, 0);
-  if (request.click === undefined) return { ok: true, root, steps };
-  const handler = handlers[request.click];
-  if (!handler)
-    return failure(
-      "interaction",
-      "Choose an enabled button in this example.",
-      at,
-    );
-  const value = account(
-    scalar(evaluate(handler.body, handler.environment, 0), handler.body.at),
-    handler.body.at,
-  );
+    interaction = { click, value };
+    if (!handler.updates.length) continue;
+    const component = snapshot.component;
+    // Replacement expressions see the captured render. Updaters consume the
+    // accumulated value only after the entire handler has queued its work.
+    const queue = handler.updates.map((update) => {
+      const state = handler.setters.get(update.setter)!;
+      const target = { component, state, at: update.at };
+      if (update.parameter !== undefined) {
+        record({ ...target, phase: "queue", update: "functional" });
+        return {
+          ...target,
+          parameter: update.parameter,
+          expression: update.value,
+        };
+      }
+      const replacement = scalar(
+        evaluate(update.value, environment, 0),
+        update.at,
+      );
+      record({
+        ...target,
+        phase: "queue",
+        update: "replace",
+        value: replacement,
+      });
+      return { ...target, replacement };
+    });
+    const next = { ...snapshot.state };
+    for (const update of queue) {
+      const { state, at } = update;
+      const before = next[state]!;
+      let after: Scalar;
+      if ("expression" in update) {
+        const scope = new Map(environment);
+        owners.set(scope, owners.get(environment)!);
+        scope.set(update.parameter, before);
+        after = scalar(evaluate(update.expression, scope, 0), at);
+      } else after = update.replacement;
+      next[state] = after;
+      record({ phase: "apply", component, state, before, after, at });
+    }
+    if (
+      Object.keys(next).every((key) =>
+        Object.is(next[key], snapshot.state[key]),
+      )
+    ) {
+      record({ phase: "unchanged", at: handler.at });
+      continue;
+    }
+    committed.set(component, { component, state: next });
+    root = render(component);
+  }
   return {
     ok: true,
     root,
-    interaction: { click: request.click, value },
     steps,
+    trace,
+    ...(interaction ? { interaction } : {}),
   };
 }
 

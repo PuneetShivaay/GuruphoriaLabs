@@ -6,6 +6,12 @@ import type {
 } from "@babel/types";
 import { limits, type FailureKind, type Position, type Scalar } from "./model";
 
+export type Update = {
+  at: Position;
+  setter: string;
+  parameter?: string;
+  value: Expression;
+};
 export type Expression = { at: Position } & (
   | { kind: "value"; value: Scalar }
   | { kind: "read"; name: string }
@@ -16,7 +22,7 @@ export type Expression = { at: Position } & (
       right: Expression;
     }
   | { kind: "conditional"; test: Expression; yes: Expression; no: Expression }
-  | { kind: "handler"; body: Expression }
+  | { kind: "handler"; body: Expression; updates: Update[] }
   | {
       kind: "element";
       tag: string;
@@ -27,9 +33,14 @@ export type Expression = { at: Position } & (
 export type Component = {
   parameters: Map<string, string>;
   locals: Map<string, Expression>;
+  setters: Map<string, string>;
   output: Expression;
 };
-type Scope = { bindings: Set<string>; propsName?: string };
+type Scope = {
+  bindings: Set<string>;
+  setters: Map<string, string>;
+  propsName?: string;
+};
 
 const tags = new Set([
   "div",
@@ -180,7 +191,65 @@ function expression(
     case "ArrowFunctionExpression": {
       if (node.async || node.params.length)
         reject(node, "Use a synchronous handler without parameters.");
-      return { kind: "handler", body: lower(returnValue(node.body)), at };
+      const statements =
+        node.body.type === "BlockStatement" ? node.body.body : [];
+      if (node.body.type === "BlockStatement" && node.body.directives.length)
+        reject(node, "Remove directives.");
+      const calls =
+        node.body.type === "CallExpression"
+          ? [node.body]
+          : statements.map((statement) =>
+              statement.type === "ExpressionStatement"
+                ? statement.expression
+                : statement,
+            );
+      if (calls[0]?.type !== "CallExpression")
+        return {
+          kind: "handler",
+          updates: [],
+          body: lower(returnValue(node.body)),
+          at,
+        };
+      const updates: Update[] = calls.map((call) => {
+        if (
+          call.type !== "CallExpression" ||
+          call.callee.type !== "Identifier" ||
+          !scope.setters.has(call.callee.name) ||
+          call.arguments.length !== 1
+        )
+          reject(call, "Call only a state setter with one value or updater.");
+        const setter = call.callee.name;
+        const argument = call.arguments[0]!;
+        if (argument.type !== "ArrowFunctionExpression")
+          return { setter, value: lower(argument), at: position(call) };
+        const parameter = argument.params[0];
+        if (
+          argument.async ||
+          argument.params.length !== 1 ||
+          parameter?.type !== "Identifier" ||
+          parameter.name === scope.propsName
+        )
+          reject(argument, "Give the updater one unambiguous state parameter.");
+        const bindings = new Set(scope.bindings);
+        bindings.add(parameter.name);
+        return {
+          setter,
+          parameter: parameter.name,
+          value: expression(
+            returnValue(argument.body),
+            { ...scope, bindings },
+            names,
+            depth + 1,
+          ),
+          at: position(call),
+        };
+      });
+      return {
+        kind: "handler",
+        updates,
+        body: { kind: "value", value: null, at },
+        at,
+      };
     }
     case "JSXElement": {
       const opening = node.openingElement;
@@ -261,7 +330,8 @@ function component(
   if (fn.async || fn.generator || fn.params.length > 1)
     reject(fn, "Use a synchronous component with at most one props parameter.");
   const parameters = new Map<string, string>();
-  const scope: Scope = { bindings: new Set() };
+  const setters = new Map<string, string>();
+  const scope: Scope = { bindings: new Set(), setters };
   const parameter = fn.params[0];
   if (parameter?.type === "Identifier") scope.propsName = parameter.name;
   else if (parameter?.type === "ObjectPattern") {
@@ -289,6 +359,31 @@ function component(
       )
         reject(statement, "Use const declarations before the return.");
       for (const declaration of statement.declarations) {
+        if (declaration.id.type === "ArrayPattern") {
+          const [state, setter] = declaration.id.elements;
+          const init = declaration.init;
+          if (
+            declaration.id.elements.length !== 2 ||
+            state?.type !== "Identifier" ||
+            setter?.type !== "Identifier" ||
+            init?.type !== "CallExpression" ||
+            init.callee.type !== "Identifier" ||
+            init.callee.name !== "useState" ||
+            init.arguments.length !== 1 ||
+            scope.bindings.has("useState") ||
+            scope.propsName === "useState" ||
+            setters.has("useState") ||
+            setter.name === "useState"
+          )
+            reject(
+              declaration,
+              "Declare a state value and setter with useState(initialValue).",
+            );
+          locals.set(state.name, expression(init.arguments[0]!, scope, names));
+          scope.bindings.add(state.name);
+          setters.set(setter.name, state.name);
+          continue;
+        }
         if (declaration.id.type !== "Identifier" || !declaration.init)
           reject(declaration, "Initialize a named constant.");
         locals.set(
@@ -303,7 +398,12 @@ function component(
       reject(last ?? body, "End the component with a return value.");
     output = last.argument;
   }
-  return { parameters, locals, output: expression(output, scope, names) };
+  return {
+    parameters,
+    locals,
+    setters,
+    output: expression(output, scope, names),
+  };
 }
 
 export function compile(source: string) {

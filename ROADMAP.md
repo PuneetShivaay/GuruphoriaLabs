@@ -2,7 +2,28 @@
 
 ## React Lab roadmap
 
-Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. M16 is ready for PR review on `feat/m16-controlled-jsx`. M17–29 are pending. See [M16 verification](evidence/EVIDENCE-PACK.md#milestone-16). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
+Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. [M16 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) at `da6b65e`. M17 passed founder review and is pending merge on `feat/m17-react-rendering-state`. M18–29 are pending. See [M17 verification](evidence/EVIDENCE-PACK.md#milestone-17). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
+
+## Visual learning framework
+
+The founder approved the JavaScript Event Loop and React batching mockups as the shared direction on 30 December 2026 IST. The prototypes use scripted data and illustrative progress. Keep them private. Build the product with real engine traces and the existing [brand](BRAND.md).
+
+| Order | Scope | Review criteria |
+|---|---|---|
+| Before M18 | Extend the M15 shared workspace | On desktop, show curriculum and progress, a central visualization, and a step guide with highlighted code. On mobile, prioritize the diagram and controls with accessible code and guidance. Keep the shared layer independent of execution rules. |
+| Before M18 | Pilot JavaScript Event Loop | Compare timer-only and Promise examples. Trace the stack, browser timer, task and microtask queues, and console. Verify Start → End → Promise → Timer and the timer-only variant. Preserve routes, saved progress and teacher isolation. |
+| M18 | React lesson 5 | Reuse the same controls for snapshots, ordered updates, rendering and commit. Compare three replacement requests with three functional increments from zero. Learners should be able to explain why the results are 1 and 3. |
+| After M18 | Extend coverage | Migrate remaining JavaScript lessons incrementally, then continue M19–29. Review each rollout locally and verify accessibility, performance and existing learning flows before release. |
+
+### Shared acceptance criteria
+
+- One timeline drives the diagram, code highlight, explanation and output. Support play, pause, speed, previous, next, seeking, restart and replay. Rewind must reproduce earlier states without re-running arbitrary input.
+- Animate movement, insertion, removal and value changes without flashing or resetting the workspace. Provide fullscreen, keyboard controls, reduced motion and text equivalents. Default to light and retain dark mode.
+- Learn explains each step. Predict conceals results across panels until the learner answers. Experiment changes one supported input at a time. Keep English and Hinglish guidance synchronized.
+- Run in the browser without a new backend or cloud storage. Keep progress and preferences local to the browser profile. Clearing site data can remove them. Keep teacher sessions separate.
+- Reuse navigation, playback and mode controls across labs. Each lab supplies its own trace interpretation and diagrams. Validate desktop and mobile behavior before expanding. Reassess effort after the pilot. The M18 estimate excludes this preliminary work.
+
+## Release sequence
 
 Target v1.1.0 as a backward-compatible addition to v1.0.0. Reserve v1.0.x for maintenance, v1.2.0 for a later major capability and v2.0.0 for major platform evolution. Checkpoint labels below are proposed v1.1.0 suffixes. Permanent tags require a significant verified release and authorization.
 
@@ -32,6 +53,8 @@ Require all ten lessons, both navigation paths, three learning modes, interactiv
 Schedule advanced teacher libraries, persistent playlists, private teaching notes, synchronized comparisons, contextual bookmarks, advanced conflict resolution, portable teacher libraries and advanced compression for v1.1.x. Retain basic conflict protection and portable examples in v1.1.0. Lab-specific backup is secondary. Revisit full offline installation, accounts, sync, classroom administration and further labs separately.
 
 ### Effort and review policy
+
+M17 reassessment — Keep M18 as a single batching lesson. Verified scalar counters reduce uncertainty around update semantics. Budget roughly 8–14 focused hours for M18 integration, bilingual explanations, interactive controls and testing, within the original phase estimate. Validate this estimate after the first classroom walkthrough. Broader state shapes, effects and UI integration remain open risks.
 
 Estimate 82–138 focused engineering hours across the six phases (8–14, 24–40, 20–32, 14–24, 12–20 and 4–8 respectively). Exclude review waits and unexpected scope changes. Reassess after M17 and M18 before projecting release timing.
 
