@@ -1,12 +1,14 @@
+import { advancedLessons } from "./advancedLessons";
 import { expect, test } from "vitest";
 import { interpret } from "../engine/interpret";
 import { foundations } from "./foundations";
 import { inspectFrame, screenText } from "./frames";
-for (const lesson of foundations) {
+for (const lesson of [...foundations, ...advancedLessons]) {
   test(lesson.title + " predictions match all three runs", () => {
     for (const example of lesson.examples) {
       const result = interpret({
         source: example.source,
+        cart: lesson.model === "cart",
         clicks: Array<number>(lesson.clicks).fill(0),
       });
       if (!result.ok) throw Error(result.error.message);

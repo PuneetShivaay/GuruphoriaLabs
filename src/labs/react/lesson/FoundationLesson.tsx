@@ -1,3 +1,4 @@
+import { TemperatureInputs } from "./TemperatureInputs";
 import { useCallback, useRef, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Layers, Play, Undo2 } from "lucide-react";
@@ -11,7 +12,8 @@ import { usePlayback } from "../../../features/playback/usePlayback";
 import { runExample } from "../engine/client";
 import type { Result } from "../engine/model";
 import { LessonShell, LessonEditor, type Progress } from "./LessonShell";
-import { outline, type Foundation } from "./foundations";
+import type { Foundation } from "./examples";
+import { outline } from "./foundations";
 import { inspectFrame, screenText } from "./frames";
 import { RenderDiagram } from "./RenderDiagram";
 
@@ -97,13 +99,17 @@ function Session({
     if (!job) return;
     const controller = new AbortController();
     void runExample(
-      { source: job.source, clicks: Array<number>(lesson.clicks).fill(0) },
+      {
+        cart: lesson.model === "cart",
+        source: job.source,
+        clicks: Array<number>(lesson.clicks).fill(0),
+      },
       controller.signal,
     ).then((response) => {
       if (!controller.signal.aborted) setResult(response);
     });
     return () => controller.abort();
-  }, [job, lesson.clicks]);
+  }, [job, lesson.clicks, lesson.model]);
   const busy = !!job && !result;
   const error = result && !result.ok ? result.error : undefined;
   const trace = result?.ok ? result.trace : [];
@@ -231,6 +237,31 @@ function Session({
                 }
               />
             )}
+
+            {frame && !masked && lesson.model === "cart" && (
+              <p className="trace-detail">
+                {en
+                  ? "A = original reference · B = new reference. Edit quantities only (1–99)."
+                  : "A = purana reference · B = naya reference. Sirf quantity badlo (1–99)."}
+              </p>
+            )}
+            {frame && !masked && lesson.model === "renders" && (
+              <p className="trace-detail">
+                Score · {frame.renders} {en ? "renders" : "baar render"} ·{" "}
+                {frame.skips} {en ? "memo skips" : "baar skip"}
+              </p>
+            )}
+            {frame &&
+              !masked &&
+              last &&
+              lesson.model === "temperature" &&
+              /^C -?\d+(?:\.\d+)? F /.test(display) && (
+                <TemperatureInputs
+                  key={display}
+                  initial={Number(display.split(" ")[1])}
+                  language={language}
+                />
+              )}
           </section>
         }
         controls={!masked && <Controls language={language} player={player} />}

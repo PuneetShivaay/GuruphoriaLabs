@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 21
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M20, committed locally as `f9ca074`, and requested larger PRs.
+
+**Understand and plan.** Extend the learning path through lesson 8. Use the existing worker and branded workspace. Keep general executable JavaScript outside the simulator.
+
+**Build.** Added a mixed queue to batching, a [bounded shopping cart](../src/labs/react/engine/cart.ts), child render and memo counts and a [linked temperature exercise](../src/labs/react/lesson/TemperatureInputs.tsx). The [lessons](../src/labs/react/lesson/advancedLessons.ts) include three examples each, teacher prompts and interview answers. Cart experiments accept quantity changes only. Temperature inputs demonstrate synchronized state separately from the recorded playback.
+
+**Test and review.** Local pnpm check passed with 215 tests in 19 files. The first React Chrome run passed 16/18. The worker client omitted the cart flag, disabling the cart timeline on both devices. After forwarding the option, all 18 React preview and worker cases passed on desktop and emulated mobile with one worker. [Browser coverage](../tests/react-previews.spec.ts) includes Mixed, mutation repair, memo reuse and bidirectional temperature edits. No full cross-lab browser run or physical device test for M21.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), roadmap, README, [engine limits](../docs/react-jsx-engine.md#m21-state-and-communication) and architecture. Existing suites discover the additional cases. React stays development-only. No push, PR or release.
+
 ## Milestone 20
 
 30 December 2026 IST · Local review on `feat/m20-react-foundations` from [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22) merge `70c5194`.

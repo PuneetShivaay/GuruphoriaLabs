@@ -25,10 +25,14 @@ export function inspectFrame(
   const commit = reverse.find((item) => item.phase === "commit");
   const render = reverse.find((item) => item.phase === "render");
   const component =
-    render?.snapshot.component.split("/").filter(Boolean).join(" → ") ?? "App";
+    event.phase === "memo"
+      ? event.component.split("/").filter(Boolean).join(" → ")
+      : (render?.snapshot.component.split("/").filter(Boolean).join(" → ") ??
+        "App");
   const state = render ? values(render.snapshot.state) : "";
   const local = render ? values(render.locals) : "";
-  const props = render ? values(render.props) : "";
+  const props =
+    event.phase === "memo" ? "memo" : render ? values(render.props) : "";
   const lastCommit = commit ? seen.indexOf(commit) : -1;
   const updates = seen
     .slice(lastCommit + 1)
@@ -45,18 +49,28 @@ export function inspectFrame(
     );
   let explanation: string;
   switch (event.phase) {
+    case "memo":
+      explanation = en
+        ? "The props are unchanged. React.memo reuses the previous child output."
+        : "Props wahi hain. React.memo pichhla child output reuse karta hai.";
+      break;
     case "render":
-      explanation = props
-        ? en
-          ? "The child reads its inputs from its parent."
-          : "Child apne parent se inputs padhta hai."
-        : state
+      explanation =
+        props && seen.some((item) => item.phase === "event")
           ? en
-            ? "React supplies the saved state. Local variables are created again on every render."
-            : "React saved state deta hai. Local variables har render mein dobara bante hain."
-          : en
-            ? "React calls the component to calculate its JSX. The screen stays as it was."
-            : "React JSX ke liye component ko call karta hai. Screen abhi wahi hai.";
+            ? "The parent rendered again. A regular child renders with it. A memoized child can skip equal props."
+            : "Parent phir render hua. Memo wala child same props par skip kar sakta hai."
+          : props
+            ? en
+              ? "The child reads its inputs from its parent."
+              : "Child apne parent se inputs padhta hai."
+            : state
+              ? en
+                ? "React supplies the saved state. Local variables are created again on every render."
+                : "React saved state deta hai. Local variables har render mein dobara bante hain."
+              : en
+                ? "React calls the component to calculate its JSX. The screen stays as it was."
+                : "React JSX ke liye component ko call karta hai. Screen abhi wahi hai.";
       break;
     case "commit":
       explanation = en
@@ -81,6 +95,12 @@ export function inspectFrame(
         : "React agli state nikalta hai. Screen commit tak rukti hai.";
       break;
     case "unchanged":
+      if (render?.snapshot.state.cart === "A") {
+        explanation = en
+          ? "The object was mutated, but the cart reference is still A. The committed quantity stays stale."
+          : "Object badla par cart reference A hi hai. Screen par purani quantity hai.";
+        break;
+      }
       explanation = en
         ? "The values are unchanged. No new commit is needed."
         : "Values wahi hain. Naya commit zaroori nahi hai.";
@@ -92,6 +112,11 @@ export function inspectFrame(
   }
   return {
     event,
+    renders: seen.filter(
+      (item) =>
+        item.phase === "render" && item.snapshot.component.endsWith("/Score"),
+    ).length,
+    skips: seen.filter((item) => item.phase === "memo").length,
     component,
     state,
     local,

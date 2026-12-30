@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "../../../features/learning/workbench.css";
 import { useState, useCallback, useEffect } from "react";
 import { Layers, Play, Undo2 } from "lucide-react";
@@ -234,17 +235,23 @@ function LessonSession({
                 {heading}
               </strong>
               <div className="batch-segment">
-                {(["replacement", "functional"] as const).map((name) => (
-                  <button
-                    key={name}
-                    aria-pressed={strategy === name}
-                    onClick={() => {
-                      if (name !== strategy) switchSession(mode, name);
-                    }}
-                  >
-                    {name === "functional" ? "Functional" : "Replacement"}
-                  </button>
-                ))}
+                {(["replacement", "functional", "mixed"] as const).map(
+                  (name) => (
+                    <button
+                      key={name}
+                      aria-pressed={strategy === name}
+                      onClick={() => {
+                        if (name !== strategy) switchSession(mode, name);
+                      }}
+                    >
+                      {name === "mixed"
+                        ? "Mixed"
+                        : name === "functional"
+                          ? "Functional"
+                          : "Replacement"}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
             {experiment && (
@@ -330,13 +337,17 @@ function LessonSession({
                   {final.display}
                 </strong>
                 <p>
-                  {strategy === "replacement"
+                  {strategy === "mixed"
                     ? en
-                      ? "All three calls read 0 and request 1."
-                      : "Teeno calls 0 padhkar 1 maangti hain."
-                    : en
-                      ? "Each updater adds 1 to the last result."
-                      : "Har updater pichhle result mein 1 jodta hai."}
+                      ? "The middle replacement uses the original zero. The last updater adds one to the pending one."
+                      : "Beech ka replacement zero padhta hai. Aakhri updater ek aur jodta hai."
+                    : strategy === "replacement"
+                      ? en
+                        ? "All three calls read 0 and request 1."
+                        : "Teeno calls 0 padhkar 1 maangti hain."
+                      : en
+                        ? "Each updater adds 1 to the last result."
+                        : "Har updater pichhle result mein 1 jodta hai."}
                 </p>
                 <button
                   onClick={() => {
@@ -428,6 +439,40 @@ function LessonSession({
           </section>
         }
       />
+
+      {!masked && (
+        <div className="surface lesson-prompts">
+          <p>
+            {strategy === "replacement"
+              ? en
+                ? "Guided · Trace three requests from the same snapshot."
+                : "Guide · Ek snapshot se teen requests dekho."
+              : strategy === "functional"
+                ? en
+                  ? "Practice · Follow the pending value through each updater."
+                  : "Practice · Har updater ki pending value dekho."
+                : en
+                  ? "Mistake · The middle call replaces pending work. Switch to Functional to fix it."
+                  : "Galti · Beech ka call pending kaam replace karta hai. Functional se theek karo."}
+          </p>
+          <details>
+            <summary>{en ? "Teacher prompt" : "Teacher ka sawaal"}</summary>
+            {en
+              ? "Pause before commit. Why does the button still show the previous count?"
+              : "Commit se pehle roko. Button par purana count kyun hai?"}
+          </details>
+          <details>
+            <summary>
+              {en
+                ? "Interview · When should you pass an updater?"
+                : "Interview · Updater kab bhejna chahiye?"}
+            </summary>
+            {en
+              ? "Use an updater when the next value depends on pending state. React processes the queue in order."
+              : "Jab agli value pending state par ho tab updater bhejo. React queue ko kram mein padhta hai."}
+          </details>
+        </div>
+      )}
       <div className="batch-note">
         <span>
           {en
@@ -438,13 +483,14 @@ function LessonSession({
           onClick={() =>
             switchSession(
               mode,
-              strategy === "replacement" ? "functional" : "replacement",
+              strategy !== "functional" ? "functional" : "replacement",
             )
           }
         >
           {en ? "Compare with " : "Tulna karo · "}
-          {strategy === "replacement" ? "Functional" : "Replacement"} →
+          {strategy !== "functional" ? "Functional" : "Replacement"} →
         </button>
+        <Link to={outline[5]!.url!}>Objects and arrays &rarr;</Link>
       </div>
     </>
   );

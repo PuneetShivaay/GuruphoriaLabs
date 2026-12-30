@@ -1,16 +1,24 @@
 # GuruphoriaLabs development handoff
 
-Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before continuing.
+Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before continuing.
 
 ## Where we stopped
 
-**M20 · React lessons 1–4 · Local review.** Branch `feat/m20-react-foundations` starts at [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22) merge `70c5194`. Latest verified release v1.0.0. No commit, PR, tag or deployment for M20. Wait for founder approval before publication or M21.
+**M21 · React lessons 5–8 · Local review.** M20 was approved and committed locally as `f9ca074` after [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Continue on `feat/m20-react-foundations`. The founder wants larger batches. No individual milestone PRs. M21 is uncommitted. Wait for review before proceeding.
+
+1. Start `pnpm dev` and open [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching). Predict Replacement, Functional and Mixed. The results are 1, 3 and 2.
+2. In [Objects and arrays](http://127.0.0.1:5173/preview/react/state-updates/cart), compare the first item reference after replacement and append. In Mistake the screen stays stale. Edit quantities from 1 to 99 in Experiment.
+3. In [Parent and child renders](http://127.0.0.1:5173/preview/react/rendering/children), compare Practice and Mistake. Both show score 8, but only the latter skips Score on the second render.
+4. Finish [Lifting state](http://127.0.0.1:5173/preview/react/rendering/temperature). Type 212 in Fahrenheit and check Celsius shows 100. Compare Mistake with the corrected example. The linked fields are a separate exercise seeded by the final Celsius value.
+5. Eight milestones remain after M21. [M21 evidence](evidence/EVIDENCE-PACK.md#milestone-21) · [Model limits](docs/react-jsx-engine.md#m21-state-and-communication).
+
+## M20 review reference
 
 1. Run `pnpm dev` and start with [JSX and rendering](http://127.0.0.1:5173/preview/react/fundamentals/jsx). Step through App and Welcome. The greeting appears at commit. Try Mistake and compare the corrected braces.
 2. Open [Props](http://127.0.0.1:5173/preview/react/fundamentals/props). Predict the missing score in Mistake. Retry, then compare the guided Student card.
 3. Open [Variables and state](http://127.0.0.1:5173/preview/react/state-and-events/variables). Step to the first commit, click the counter twice, then rewind one frame from the end. Local stays zero. The screen should still show one before the second commit.
 4. Open [Events and snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots). Practice starts at four. Change the increment to three in Experiment and run to the end. Expect Likes 7 / Before 4. Continue to [batching](http://127.0.0.1:5173/preview/react/state-updates/batching).
-5. Guided Learn completion lasts until reload or leaving the preview. Switching lessons discards editor drafts. React stays Coming Soon in production. Nine milestones remain after M20. See [verification](evidence/EVIDENCE-PACK.md#milestone-20) and [engine notes](docs/react-jsx-engine.md#m20-foundation-lessons).
+5. Guided Learn completion lasts until reload or leaving the preview. Switching lessons discards editor drafts. React stays Coming Soon in production. See [verification](evidence/EVIDENCE-PACK.md#milestone-20) and [engine notes](docs/react-jsx-engine.md#m20-foundation-lessons).
 
 ## Verified v1.0.0 baseline
 

@@ -1,3 +1,4 @@
+import { simulateCart } from "./cart";
 import { compile, LessonError, type Update, type Expression } from "./compile";
 import { effectRuntime } from "./effects";
 import {
@@ -407,7 +408,7 @@ export function interpret(request: Request): Result {
   const invalid = checkRequest(request);
   if (invalid) return invalid;
   try {
-    return execute(request);
+    return request.cart ? simulateCart(request) : execute(request);
   } catch (error) {
     if (error instanceof LessonError)
       return failure(error.kind, error.message, error.at);

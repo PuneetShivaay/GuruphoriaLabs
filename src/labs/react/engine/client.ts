@@ -45,6 +45,7 @@ export function runExample(
       );
       worker.postMessage({
         source: request.source,
+        cart: request.cart,
         click: request.click,
         clicks: request.clicks,
         strictEffects: request.strictEffects,

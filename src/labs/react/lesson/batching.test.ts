@@ -73,3 +73,12 @@ test("invalid counter templates cannot supply arbitrary preview trees", () => {
     expect(counterResult(interpret({ source, click: 0 })).ok).toBe(false);
   }
 });
+test("a middle replacement overwrites pending work", () => {
+  const trace = lesson(counterSource("mixed"));
+  expect(
+    trace
+      .filter((event) => event.phase === "apply")
+      .map((event) => event.after),
+  ).toEqual([1, 1, 2]);
+  expect(readFrame(trace, trace.length - 1).display).toBe("2");
+});

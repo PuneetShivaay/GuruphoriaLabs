@@ -80,3 +80,11 @@ The root must resolve to one supported element. The tag and attribute allowlists
 Run `pnpm dev` and visit `/preview/react/fundamentals/jsx`. Use the learning path or the [review checklist](../HANDOFF.md#where-we-stopped) to follow the four examples. Lessons 1–4 each have Guided, Practice and Mistake variants. Predict hides the trace until a choice. Experiment reruns edited JSX through the restricted worker with the lesson’s fixed interaction sequence (zero, zero, two or one clicks on button index zero). Keep that button in edited counter examples. The diagram summarizes text and scalar inputs, without mounting learner markup.
 
 [Lesson data](../src/labs/react/lesson/foundations.ts) defines the sources, distractors and teaching prompts. [Frame projection](../src/labs/react/lesson/frames.ts) reads only events up to the selected step. Render captures scalar values, queue and apply show pending work, and commit supplies visible text. The model illustrates the approved examples, without arbitrary layout or React scheduling. Progress is temporary. All five preview routes share the learning path. The M19 effects inspector remains separate.
+
+## M21 state and communication
+
+The [review path](../HANDOFF.md#where-we-stopped) links lessons 5–8. Mixed batching replaces the second queued update with a value calculated from the original snapshot. In the default three-call example, pending state goes from zero to one, stays at one and ends at two.
+
+The [cart model](../src/labs/react/engine/cart.ts) accepts exact replacement, append and mutation templates with two integer quantities from 1 through 99 and at most one click. It compares array and item identity inside the worker and reports A for original and B for new references. The mutation intentionally leaves the last committed text stale. No generic mutation, spread or arbitrary array support was added.
+
+The [remaining examples](../src/labs/react/lesson/advancedLessons.ts) use the existing interpreter. The Score counts describe the trace through the selected step. The temperature example passes a callback to Celsius and derives Fahrenheit in App. After playback, the linked number inputs demonstrate the corrected relationship separately. They use one editable reading, round the converted value to three decimal places and never change the trace or learner history.

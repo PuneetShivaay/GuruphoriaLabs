@@ -263,3 +263,47 @@ test("counter and like button replay and preserve edited practice code", async (
     ),
   ).toBe(true);
 });
+
+test("mixed batching, cart identity, memo and shared temperature", async ({
+  page,
+}) => {
+  await openLesson(page);
+  const slider = page.getByRole("slider");
+  async function finish() {
+    await expect(slider).toBeEnabled();
+    await slider.press("End");
+  }
+  await button(page, "Mixed").click();
+  await finish();
+  await expect(button(page, "Click counter")).toHaveText("2");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Objects and arrays");
+  await button(page, "Mistake").click();
+  await finish();
+  await expect(page.locator(".guide")).toContainText("cart reference");
+  await button(page, "See corrected code").click();
+  await finish();
+  await expect(page.locator(".render-flow")).toContainText("cart = B");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Parent and child renders");
+  await button(page, "Mistake").click();
+  await finish();
+  await expect(page.locator(".trace-detail")).toContainText("1 memo skips");
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Lifting state");
+  await finish();
+  const fahrenheit = page.getByLabel("Fahrenheit", { exact: true });
+  const celsius = page.getByLabel("Celsius", { exact: true });
+  await expect(fahrenheit).toHaveValue("50");
+  await fahrenheit.fill("212");
+  await expect(celsius).toHaveValue("100");
+  await celsius.fill("-40");
+  await expect(fahrenheit).toHaveValue("-40");
+  await button(page, "Predict").click();
+  await expect(fahrenheit).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

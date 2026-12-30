@@ -1,37 +1,6 @@
-import type { Language } from "../../../content";
+import { pair, example, type Foundation } from "./examples";
 import { previewPath } from "./batching";
-type Copy = Record<Language, string>;
-function pair(en: string, hi: string): Copy {
-  return { en, "hi-Latn": hi };
-}
-export type Example = {
-  source: string;
-  expected: string;
-  choices: string[];
-  why: Copy;
-};
-function example(
-  source: string,
-  expected: string,
-  choices: string[],
-  why: Copy,
-): Example {
-  return { source, expected, choices, why };
-}
-export type Foundation = {
-  id: string;
-  title: string;
-  group: string;
-  url: string;
-  minutes: number;
-  goal: Copy;
-  teacher: Copy;
-  interview: Copy;
-  answer: Copy;
-  fix: Copy;
-  examples: [Example, Example, Example];
-  clicks: number;
-};
+import { advancedLessons } from "./advancedLessons";
 const welcome = (name: string, greeting: string) => `function Welcome() {
   const name = "${name}";
   return <h2>${greeting}</h2>;
@@ -334,13 +303,7 @@ export const outline: {
     group: "State updates",
     url: previewPath,
   },
-  { id: "6", title: "Objects and arrays", group: "State updates" },
-  {
-    id: "7",
-    title: "Parent and child renders",
-    group: "Rendering and communication",
-  },
-  { id: "8", title: "Lifting state", group: "Rendering and communication" },
+  ...advancedLessons,
   { id: "9", title: "Dependencies", group: "Effects" },
   { id: "10", title: "Cleanup", group: "Effects" },
 ];
