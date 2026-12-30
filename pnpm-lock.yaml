@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@babel/parser':
+        specifier: 7.29.21
+        version: 7.29.21
+      '@babel/types':
+        specifier: 7.29.20
+        version: 7.29.20
       '@codemirror/commands':
         specifier: ^6.11.2
         version: 6.11.2
