@@ -29,6 +29,7 @@ export function usePlayback(
     setPlaying(true);
   }
   return {
+    length,
     index,
     speed,
     setSpeed,

@@ -1,28 +1,18 @@
 import { ArrowLeft, ArrowRight, RotateCcw, Pause, Play } from "lucide-react";
 import type { usePlayback } from "./usePlayback";
 
-type Labels = Record<
-  | "pause"
-  | "play"
-  | "previous"
-  | "next"
-  | "replay"
-  | "timeline"
-  | "step"
-  | "speed"
-  | "reset",
-  string
->;
+import type { Language } from "../../content";
+import { learningLabels } from "../learning/labels";
+import { playbackSpeeds } from "../learning/options";
 export function Controls({
   player,
-  length,
-  t,
+  language,
 }: {
   player: ReturnType<typeof usePlayback>;
-  length: number;
-  t: Labels;
+  language: Language;
 }) {
-  const { index, running, seek, speed, setSpeed, play, pause } = player;
+  const t = learningLabels[language];
+  const { length, index, running, seek, speed, setSpeed, play, pause } = player;
   const last = length - 1;
   const available = length > 0;
   const finished = index === last;
@@ -69,6 +59,7 @@ export function Controls({
         <input
           type="range"
           aria-label={t.timeline}
+          aria-valuetext={`${t.step} ${available ? index + 1 : 0} / ${length}`}
           min={0}
           max={Math.max(0, last)}
           disabled={!available}
@@ -83,7 +74,7 @@ export function Controls({
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
         >
-          {[0.25, 0.5, 1, 1.5, 2].map((value) => (
+          {playbackSpeeds.map((value) => (
             <option value={value} key={value}>
               {value}×
             </option>

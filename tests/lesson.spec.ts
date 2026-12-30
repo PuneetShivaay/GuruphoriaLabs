@@ -150,3 +150,17 @@ test("practice, language and theme changes keep playback consistent", async ({
     ),
   ).toBe(true);
 });
+
+test("keyboard playback announces the step and mode switches reset the timeline", async ({
+  page,
+}) => {
+  const modes = page.getByRole("group", { name: "Learning mode" });
+  const timeline = page.getByRole("slider", { name: "Timeline" });
+  await timeline.press("ArrowRight");
+  await expect(timeline).toHaveAttribute("aria-valuetext", "Step 2 / 10");
+  await modes.getByRole("button", { name: "Experiment" }).click();
+  await expect(timeline).toHaveAttribute("aria-valuetext", "Step 1 / 10");
+  await expect(
+    modes.getByRole("button", { name: "Experiment" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});

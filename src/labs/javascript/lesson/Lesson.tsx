@@ -1,4 +1,20 @@
 import {
+  Classroom,
+  type ClassSession,
+} from "../../../features/teacher/Classroom";
+import {
+  ModeSelector,
+  ExampleSelector,
+  LessonSelector,
+  LessonTrail,
+} from "../../../features/learning/LessonNavigation";
+import { Guidance } from "../../../features/learning/Guidance";
+import {
+  exampleIndex,
+  type LearningMode,
+} from "../../../features/learning/options";
+import { javascriptLab } from "../../registry";
+import {
   storeDraft,
   useGuest,
   complete,
@@ -7,7 +23,6 @@ import {
   compatible,
   engineVersion,
   lessonVersion,
-  type Draft,
 } from "../../../features/history/model";
 import { Sharing } from "./Sharing";
 import { readShare } from "./shareLink";
@@ -22,16 +37,14 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   Clock3,
   Layers,
   Maximize2,
   Minimize2,
-  Lightbulb,
   Play,
   SquareTerminal,
   Undo2,
@@ -61,7 +74,7 @@ type Props = {
   title: string;
   completed: boolean;
   content: LessonContent;
-  topic: { key: string; slug: string; name: string };
+  topic: (typeof published)[number];
 };
 function StatePanels({
   step,
@@ -147,40 +160,9 @@ function StatePanels({
   );
 }
 
-type ClassSession = {
-  choice: number;
-  url: string;
-  scale: number;
-  setScale: (value: number) => void;
-  setLanguage: (value: Language) => void;
-  select: (slug: string) => void;
-  exit: () => void;
-};
 export default function Lesson(props: Props) {
   const location = useLocation();
-  const navigate = useNavigate();
-  const params = new URLSearchParams(location.search);
-  const direct = params.has("teach");
-  const [teaching, setTeaching] = useState(direct);
-  const [slug, setSlug] = useState(props.topic.key);
-  const [language, setLanguage] = useState<Language>(
-    direct && params.get("lang") === "hi-Latn"
-      ? "hi-Latn"
-      : direct && params.get("lang") === "en"
-        ? "en"
-        : props.language,
-  );
-  const [scale, setScale] = useState(100);
-  const lesson = published.find((topic) => topic.key === slug)!;
-  const choice =
-    slug === props.topic.key
-      ? Math.max(
-          0,
-          lesson.content.examples.findIndex(
-            (item) => item.id === params.get("teach"),
-          ),
-        )
-      : 0;
+  const direct = new URLSearchParams(location.search).has("teach");
   if (location.hash.startsWith("#share")) {
     const shared = direct ? undefined : readShare(location.hash, props.content);
     const en = props.language === "en";
@@ -204,49 +186,26 @@ export default function Lesson(props: Props) {
       </Predictions>
     );
   }
-  function exit() {
-    setTeaching(false);
-    if (direct) void navigate(location.pathname, { replace: true });
-  }
   return (
-    <>
-      {(!direct || !teaching) && (
-        <div hidden={teaching}>
-          <Workspace
-            {...props}
-            inactive={teaching}
-            enter={() => {
-              setLanguage(props.language);
-              setSlug(props.topic.key);
-              setTeaching(true);
-            }}
-          />
-        </div>
+    <Classroom
+      initial={props.topic}
+      lessons={published}
+      language={props.language}
+      learner={(inactive, enter) => (
+        <Workspace {...props} inactive={inactive} enter={enter} />
       )}
-      {teaching && (
-        <Predictions>
-          <div className="teacher-stage" lang={language}>
-            <Workspace
-              key={slug}
-              topic={lesson}
-              content={lesson.content}
-              language={language}
-              title={lesson.title[language]}
-              completed={false}
-              classroom={{
-                choice,
-                url: lesson.url,
-                scale,
-                setScale,
-                setLanguage,
-                select: setSlug,
-                exit,
-              }}
-            />
-          </div>
-        </Predictions>
+      teacher={(lesson, language, classroom) => (
+        <Workspace
+          key={lesson.key}
+          topic={lesson}
+          content={lesson.content}
+          language={language}
+          title={lesson.title[language]}
+          completed={false}
+          classroom={classroom}
+        />
       )}
-    </>
+    />
   );
 }
 function Workspace({
@@ -275,10 +234,7 @@ function Workspace({
     () =>
       classroom?.choice ??
       shared?.choice ??
-      Math.max(
-        0,
-        content.examples.findIndex((e) => e.id === resumed?.example),
-      ),
+      exampleIndex(content.examples, resumed?.example),
   );
   const example = content.examples[choice]!;
   const [stale, setStale] = useState(!!resumed && !compatible(resumed));
@@ -286,7 +242,7 @@ function Workspace({
     code: shared?.source ?? resumed?.source ?? example.source,
     manual: stale,
   });
-  const [mode, setMode] = useState<Draft["mode"]>(
+  const [mode, setMode] = useState<LearningMode>(
     seed.code !== example.source || stale
       ? "Experiment"
       : (resumed?.mode ?? "Learn"),
@@ -496,11 +452,11 @@ function Workspace({
       <div className="lesson-top">
         <div>
           {!classroom && (
-            <div className="trail">
-              <Link to={lab}>JavaScript Lab</Link>
-              <ChevronRight size={14} />
-              <Link to={lab + "/" + topic.slug}>{topic.name}</Link>
-            </div>
+            <LessonTrail
+              labName={javascriptLab.name}
+              labUrl={lab}
+              topic={topic}
+            />
           )}
           <div className="heading">
             <h1>{title}</h1>
@@ -533,33 +489,21 @@ function Workspace({
             </button>
           )}
           {classroom && (
-            <select
-              aria-label={en ? "Class topic" : "Class ka topic"}
-              value={topic.key}
-              onChange={(e) => {
-                if (original || window.confirm(t.switch))
-                  classroom.select(e.target.value);
+            <LessonSelector
+              lessons={published}
+              current={topic.key}
+              language={language}
+              onSelect={(key) => {
+                if (original || window.confirm(t.switch)) classroom.select(key);
               }}
-            >
-              {published.map((item) => (
-                <option key={item.key} value={item.key}>
-                  {item.name} · {item.title[language]}
-                </option>
-              ))}
-            </select>
+            />
           )}
-          <select
-            value={choice}
-            aria-label={t.example}
-            onChange={(e) => resetCode(Number(e.target.value))}
-          >
-            {content.examples.map((item, i) => (
-              <option key={item.id} value={i}>
-                {item.required ? t.required : t.optional} ·{" "}
-                {item.name[language]}
-              </option>
-            ))}
-          </select>
+          <ExampleSelector
+            examples={content.examples}
+            choice={choice}
+            language={language}
+            onSelect={resetCode}
+          />
           {document.fullscreenEnabled && (
             <button
               aria-label={fullscreen ? t.exit : t.full}
@@ -606,25 +550,18 @@ function Workspace({
             : "Draft ka version alag hai. Code surakshit hai. Run se dobara shuru karo."}
         </p>
       )}
-      <div className="modes">
-        {(["Learn", "Predict", "Experiment"] as const).map((name) => (
-          <button
-            key={name}
-            aria-pressed={mode === name}
-            disabled={name !== "Experiment" && !original}
-            onClick={() => {
-              if (mode === name) return;
-              cover();
-              seek(0);
-              setAnswer(null);
-              setMode(name);
-              if (!result && !busy) void prepare(example.source);
-            }}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+      <ModeSelector
+        mode={mode}
+        language={language}
+        original={original}
+        onChange={(name) => {
+          cover();
+          seek(0);
+          setAnswer(null);
+          setMode(name);
+          if (!result && !busy) void prepare(example.source);
+        }}
+      />
       {mode === "Experiment" && (
         <p className="experiment-note">
           {en
@@ -677,6 +614,7 @@ function Workspace({
                 <Editor
                   key={example.id + revision}
                   initial={seed.code}
+                  label={t.editor}
                   line={error?.at.line ?? line}
                   invalid={!!error}
                   onEdit={edit}
@@ -715,44 +653,29 @@ function Workspace({
             />
           )}
           {(display.guide || error) && (
-            <div
-              className={"guide" + (error ? " invalid" : "")}
-              role={error ? "alert" : "status"}
-              aria-live="polite"
-            >
-              <Lightbulb size={22} />
-              <div>
-                {error ? (
-                  <>
-                    <strong>
-                      {t.error} · {t.line} {error.at.line}, {t.column}{" "}
-                      {error.at.column}
-                    </strong>
-                    <p>{error.message}</p>
-                  </>
-                ) : guide ? (
-                  <>
-                    <strong>
-                      {finished && guided && !isolated ? t.complete : guide[0]}
-                    </strong>
-                    <p>
-                      {step?.event.key === "start" && original
-                        ? content.goal[language]
-                        : guide[1]}{" "}
-                      {finished && !guided && !completed && !isolated
-                        ? t.finish
-                        : ""}
-                    </p>
-                  </>
-                ) : (
+            <Guidance language={language} diagnostic={error}>
+              {guide ? (
+                <>
                   <strong>
-                    {busy ? t.loading : source.trim() ? t.edit : t.noCode}
+                    {finished && guided && !isolated ? t.complete : guide[0]}
                   </strong>
-                )}
-              </div>
-            </div>
+                  <p>
+                    {step?.event.key === "start" && original
+                      ? content.goal[language]
+                      : guide[1]}{" "}
+                    {finished && !guided && !completed && !isolated
+                      ? t.finish
+                      : ""}
+                  </p>
+                </>
+              ) : (
+                <strong>
+                  {busy ? t.loading : source.trim() ? t.edit : t.noCode}
+                </strong>
+              )}
+            </Guidance>
           )}
-          <Controls player={player} length={steps.length} t={t} />
+          <Controls player={player} language={language} />
           {finished && !original && limit === Infinity && (
             <section className="comparison">
               <div>

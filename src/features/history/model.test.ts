@@ -1,3 +1,4 @@
+import { learningModes, playbackSpeeds } from "../learning/options";
 import { expect, test } from "vitest";
 import {
   backupSchema,
@@ -95,4 +96,18 @@ test("incompatible playback versions keep code but require a restart", () => {
   expect(compatible(draft)).toBe(true);
   expect(compatible({ ...draft, engine: 2 })).toBe(false);
   expect(compatible({ ...draft, version: 2 })).toBe(false);
+});
+
+test("guest backups accept every supported playback speed and mode and reject unknown options", () => {
+  function accepts(mode: string, speed: number) {
+    return backupSchema.safeParse({
+      ...file,
+      history: { ...history, drafts: [{ ...draft, mode, speed }] },
+    }).success;
+  }
+  for (const mode of learningModes) {
+    for (const speed of playbackSpeeds) expect(accepts(mode, speed)).toBe(true);
+  }
+  expect(accepts("Learn", 0)).toBe(false);
+  expect(accepts("Unrecognized", 1)).toBe(false);
 });

@@ -1,3 +1,4 @@
+import { learningModes, playbackSpeeds } from "../learning/options";
 import { z } from "zod";
 import { published } from "../catalogue/catalogue";
 import { grade } from "../prediction/scoring";
@@ -47,9 +48,11 @@ const draft = z
     lesson,
     example,
     source: z.string().max(100000),
-    mode: z.enum(["Learn", "Experiment", "Predict"]),
+    mode: z.enum(learningModes),
     step: z.int().min(0).max(999),
-    speed: z.number().refine((n) => [0.25, 0.5, 1, 1.5, 2].includes(n)),
+    speed: z
+      .number()
+      .refine((speed) => playbackSpeeds.some((value) => value === speed)),
     result: answer.nullable(),
     engine: z.int().positive(),
     version: z.int().positive(),
