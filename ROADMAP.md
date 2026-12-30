@@ -2,7 +2,7 @@
 
 ## React Lab roadmap
 
-Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. [M16 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) at `da6b65e`. [M17 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19) at `91325cc`. The shared workspace and JavaScript Event Loop pilot passed local review for [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). M18–29 are pending. See [M17 verification](evidence/EVIDENCE-PACK.md#milestone-17). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
+Section 8 approved 29 December 2026. [M14 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) at `451f06d`. [M15 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. [M16 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/18) at `da6b65e`. [M17 merged](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19) at `91325cc`. The shared workspace and JavaScript Event Loop pilot merged in [PR #20](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/20). M18 passed local review and awaits merge in [PR #21](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/21). M19–29 are pending. See [M17 verification](evidence/EVIDENCE-PACK.md#milestone-17). [Product scope](docs/react-lab.md) · [Architecture](ARCHITECTURE.md#react-lab-architecture) · [Handoff](HANDOFF.md)
 
 ## Visual learning framework
 
@@ -53,6 +53,8 @@ Require all ten lessons, both navigation paths, three learning modes, interactiv
 Schedule advanced teacher libraries, persistent playlists, private teaching notes, synchronized comparisons, contextual bookmarks, advanced conflict resolution, portable teacher libraries and advanced compression for v1.1.x. Retain basic conflict protection and portable examples in v1.1.0. Lab-specific backup is secondary. Revisit full offline installation, accounts, sync, classroom administration and further labs separately.
 
 ### Effort and review policy
+
+M18 reassessment — The [lesson 5 preview](docs/react-jsx-engine.md#m18-batching-preview) reuses the M15 workspace and M17 traces. Review whether learners can distinguish a render from a commit before expanding. Keep M19 focused on effects and cleanup. Retain the remaining phase estimates until classroom feedback is available. No classroom timing was measured.
 
 M17 reassessment — Keep M18 as a single batching lesson. Verified scalar counters reduce uncertainty around update semantics. Budget roughly 8–14 focused hours for M18 integration, bilingual explanations, interactive controls and testing, within the original phase estimate. Validate this estimate after the first classroom walkthrough. Broader state shapes, effects and UI integration remain open risks.
 

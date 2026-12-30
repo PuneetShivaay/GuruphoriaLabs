@@ -13,6 +13,9 @@ const Progress = lazy(() => import("./features/history/ProgressPage"));
 import { Catalogue, Overview } from "./features/catalogue/Discovery";
 import { journey, published } from "./features/catalogue/catalogue";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
+const BatchingPreview = import.meta.env.DEV
+  ? lazy(() => import("./labs/react/lesson/BatchingLesson"))
+  : null;
 type PageProps = {
   t: Copy;
   language: Language;
@@ -160,6 +163,16 @@ export function App() {
         <main tabIndex={-1} id="main" ref={main}>
           <div className="wrap layout">
             <Routes>
+              {BatchingPreview && (
+                <Route
+                  path="/preview/react/state-updates/batching"
+                  element={
+                    <Suspense fallback={<h1>React Lab</h1>}>
+                      <BatchingPreview language={language} />
+                    </Suspense>
+                  }
+                />
+              )}
               <Route path="/" element={<Catalogue {...discovery} home />} />
               <Route path="/labs" element={<Catalogue {...discovery} />} />
               <Route

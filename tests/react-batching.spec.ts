@@ -1,0 +1,128 @@
+import { test, expect, type Page } from "@playwright/test";
+import { createServer, type ViteDevServer } from "vite";
+import { previewPath } from "../src/labs/react/lesson/batching";
+
+// Exercise the development-only route without exposing it in a production build.
+let server: ViteDevServer;
+test.beforeAll(async () => {
+  server = await createServer({
+    logLevel: "error",
+    cacheDir: "node_modules/.vite-m18-" + test.info().project.name,
+    server: { host: "127.0.0.1", port: 0, hmr: false },
+  });
+  await server.listen();
+});
+test.afterAll(async () => {
+  await server?.close();
+});
+async function openLesson(page: Page) {
+  await page.goto(new URL(previewPath, server.resolvedUrls!.local[0]!).href);
+  await expect(page.getByRole("slider")).toHaveAttribute("max", "10", {
+    timeout: 15000,
+  });
+}
+const button = (page: Page, name: string) =>
+  page.getByRole("button", { name, exact: true });
+
+test("snapshot and queue replay independently of the committed counter", async ({
+  page,
+}) => {
+  await openLesson(page);
+  const slider = page.getByRole("slider");
+  const counter = button(page, "Click counter");
+  await expect(counter).toHaveText("0");
+  await counter.click();
+  await expect(slider).toHaveValue("2");
+  await page.locator(".transport .play").click();
+  await slider.fill("5");
+  await expect(page.locator(".update-stack li")).toHaveCount(3);
+  await expect(page.locator(".up-next")).toContainText("setCount(count + 1)");
+  await slider.fill("9");
+  await expect(counter).toHaveText("0");
+  await page.locator(".batch-tree summary").click();
+  await expect(page.locator(".batch-tree")).toContainText("count = 1");
+  await expect(page.locator(".batch-tree")).toContainText("Committed text · 0");
+  await slider.press("End");
+  await expect(counter).toHaveText("1");
+  await button(page, "Functional").click();
+  await expect(slider).toHaveValue("1");
+  await slider.press("End");
+  await expect(counter).toHaveText("3");
+  await counter.click();
+  await expect(slider).toHaveAttribute("max", "19");
+  await slider.press("End");
+  await expect(counter).toHaveText("6");
+  await slider.fill("9");
+  await expect(counter).toHaveText("0");
+  await expect(page.locator(".batch-map")).toContainText("2 → 3");
+  await page
+    .getByRole("combobox", { name: "Language" })
+    .selectOption("hi-Latn");
+  await expect(page.locator(".guide")).toContainText("Dobara render");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("prediction hides output on entry and retry, including after switching modes", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await button(page, "Predict").click();
+  await expect(button(page, "3")).toBeVisible();
+  await expect(
+    page.locator(".batch-map, .up-next, .batch-preview, .transport"),
+  ).toHaveCount(0);
+  await button(page, "3").click();
+  await expect(page.locator(".batch-feedback")).toContainText("Result: 1");
+  await button(page, "Try again").click();
+  await button(page, "Learn").click();
+  await button(page, "Predict").click();
+  await expect(button(page, "1")).toBeVisible();
+  await expect(page.locator(".batch-preview")).toHaveCount(0);
+  await button(page, "1").click();
+  await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+});
+
+test("experiment updates the real worker, keeps edits and recovers from errors", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await button(page, "Functional").click();
+  await button(page, "Experiment").click();
+  await button(page, "4").click();
+  const slider = page.getByRole("slider");
+  await expect(slider).toHaveAttribute("max", "12");
+  await slider.press("End");
+  await expect(button(page, "Click counter")).toHaveText("4");
+  const editor = page.locator(".cm-content");
+  await editor.press("Control+End");
+  await page.keyboard.insertText(" // unsaved");
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Restore code").click();
+  await expect(editor).not.toContainText("unsaved");
+  const source = await editor.innerText();
+  await editor.press("Control+a");
+  await page.keyboard.insertText(source.replaceAll("n + 1", "n + 2"));
+  await expect(slider).toBeDisabled();
+  await button(page, "Run").click();
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await expect(button(page, "Click counter")).toHaveText("8");
+  await editor.press("Control+a");
+  await page.keyboard.insertText("function App( {");
+  await button(page, "Run").click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(editor).toContainText("function App(");
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Restore code").click();
+  await expect(slider).toBeEnabled();
+  await expect(editor).toContainText("n + 1");
+});
+test("production keeps React preview unavailable", async ({ page }) => {
+  await page.goto(previewPath);
+  await expect(page.locator(".batching")).toHaveCount(0);
+  await expect(page.locator("main h1")).toBeVisible();
+});
