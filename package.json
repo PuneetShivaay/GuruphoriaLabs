@@ -20,6 +20,8 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
+    "@babel/parser": "7.29.21",
+    "@babel/types": "7.29.20",
     "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/language": "^6.13.1",

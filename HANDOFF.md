@@ -4,11 +4,11 @@ Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M15 shared learning infrastructure passed local review on `feat/m15-shared-learning-infrastructure`.** The founder authorized publication for PR review. Wait for merge approval. No M16 work is authorized. [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) merged into main at `451f06d`, including the light default and steady autosave indicator. GitHub still resolves v1.0.0 to `efb400e`. No M15 release tag is due. Local pnpm check passed with 131 tests. All 76 desktop and emulated mobile Chrome cases passed with four workers.
+**M16 JSX parsing and controlled execution passed local review.** Branch `feat/m16-controlled-jsx` is based on the verified [PR #17 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) at `9fe57d3`. GitHub v1.0.0 still resolves to `efb400e`. The founder approved publication for PR review. Wait for separate merge approval. No release tag or M17 work authorized.
 
-1. Read the [M15 evidence](evidence/EVIDENCE-PACK.md#milestone-15), [architecture](ARCHITECTURE.md#m15-shared-learning-infrastructure), [requirements](REQUIREMENTS.md), [React decisions](docs/react-lab.md) and [roadmap](ROADMAP.md#react-lab-roadmap).
-2. Review Basic Execution locally. Seek with the keyboard, switch modes, edit an example and check its diagnostic. Enter Teacher Mode, switch lesson and language, then exit to the paused original draft. Existing JavaScript behaviour and branding should remain familiar.
-3. React and AI are still announcements. Only after separate approval, M16 will address bounded JSX parsing and worker execution. Reassess effort after M17 and M18. Keep all eight lifecycle stages documented as outcomes occur.
+1. Review the [engine guide and local checks](docs/react-jsx-engine.md), [M16 evidence](evidence/EVIDENCE-PACK.md#milestone-16), [architecture](ARCHITECTURE.md), [React decisions](docs/react-lab.md) and [roadmap](ROADMAP.md#react-lab-roadmap). Local frozen install, pnpm check (162 tests) and 78 desktop and emulated mobile Chrome cases passed.
+2. React and AI remain informational. The worker runs through an isolated test harness. The public app has no new editor or route. Use runExample from the worker client for future browser integration. Keep source out of native execution and test fixtures isolated from user data.
+3. Next, once authorized, M17 covers identity, state snapshots, queues, batching, render and commit traces, replay and trusted React comparisons. Reassess effort after M17 and M18. The first complete interactive lesson is planned for M18.
 
 ## Verified v1.0.0 baseline
 

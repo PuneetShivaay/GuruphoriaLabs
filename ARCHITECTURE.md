@@ -2,7 +2,7 @@
 
 ## React Lab architecture
 
-Section 7 · All 24 decisions approved for v1.1.0, M14 merged and M15 ready for PR review. Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
+Section 7 · All 24 decisions approved for v1.1.0, M14 and M15 merged. [M16 controlled JSX execution](docs/react-jsx-engine.md) is ready for PR review. Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
 
 | Decision | Engineering constraint |
 |---|---|

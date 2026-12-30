@@ -1,5 +1,19 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 16
+
+30 December 2026 IST · [PR #17](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/17) merged at `9fe57d3`. Review branch `feat/m16-controlled-jsx`.
+
+**Understand and Plan.** Learners need editable JSX with useful rejection locations. Keep arbitrary source out of native execution and avoid loading React simulation resources for JavaScript learners. Chose Babel JSX parsing with typed nodes over extending the JavaScript interpreter. See [scope and limits](../docs/react-jsx-engine.md).
+
+**Build.** Added [syntax validation](../src/labs/react/engine/compile.ts), [bounded interpretation](../src/labs/react/engine/interpret.ts) and [cancellable worker access](../src/labs/react/engine/client.ts). Components, props, children and simple click expressions produce preview data. No state engine, public route, UI change or guest storage migration. Initial sandbox installation selected a different pnpm store. Reused the existing cached store and verified offline frozen installation.
+
+**Test and Review.** Removed an unused import found on the first type check. Final pnpm check passed formatting, lint, strict types, 162 tests across 14 files and production build. The 31 new unit cases cover [interpretation and limits](../src/labs/react/engine/interpret.test.ts) and [client recovery](../src/labs/react/engine/client.test.ts). The [browser harness](../tests/react-worker.spec.ts) exercised real worker cancellation, unsupported code and a successful subsequent click. Standalone round trips measured 41.1 ms desktop and 35.7 ms emulated mobile including worker startup and processing. These are individual local samples.
+
+All 78 Chrome desktop and emulated mobile cases passed with four workers, including all 15 JavaScript deep links. Production entry JS remained 498,013 bytes. No worker or JSX parser chunk shipped. Firefox, physical devices and real React comparisons were not run at this checkpoint.
+
+**Document, Ship and Automate.** Updated architecture, roadmap, README and [handoff](../HANDOFF.md). New tests use existing Vitest and Playwright discovery. The founder approved local verification and requested PR review. Check GitHub Actions before merging. No M16 release tag is due.
+
 ## Milestone 15
 
 30 December 2026 IST · Local review complete on `feat/m15-shared-learning-infrastructure`. GitHub confirmed [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) merged at `451f06d`. The annotated v1.0.0 tag remains at `efb400e`.
