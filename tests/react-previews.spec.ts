@@ -307,3 +307,86 @@ test("mixed batching, cart identity, memo and shared temperature", async ({
     ),
   ).toBe(true);
 });
+
+test("effects separate committed UI, virtual title, stale dependencies and timer cleanup", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/preview/react/effects/dependencies",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  const slider = page.getByRole("slider");
+  const resource = page.locator(".render-flow .batch-column").last();
+  async function end() {
+    await expect(slider).toBeEnabled({ timeout: 15000 });
+    await slider.press("End");
+  }
+  await end();
+  const browserTitle = await page.title();
+  await expect(resource).toContainText("Count 1");
+  await slider.press("ArrowLeft");
+  await expect(page.locator(".batch-preview")).toContainText("Count 1");
+  await expect(resource).toContainText("Count 0");
+  await button(page, "Predict").click();
+  await button(page, "Mistake").click();
+  await expect(page.locator(".render-flow")).toHaveCount(0);
+  await button(page, "Count 0").click();
+  await expect(page.locator(".batch-feedback")).toContainText("Correct!");
+  await expect(page.locator(".guide")).toContainText("SKIP");
+  expect(await page.title()).toBe(browserTitle);
+  await page.locator(".batch-note a").click();
+  await expect(page.locator("h1")).toContainText("Cleanup");
+  await end();
+  await expect(resource).toContainText("Active · 0");
+  await expect(page.locator(".batch-preview")).toContainText("Unmounted");
+  await slider.press("ArrowLeft");
+  await expect(resource).toContainText("#2 · 500 ms");
+  await button(page, "Mistake").click();
+  await end();
+  await expect(resource).toContainText("Active · 2");
+  await page
+    .getByRole("combobox", { name: "Language" })
+    .selectOption("hi-Latn");
+  await expect(resource).toContainText("Chalu · 2");
+  await expect(page.locator(".guide")).toContainText("Component hatao");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("ten lessons connect through path, topic, prerequisite and JS links", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  await expect(page.locator(".course-topics")).toBeVisible({ timeout: 15000 });
+  for (let id = 1; id <= 10; id++) {
+    await expect(page.locator(".trail")).toContainText(
+      "Lesson " + String(id).padStart(2, "0"),
+    );
+    await expect(
+      page.locator(".learning-path [aria-current=page]"),
+    ).toHaveAttribute("href", new URL(page.url()).pathname);
+    if (id < 10) await page.locator(".batch-note a").click();
+  }
+  await page.locator(".course-topics summary").click();
+  await expect(
+    page.getByText("Recommended first · Dependencies"),
+  ).toHaveAttribute("href", "/preview/react/effects/dependencies");
+  await expect(page.getByText("JavaScript · Timers")).toHaveAttribute(
+    "href",
+    "/labs/javascript/event-loop/zero-delay-timers",
+  );
+  await page.locator(".course-topics select").selectOption("3");
+  await expect(page.locator("h1")).toContainText("Variables and state");
+  await expect(page.locator(".course-topics a").last()).toHaveAttribute(
+    "href",
+    "/labs/javascript/call-stack/basic-execution",
+  );
+});

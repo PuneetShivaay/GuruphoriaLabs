@@ -1,3 +1,5 @@
+import { EffectDiagram } from "./EffectDiagram";
+import { effectSnapshot } from "./effectLessons";
 import { TemperatureInputs } from "./TemperatureInputs";
 import { useCallback, useRef, useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -100,6 +102,7 @@ function Session({
     const controller = new AbortController();
     void runExample(
       {
+        unmount: lesson.model === "timer",
         cart: lesson.model === "cart",
         source: job.source,
         clicks: Array<number>(lesson.clicks).fill(0),
@@ -126,7 +129,15 @@ function Session({
     }
   }, [frame, player]);
   const last = player.index === trace.length - 1;
-  const display = result?.ok ? screenText(result.root) : "";
+  const finalEffects = effectSnapshot(trace);
+  const display =
+    lesson.model === "timer"
+      ? String(finalEffects.timers.length)
+      : lesson.model === "title"
+        ? finalEffects.title
+        : result?.ok
+          ? screenText(result.root)
+          : "";
   useEffect(() => {
     if (
       last &&
@@ -150,15 +161,24 @@ function Session({
   function select(next: LearningMode, index: Variant) {
     change({ source, dirty: !job, index: player.index, answer }, next, index);
   }
-  const question = lesson.clicks
-    ? en
-      ? lesson.clicks === 1
-        ? "What appears after one click?"
-        : "What appears after two clicks?"
-      : lesson.clicks + " click ke baad kya dikhega?"
-    : en
-      ? "What appears on screen?"
-      : "Screen par kya dikhega?";
+  const question =
+    lesson.model === "timer"
+      ? en
+        ? "How many timers remain after unmount?"
+        : "Unmount ke baad kitne timers bachenge?"
+      : lesson.model === "title"
+        ? en
+          ? "What is the virtual title after one click and all effects?"
+          : "Ek click aur effects ke baad virtual title kya hoga?"
+        : lesson.clicks
+          ? en
+            ? lesson.clicks === 1
+              ? "What appears after one click?"
+              : "What appears after two clicks?"
+            : lesson.clicks + " click ke baad kya dikhega?"
+          : en
+            ? "What appears on screen?"
+            : "Screen par kya dikhega?";
   return (
     <>
       <ModeSelector
@@ -221,6 +241,20 @@ function Session({
                   ))}
                 </div>
               </div>
+            ) : lesson.model === "title" || lesson.model === "timer" ? (
+              <EffectDiagram
+                frame={frame}
+                language={language}
+                timer={lesson.model === "timer"}
+                click={
+                  !player.running && trace[player.index + 1]?.phase === "event"
+                    ? () => {
+                        player.seek(player.index + 1);
+                        player.play();
+                      }
+                    : undefined
+                }
+              />
             ) : (
               <RenderDiagram
                 frame={frame}

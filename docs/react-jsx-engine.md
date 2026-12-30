@@ -88,3 +88,9 @@ The [review path](../HANDOFF.md#where-we-stopped) links lessons 5–8. Mixed bat
 The [cart model](../src/labs/react/engine/cart.ts) accepts exact replacement, append and mutation templates with two integer quantities from 1 through 99 and at most one click. It compares array and item identity inside the worker and reports A for original and B for new references. The mutation intentionally leaves the last committed text stale. No generic mutation, spread or arbitrary array support was added.
 
 The [remaining examples](../src/labs/react/lesson/advancedLessons.ts) use the existing interpreter. The Score counts describe the trace through the selected step. The temperature example passes a callback to Celsius and derives Fahrenheit in App. After playback, the linked number inputs demonstrate the corrected relationship separately. They use one editable reading, round the converted value to three decimal places and never change the trace or learner history.
+
+## M22 effects lessons
+
+The [two lessons](../src/labs/react/lesson/effectLessons.ts) use the M19 controlled worker. Lesson 9 compares a changing dependency, no list and an empty list. Its prediction concerns the virtual title after effects run, which may differ from committed button text. Lesson 10 requests one click and a final unmount. It compares a changing interval delay, a fixed timer and a missing cleanup. Its prediction concerns remaining interval handles. No real browser title, callback scheduling or elapsed time is involved.
+
+The [diagram](../src/labs/react/lesson/EffectDiagram.tsx) shows only the selected trace prefix. Cleanup reports the dependencies captured by the outgoing setup. The next setup supplies the new list. The educational model uses one App effect per authored example. The separate M19 inspector remains available for Strict Mode comparisons. All ten lessons use the same path and topic selector. Prior lessons are suggestions, never locks.

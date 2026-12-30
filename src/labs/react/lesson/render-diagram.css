@@ -120,3 +120,27 @@
   border: var(--edge);
   border-radius: 10px;
 }
+.course-topics {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+.course-topics summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.course-topics label,
+.course-topics a {
+  display: inline-block;
+  max-width: 100%;
+  margin: 10px 18px 0 0;
+}
+.course-topics select {
+  padding: 8px;
+  border: var(--edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: inherit;
+  max-width: 100%;
+  font: inherit;
+}

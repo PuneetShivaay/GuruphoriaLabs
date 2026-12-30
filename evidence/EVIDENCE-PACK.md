@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 22
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations` after M21 approval and local commit `58f94b5`. No publication requested.
+
+**Understand and plan.** Complete the fifth module. Use the existing virtual effects engine and a common trace for playback, experiments and prediction feedback. Support sequential learning and direct topic access.
+
+**Build.** [Dependencies and Cleanup](../src/labs/react/lesson/effectLessons.ts) include six authored examples with English and Hinglish guidance, teacher prompts and interview answers. The [diagram](../src/labs/react/lesson/EffectDiagram.tsx) separates the committed screen from the simulated title and active interval IDs. Cleanup compares timer replacement, stable dependencies and leaked timers. The topic menu recommends the previous lesson and links to JavaScript references.
+
+**Test and review.** Local pnpm check passed formatting, lint, strict types, 219 tests across 19 files and the production build. All 22 [React preview](../tests/react-previews.spec.ts) and worker Chrome cases passed in one run on desktop and emulated mobile. This included following all ten lessons, jumping to lesson 3, checking prerequisite and JS link targets, verifying the virtual title through rewind, switching to Hinglish and observing two leaked timers. Inspected the Cleanup mistake at 1440 and 360 CSS pixels without page overflow. The [curriculum tests](../src/labs/react/lesson/foundations.test.ts) cover authored results, bilingual copy presence, navigation and resource order. No physical device, Firefox or full cross-lab browser suite in this milestone.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), [engine guidance](../docs/react-jsx-engine.md#m22-effects-lessons), README, architecture and roadmap. The new cases use existing test discovery. All ten lessons are development previews. No M22 commit, push, PR or release.
+
 ## Milestone 21
 
 31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M20, committed locally as `f9ca074`, and requested larger PRs.

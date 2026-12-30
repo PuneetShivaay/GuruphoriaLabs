@@ -1,3 +1,4 @@
+import { effectLessons } from "./effectLessons";
 import { pair, example, type Foundation } from "./examples";
 import { previewPath } from "./batching";
 import { advancedLessons } from "./advancedLessons";
@@ -285,6 +286,11 @@ export const foundations: Foundation[] = [
     ],
   },
 ];
+export const courseLessons = [
+  ...foundations,
+  ...advancedLessons,
+  ...effectLessons,
+];
 export const outline: {
   id: string;
   title: string;
@@ -304,6 +310,5 @@ export const outline: {
     url: previewPath,
   },
   ...advancedLessons,
-  { id: "9", title: "Dependencies", group: "Effects" },
-  { id: "10", title: "Cleanup", group: "Effects" },
+  ...effectLessons,
 ];

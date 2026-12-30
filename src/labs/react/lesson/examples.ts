@@ -31,5 +31,5 @@ export type Foundation = {
   fix: Copy;
   examples: [Example, Example, Example];
   clicks: number;
-  model?: "cart" | "renders" | "temperature";
+  model?: "cart" | "renders" | "temperature" | "title" | "timer";
 };

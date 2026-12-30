@@ -4,13 +4,20 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M21 · React lessons 5–8 · Local review.** M20 was approved and committed locally as `f9ca074` after [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). Continue on `feat/m20-react-foundations`. The founder wants larger batches. No individual milestone PRs. M21 is uncommitted. Wait for review before proceeding.
+**M22 · React lessons 9–10 · Local review.** Stay on `feat/m20-react-foundations`. M20 and M21 are local commits `f9ca074` and `58f94b5` based on [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). GitHub main remains at `70c5194`. M22 is uncommitted. No push, PR or release. Wait for review and batch future publication.
+
+1. Run `pnpm dev` and open [Dependencies](http://127.0.0.1:5173/preview/react/effects/dependencies). At the second commit the button reads Count 1 but the virtual title still reads Count 0. Step forward to see the title update. Compare Practice without a list and Mistake with an empty list.
+2. Follow the link to [Cleanup](http://127.0.0.1:5173/preview/react/effects/cleanup). Follow timer 1 through cleanup and timer 2 through unmount. Rewind from zero active timers to one. Mistake should leave two. The title and timers are simulated entirely inside the worker.
+3. Try Predict, Experiment and Hinglish. Open Learn by topic to jump to another lesson, revisit the suggested prerequisite or open the JavaScript reference in a new tab. Drafts last for one lesson. Completion resets when leaving the preview or reloading.
+4. Ten lessons are available locally. Production still lists React as Coming Soon. Seven milestones follow M22, starting with predictions and assessments in M23. [Verification](evidence/EVIDENCE-PACK.md#milestone-22) · [Model](docs/react-jsx-engine.md#m22-effects-lessons).
+
+## M21 review reference
 
 1. Start `pnpm dev` and open [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching). Predict Replacement, Functional and Mixed. The results are 1, 3 and 2.
 2. In [Objects and arrays](http://127.0.0.1:5173/preview/react/state-updates/cart), compare the first item reference after replacement and append. In Mistake the screen stays stale. Edit quantities from 1 to 99 in Experiment.
 3. In [Parent and child renders](http://127.0.0.1:5173/preview/react/rendering/children), compare Practice and Mistake. Both show score 8, but only the latter skips Score on the second render.
 4. Finish [Lifting state](http://127.0.0.1:5173/preview/react/rendering/temperature). Type 212 in Fahrenheit and check Celsius shows 100. Compare Mistake with the corrected example. The linked fields are a separate exercise seeded by the final Celsius value.
-5. Eight milestones remain after M21. [M21 evidence](evidence/EVIDENCE-PACK.md#milestone-21) · [Model limits](docs/react-jsx-engine.md#m21-state-and-communication).
+5. [M21 evidence](evidence/EVIDENCE-PACK.md#milestone-21) · [Model limits](docs/react-jsx-engine.md#m21-state-and-communication).
 
 ## M20 review reference
 

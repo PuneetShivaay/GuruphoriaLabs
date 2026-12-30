@@ -1,3 +1,4 @@
+import { effectSnapshot } from "./effectLessons";
 import type { PreviewElement } from "../engine/model";
 export function screenText(root: PreviewElement): string {
   return root.children
@@ -105,13 +106,44 @@ export function inspectFrame(
         ? "The values are unchanged. No new commit is needed."
         : "Values wahi hain. Naya commit zaroori nahi hai.";
       break;
-    default:
+    case "setup":
+      explanation =
+        event.reason === "mount"
+          ? en
+            ? "The first commit is complete. React runs the effect with this render’s values."
+            : "Pehla commit hua. React in values se effect chalata hai."
+          : event.reason === "always"
+            ? en
+              ? "No dependency list was supplied. Run the effect after every committed render."
+              : "List nahi di. Har committed render ke baad effect chalao."
+            : en
+              ? "The dependency changed. Setup uses the new value."
+              : "Dependency badli. Setup nayi value leta hai.";
+      break;
+    case "skip":
       explanation = en
-        ? "Explore lifecycle events in the effects preview."
-        : "Lifecycle events effects preview mein dekho.";
+        ? "Dependencies match the last render. Keep the existing effect."
+        : "Dependencies wahi hain. Pichhla effect rehne do.";
+      break;
+    case "cleanup":
+      explanation =
+        event.reason === "unmount"
+          ? en
+            ? "The component is gone. Release the last setup’s resources."
+            : "Component hat gaya. Aakhri setup ke resources chhodo."
+          : en
+            ? "Clear the timer captured by the old setup before starting its replacement."
+            : "Naya timer shuru karne se pehle purane setup ka timer hatao.";
+      break;
+    case "unmount":
+      explanation = en
+        ? "Remove the component. Only a registered cleanup can release its timer."
+        : "Component hatao. Timer tabhi hatega jab cleanup diya ho.";
+      break;
   }
   return {
     event,
+    effects: effectSnapshot(seen),
     renders: seen.filter(
       (item) =>
         item.phase === "render" && item.snapshot.component.endsWith("/Score"),
