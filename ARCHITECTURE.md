@@ -2,7 +2,7 @@
 
 ## React Lab architecture
 
-Section 7 · All 24 decisions approved for v1.1.0, M14 and M15 merged. M16 merged. [M17 state and rendering](docs/react-jsx-engine.md#m17-state-and-rendering) has passed local review and awaits merge. Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
+Section 7 · All 24 decisions approved for v1.1.0, M14 and M15 merged. M16 merged. [M17 state and rendering](docs/react-jsx-engine.md#m17-state-and-rendering) merged in [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
 
 | Decision | Engineering constraint |
 |---|---|
