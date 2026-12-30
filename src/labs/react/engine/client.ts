@@ -47,6 +47,8 @@ export function runExample(
         source: request.source,
         click: request.click,
         clicks: request.clicks,
+        strictEffects: request.strictEffects,
+        unmount: request.unmount,
       });
     } catch {
       failed();

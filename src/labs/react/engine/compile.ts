@@ -5,6 +5,7 @@ import type {
   ArrowFunctionExpression,
 } from "@babel/types";
 import { limits, type FailureKind, type Position, type Scalar } from "./model";
+import { effectPlan, type EffectPlan } from "./effectSyntax";
 
 export type Update = {
   at: Position;
@@ -31,6 +32,8 @@ export type Expression = { at: Position } & (
     }
 );
 export type Component = {
+  effects: EffectPlan[];
+  memo: boolean;
   parameters: Map<string, string>;
   locals: Map<string, Expression>;
   setters: Map<string, string>;
@@ -348,11 +351,32 @@ function component(
     }
   } else if (parameter) reject(parameter, "Use props or destructured props.");
   const locals = new Map<string, Expression>();
+  const effects: EffectPlan[] = [];
   let output: Node = fn.body;
   if (fn.body.type === "BlockStatement") {
     const body = fn.body;
     if (body.directives.length) reject(body, "Remove directives.");
     for (const statement of body.body.slice(0, -1)) {
+      if (
+        statement.type === "ExpressionStatement" &&
+        statement.expression.type === "CallExpression" &&
+        statement.expression.callee.type === "Identifier" &&
+        statement.expression.callee.name === "useEffect"
+      ) {
+        effects.push(
+          effectPlan(
+            statement.expression,
+            (node) => expression(node, scope, names),
+            position,
+            reject,
+            (name) =>
+              scope.bindings.has(name) ||
+              setters.has(name) ||
+              scope.propsName === name,
+          ),
+        );
+        continue;
+      }
       if (
         statement.type !== "VariableDeclaration" ||
         statement.kind !== "const"
@@ -398,7 +422,23 @@ function component(
       reject(last ?? body, "End the component with a return value.");
     output = last.argument;
   }
+  if (effects.length) {
+    for (const name of [
+      "useEffect",
+      "document",
+      "setInterval",
+      "clearInterval",
+    ])
+      if (
+        scope.bindings.has(name) ||
+        setters.has(name) ||
+        scope.propsName === name
+      )
+        reject(fn, "Choose local names distinct from effect APIs.");
+  }
   return {
+    effects,
+    memo: false,
     parameters,
     locals,
     setters,
@@ -418,6 +458,7 @@ export function compile(source: string) {
     string,
     FunctionDeclaration | ArrowFunctionExpression
   >();
+  const memoized = new Set<string>();
   for (const statement of program.body) {
     const declaration =
       statement.type === "ExportDefaultDeclaration"
@@ -433,13 +474,36 @@ export function compile(source: string) {
       declaration.declarations.length === 1
     ) {
       const variable = declaration.declarations[0]!;
+      let init = variable.init;
+      if (
+        init?.type === "CallExpression" &&
+        init.arguments.length === 1 &&
+        variable.id.type === "Identifier"
+      ) {
+        const callee = init.callee;
+        if (
+          (callee.type === "Identifier" && callee.name === "memo") ||
+          (callee.type === "MemberExpression" &&
+            !callee.computed &&
+            callee.object.type === "Identifier" &&
+            callee.object.name === "React" &&
+            callee.property.type === "Identifier" &&
+            callee.property.name === "memo")
+        ) {
+          const argument = init.arguments[0];
+          if (argument?.type !== "ArrowFunctionExpression")
+            reject(init, "Wrap one arrow component with memo.");
+          memoized.add(variable.id.name);
+          init = argument;
+        }
+      }
       if (
         variable.id.type !== "Identifier" ||
-        variable.init?.type !== "ArrowFunctionExpression"
+        init?.type !== "ArrowFunctionExpression"
       )
         reject(variable, "Use a named arrow component.");
       name = variable.id.name;
-      fn = variable.init;
+      fn = init;
     } else
       reject(
         statement,
@@ -462,6 +526,6 @@ export function compile(source: string) {
   const names = new Set(functions.keys());
   const components = new Map<string, Component>();
   for (const [name, fn] of functions)
-    components.set(name, component(fn, names));
+    components.set(name, { ...component(fn, names), memo: memoized.has(name) });
   return components;
 }

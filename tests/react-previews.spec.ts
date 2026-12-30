@@ -7,7 +7,7 @@ let server: ViteDevServer;
 test.beforeAll(async () => {
   server = await createServer({
     logLevel: "error",
-    cacheDir: "node_modules/.vite-m18-" + test.info().project.name,
+    cacheDir: "node_modules/.vite-react-preview-" + test.info().project.name,
     server: { host: "127.0.0.1", port: 0, hmr: false },
   });
   await server.listen();
@@ -125,4 +125,54 @@ test("production keeps React preview unavailable", async ({ page }) => {
   await page.goto(previewPath);
   await expect(page.locator(".batching")).toHaveCount(0);
   await expect(page.locator("main h1")).toBeVisible();
+});
+
+test("effects preview compares cleanup, memo, dependencies and strict replay without browser resources", async ({
+  page,
+}) => {
+  const path = "/preview/react/effects";
+  await page.goto(new URL(path, server.resolvedUrls!.local[0]!).href);
+  const title = "React Lab · GuruphoriaLabs";
+  const slider = page.getByRole("slider");
+  const state = page.locator(".effect-state b");
+  const status = page.getByRole("status");
+  await expect(slider).toHaveAttribute("max", "5", { timeout: 15000 });
+  await expect(page).toHaveTitle(title);
+  await slider.fill("2");
+  await expect(state).toHaveText(["Closed 0", "0"]);
+  await expect(status).toContainText("Old deps [0]");
+  await slider.fill("3");
+  await expect(state).toHaveText(["Count 1", "1"]);
+  await slider.press("End");
+  await expect(state).toHaveText(["Closed 1", "0"]);
+  await slider.press("Home");
+  await expect(state).toHaveText(["Count 0", "1"]);
+  await page.getByLabel("Dependencies").selectOption("once");
+  await expect(slider).toHaveAttribute("max", "4");
+  await slider.press("End");
+  await expect(state).toHaveText(["Closed 0", "0"]);
+  await page.getByLabel("Dependencies").selectOption("always");
+  await expect(slider).toHaveAttribute("max", "6");
+  await page.getByLabel("React.memo").check();
+  await expect(page.locator(".effect-path")).toContainText("memo");
+  await page.getByLabel("Strict Mode").check();
+  await expect(slider).toHaveAttribute("max", "7");
+  await page.getByLabel("Cleanup", { exact: true }).uncheck();
+  await expect(slider).toHaveAttribute("max", "4");
+  await slider.press("End");
+  await expect(status).toContainText("Missing cleanup");
+  await expect(state).toHaveText(["Count 1", "3"]);
+  await expect(page).toHaveTitle(title);
+  await page
+    .getByRole("combobox", { name: "Language" })
+    .selectOption("hi-Latn");
+  await expect(status).toContainText("Cleanup nahi hai");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.goto(path);
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator(".effects-preview")).toHaveCount(0);
 });

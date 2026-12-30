@@ -56,7 +56,9 @@ export function Controls({
         </button>
       </div>
       <div className="timebar">
+        {/* A changed range can clamp the native value before React tracks it. */}
         <input
+          key={length}
           type="range"
           aria-label={t.timeline}
           aria-valuetext={`${t.step} ${available ? index + 1 : 0} / ${length}`}

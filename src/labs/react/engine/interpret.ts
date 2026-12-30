@@ -1,4 +1,5 @@
 import { compile, LessonError, type Update, type Expression } from "./compile";
+import { effectRuntime } from "./effects";
 import {
   checkRequest,
   failure,
@@ -13,6 +14,13 @@ import {
 } from "./model";
 
 type Environment = Map<string, Value>;
+function equalProps(previous: Environment | undefined, props: Environment) {
+  if (!previous || previous.size !== props.size) return false;
+  for (const [key, value] of props)
+    if (!previous.has(key) || !Object.is(previous.get(key), value))
+      return false;
+  return true;
+}
 type Handler = {
   kind: "handler";
   at: Position;
@@ -61,6 +69,10 @@ function execute(request: Request): Result {
   // Reuse ancestors and unrelated siblings when only a child scheduled work.
   let dirtyRoot: string | undefined;
   const outputs = new Map<string, Value>();
+  const effects = effectRuntime(record, request.strictEffects === true);
+  const memoProps = new Map<string, Environment>();
+  const reused = new Set<string>();
+  const effectOrder: string[] = [];
   let committed = new Map<string, StateSnapshot>();
   let rendering = new Map<string, StateSnapshot>();
   let steps = 0,
@@ -146,15 +158,26 @@ function execute(request: Request): Result {
     charge(at, depth);
     const identity = path + "/" + name;
     const previous = committed.get(identity);
-    if (
-      previous &&
+    const outsideUpdate =
       dirtyRoot &&
       identity !== dirtyRoot &&
-      !identity.startsWith(dirtyRoot + "/")
-    ) {
+      !identity.startsWith(dirtyRoot + "/");
+    const cachedParent = Array.from(reused).some((parent) =>
+      identity.startsWith(parent + "/"),
+    );
+    const memoHit =
+      component.memo &&
+      identity !== dirtyRoot &&
+      equalProps(memoProps.get(identity), props);
+    if (previous && (outsideUpdate || cachedParent || memoHit)) {
+      if (memoHit && !outsideUpdate && !cachedParent) {
+        reused.add(identity);
+        record({ phase: "memo", component: identity, at });
+      }
       rendering.set(identity, previous);
       return outputs.get(identity)!;
     }
+    if (component.memo) memoProps.set(identity, props);
     const state: Record<string, Scalar> = Object.create(null);
     const snapshot = { component: identity, state };
     rendering.set(identity, snapshot);
@@ -174,6 +197,9 @@ function execute(request: Request): Result {
       } else environment.set(key, evaluate(expression, environment, depth + 1));
     }
     record({ phase: "render", snapshot, at });
+    effects.prepare(identity, component.effects, (expr) =>
+      scalar(evaluate(expr, environment, depth + 1), expr.at),
+    );
     const output = evaluate(component.output, environment, depth + 1);
     outputs.set(identity, output);
     return output;
@@ -204,6 +230,7 @@ function execute(request: Request): Result {
           );
         const output = invoke(value.tag, props, depth + 1, path);
         append(output, children, value.at, depth + 1, path + "/" + value.tag);
+        effectOrder.push(path + "/" + value.tag);
       } else children.push(materialize(value, depth, path));
     } else {
       const text = String(value);
@@ -250,8 +277,19 @@ function execute(request: Request): Result {
     return result;
   }
   const at = components.get("App")!.output.at;
+  function removeMissing(next: Map<string, StateSnapshot>) {
+    for (const key of committed.keys()) {
+      if (next.has(key)) continue;
+      outputs.delete(key);
+      memoProps.delete(key);
+      record({ phase: "unmount", component: key, at });
+      effects.remove(key);
+    }
+  }
   function render(updatedComponent?: string) {
     dirtyRoot = updatedComponent;
+    reused.clear();
+    effectOrder.length = 0;
     handlers.length = 0;
     rendering = new Map();
     const children: PreviewElement["children"] = [];
@@ -263,10 +301,11 @@ function execute(request: Request): Result {
         "Return one root element from App.",
         at,
       );
-    for (const key of outputs.keys())
-      if (!rendering.has(key)) outputs.delete(key);
-    committed = rendering;
     record({ phase: "commit", root, at });
+    removeMissing(rendering);
+    committed = rendering;
+    effectOrder.push("/App");
+    effects.flush(effectOrder);
     return root;
   }
   let root = render();
@@ -340,6 +379,7 @@ function execute(request: Request): Result {
     committed.set(component, { component, state: next });
     root = render(component);
   }
+  if (request.unmount) removeMissing(new Map());
   return {
     ok: true,
     root,

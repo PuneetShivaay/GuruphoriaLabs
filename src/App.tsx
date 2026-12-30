@@ -13,6 +13,9 @@ const Progress = lazy(() => import("./features/history/ProgressPage"));
 import { Catalogue, Overview } from "./features/catalogue/Discovery";
 import { journey, published } from "./features/catalogue/catalogue";
 const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
+const EffectsPreview = import.meta.env.DEV
+  ? lazy(() => import("./labs/react/lesson/EffectsPreview"))
+  : null;
 const BatchingPreview = import.meta.env.DEV
   ? lazy(() => import("./labs/react/lesson/BatchingLesson"))
   : null;
@@ -163,6 +166,16 @@ export function App() {
         <main tabIndex={-1} id="main" ref={main}>
           <div className="wrap layout">
             <Routes>
+              {EffectsPreview && (
+                <Route
+                  path="/preview/react/effects"
+                  element={
+                    <Suspense fallback={<h1>React Lab</h1>}>
+                      <EffectsPreview language={language} />
+                    </Suspense>
+                  }
+                />
+              )}
               {BatchingPreview && (
                 <Route
                   path="/preview/react/state-updates/batching"

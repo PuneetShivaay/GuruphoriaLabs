@@ -27,6 +27,7 @@ export function counterResult(result: Result): Result {
   if (!result.ok) return result;
   for (const event of result.trace) {
     if (
+      ["setup", "skip", "cleanup", "memo", "unmount"].includes(event.phase) ||
       (event.phase === "commit" &&
         (event.root.tag !== "button" ||
           event.root.click !== 0 ||
