@@ -1,3 +1,5 @@
+import { ExperimentTools } from "./ExperimentTools";
+import { useAutoRun } from "./useAutoRun";
 import { SelfRating, ReviewPanel } from "./ReviewPanel";
 import { useReview } from "./review";
 import { batchPrediction } from "./predictions";
@@ -165,14 +167,19 @@ function LessonSession({
     setResult(undefined);
     setBusy(false);
   }, []);
-  function run(code: string, numberOfClicks = 1, position = 1) {
+  function run(
+    code: string,
+    numberOfClicks = 1,
+    position = 1,
+    autoplay = false,
+  ) {
     setJob({ source: code, clicks: numberOfClicks });
     setClicks(numberOfClicks);
     setSource(code);
 
     setBusy(true);
     setResult(undefined);
-    player.restore(position, player.speed, numberOfClicks > 1);
+    player.restore(position, player.speed, autoplay);
   }
   function selectCalls(count: number) {
     if (!original && !window.confirm(text.discard)) return;
@@ -198,6 +205,9 @@ function LessonSession({
   const diagnostic = result && !result.ok ? result.error : undefined;
   const explanation = frame ? explainFrame(frame, language) : null;
   const experiment = mode === "Experiment";
+  const auto = useAutoRun(experiment && !job, source, () =>
+    run(source, clicks, 0),
+  );
   const heading = en ? "Update queue" : "Update ki queue";
   const answer = answers.at(-1);
   const { record, attempts } = useReview();
@@ -226,6 +236,21 @@ function LessonSession({
         original
         onChange={(next) => switchSession(next, strategy)}
       />
+      {experiment && (
+        <ExperimentTools
+          language={language}
+          scope={"react:5:" + strategy}
+          original={counterSource(strategy, calls)}
+          settings={{ source, calls, clicks }}
+          result={result}
+          {...auto}
+          restore={(saved) => {
+            setCalls(saved.calls ?? calls);
+            setEditorRevision((value) => value + 1);
+            run(saved.source, saved.clicks, 0);
+          }}
+        />
+      )}
       <VisualWorkspace
         language={language}
         lessons={outline}
@@ -320,7 +345,7 @@ function LessonSession({
                 canClick={canClick}
                 interact={() => {
                   if (last) {
-                    run(source, clicks + 1, trace.length);
+                    run(source, clicks + 1, trace.length, true);
                   } else {
                     player.seek(player.index + 1);
                     player.play();
@@ -435,9 +460,10 @@ function LessonSession({
                     disabled={!source.trim()}
                     onClick={() => {
                       if (busy) {
+                        auto.setAutomatic(false);
                         edit(source);
                         player.pause();
-                      } else run(source);
+                      } else run(source, clicks, 0);
                     }}
                   >
                     <Play size={13} />

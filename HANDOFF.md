@@ -4,12 +4,20 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M23 · Predictions, assessments and proficiency · Local review.** Stay on `feat/m20-react-foundations`. Local commits M20 `f9ca074`, M21 `58f94b5` and M22 `0cfd793` follow [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). M23 is uncommitted. Wait for founder review. No PR until M24. Approved batches cover M20–24, M25–27 and M28–29.
+**M20–24 · React curriculum · PR review.** Stay on `feat/m20-react-foundations`. Local commits M20 `f9ca074`, M21 `58f94b5`, M22 `0cfd793` and M23 `f776a49` follow [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). The founder approved M24 locally and authorized the combined [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Wait for founder review before merging. No M25 work or release authorized. Later groups are M25–27 and M28–29.
+
+1. Run `pnpm dev`. In [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx), choose Experiment and change Asha to Isha. Check that playback is unavailable until Run. Open Compare with original to see both sources and outcomes.
+2. Enable Auto-run and change Isha to Dev. After 600 ms of inactivity, a fresh trace should appear paused. Break a closing brace. Inspect the diagnostic, then choose Recover working code. Restore code returns to the authored example instead.
+3. In [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) → Experiment → Functional, seek to the end and click the counter again. Replace the three increments with n + 2. Run and compare. Two clicks should produce 6 versus 12.
+4. Expand Saved experiments, enter a name and optional note, then save twice. Reload and reopen the same example to search, load and remove one version. Saved versions are local to the browser and origin. Unsaved drafts and course scores remain temporary. Current JavaScript backup files exclude React saves.
+5. [M24 evidence](evidence/EVIDENCE-PACK.md#milestone-24) · [Experiment limits](docs/react-jsx-engine.md#m24-experiment-workflow). Five numbered milestones remain after M24. M25 covers classroom use. M26 covers persistent progress, autosave, backups and sharing.
+
+## M23 review reference
 
 1. Start `pnpm dev`. Open [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx) → Predict → Practice. Pick App, Commit, Welcome. Check the first mismatch, replay and retry with App, Welcome, Commit. Learn should show a first miss and a latest success.
 2. Try Practice in Predict on [Variables](http://127.0.0.1:5173/preview/react/state-and-events/variables) for typed input, [Snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots) for multiple selections and [Child renders](http://127.0.0.1:5173/preview/react/rendering/children) for true or false.
 3. In Learn, expand Interview and choose a confidence rating. Under Proficiency open the module assessment, answer five questions and retake it. First and latest scores stay separate. A score below 4/5 leaves the next lesson available.
-4. Completed attempts and ratings survive navigation within the preview. Incomplete assessment answers reset on leaving Learn or the lesson. Reloading or leaving the preview clears the session. M26 owns durable guest history. Six milestones remain after M23, beginning with experiment verification. [M23 evidence](evidence/EVIDENCE-PACK.md#milestone-23).
+4. Completed attempts and ratings survive navigation within the preview. Incomplete assessment answers reset on leaving Learn or the lesson. Reloading or leaving the preview clears the session. M26 owns durable guest history. [M23 evidence](evidence/EVIDENCE-PACK.md#milestone-23).
 
 ## M22 review reference
 

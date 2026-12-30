@@ -1,3 +1,5 @@
+import { ExperimentTools } from "./ExperimentTools";
+import { useAutoRun } from "./useAutoRun";
 import { SelfRating, ReviewPanel } from "./ReviewPanel";
 import { useReview } from "./review";
 import { PredictionInput } from "./PredictionInput";
@@ -173,6 +175,7 @@ function Session({
     setJob({ source: code });
     player.restore(0, player.speed);
   }
+  const auto = useAutoRun(experiment && !job, source, () => run(source));
   function select(next: LearningMode, index: Variant) {
     change({ source, dirty: !job, index: player.index, answer }, next, index);
   }
@@ -203,6 +206,22 @@ function Session({
         original
         onChange={(next) => select(next, variant)}
       />
+      {experiment && (
+        <ExperimentTools
+          language={language}
+          scope={"react:" + lesson.id + ":" + variant}
+          original={example.source}
+          settings={{ source, calls: null, clicks: lesson.clicks }}
+          cart={lesson.model === "cart"}
+          unmount={lesson.model === "timer"}
+          result={result}
+          {...auto}
+          restore={(saved) => {
+            setRevision((value) => value + 1);
+            run(saved.source);
+          }}
+        />
+      )}
       <VisualWorkspace
         language={language}
         lessons={outline}
@@ -438,7 +457,12 @@ function Session({
                   <button
                     className="run"
                     disabled={!source.trim()}
-                    onClick={() => (busy ? edit(source) : run(source))}
+                    onClick={() => {
+                      if (busy) {
+                        auto.setAutomatic(false);
+                        edit(source);
+                      } else run(source);
+                    }}
                   >
                     <Play size={13} />
                     {busy ? text.cancel : text.run}

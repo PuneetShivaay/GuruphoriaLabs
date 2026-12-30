@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 24
+
+31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M23, committed locally as `f776a49`. The founder approved local M24 changes and requested one combined review.
+
+**Understand and plan.** Keep manual execution the default. Separate optional automatic execution from playback. Compare equivalent interactions, recover edits and save versions without changing JavaScript guest profiles.
+
+**Build.** [Shared tools](../src/labs/react/lesson/ExperimentTools.tsx) support a 600 ms debounce, paused restarts, side-by-side source and final results, source diagnostics and last-good recovery. The [version library](../src/labs/react/lesson/ExperimentLibrary.tsx) uses a new table in the [same Dexie database](../src/features/history/database.ts). Versioned, bounded data is validated before use. Every explicit save creates a separate record with name, note, time and replay settings. The controlled worker reruns loaded code.
+
+**Test and review.** Local pnpm check passed with 224 tests across 21 files. The first combined React preview, worker and JavaScript history Chrome run passed 45/46. The desktop blocked-storage case exposed an empty list without a warning. Added explicit database opening and a disabled save control when unavailable. All eight [focused desktop and emulated mobile checks](../tests/react-previews.spec.ts) passed on rerun. Verified retained guest data during upgrade, two-click original and edited results of 6 and 12, search, load, deletion, independent saves, invalidation, recovery and paused automatic execution. Inspected the comparison and save form at 360 and 1440 CSS pixels. No full platform browser sweep, physical phone or Firefox run.
+
+**Document, ship and automate.** Updated [review steps](../HANDOFF.md), architecture, [model limits](../docs/react-jsx-engine.md#m24-experiment-workflow) and roadmap. Existing test discovery covers the new checks. Explicit versions are local to the browser origin and example. Durable draft autosave and cross-lab backup are M26 work. The founder authorized publication of M20–24 in [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Merge and production deployment remain pending.
+
 ## Milestone 23
 
 31 December 2026 IST · Local review on `feat/m20-react-foundations` after M22 approval and local commit `0cfd793`. The founder approved grouping M20–24 in the next PR.

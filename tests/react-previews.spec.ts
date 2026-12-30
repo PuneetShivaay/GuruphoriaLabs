@@ -498,3 +498,185 @@ test("typed, multiple and boolean predictions use the practice example", async (
     ).toBe(true);
   }
 });
+
+async function replaceReactSource(page: Page, source: string) {
+  await page.locator(".cm-content").press("ControlOrMeta+a");
+  await page.keyboard.insertText(source);
+}
+test("manual and debounced experiments compare outputs and recover the last good edit", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+      .href,
+  );
+  await button(page, "Experiment").click();
+  const editor = page.locator(".cm-content");
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled();
+  const original = await editor.innerText();
+  const auto = page.getByRole("checkbox", { name: "Auto-run" });
+  await expect(auto).not.toBeChecked();
+  await replaceReactSource(page, original.replaceAll("Asha", "Isha"));
+  await expect(slider).toBeDisabled();
+  await button(page, "Compare with original").click();
+  const comparison = page.locator(".experiment-comparison p");
+  await expect(comparison.first()).toContainText("Hello, Asha!");
+  await expect(comparison.last()).toContainText("Waiting for run");
+  await button(page, "Run").click();
+  await expect(comparison.last()).toContainText("Hello, Isha!");
+  await auto.check();
+  await replaceReactSource(page, original.replaceAll("Asha", "Dev"));
+  await expect(slider).toBeDisabled();
+  await expect(comparison.last()).toContainText("Hello, Dev!");
+  await expect(slider).toHaveValue("0");
+  await expect(page.locator(".transport .play")).toHaveText("Play");
+  await replaceReactSource(
+    page,
+    "function App() { return <p>{fetch('x')}</p> }",
+  );
+  await expect(page.getByRole("alert")).toContainText("Line 1");
+  await expect(comparison.last()).not.toContainText("Hello, Dev!");
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Recover working code").click();
+  await expect(editor).toContainText("Dev");
+  await expect(comparison.last()).toContainText("Hello, Dev!");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+test("named experiments preserve click replay and versions across reloads", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await button(page, "Functional").click();
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await button(page, "Click counter").click();
+  await expect(slider).toHaveAttribute("max", "19");
+  const source = await page.locator(".cm-content").innerText();
+  await replaceReactSource(page, source.replaceAll("n + 1", "n + 2"));
+  await button(page, "Run").click();
+  await expect(slider).toHaveAttribute("max", "19");
+  await button(page, "Compare with original").click();
+  const outputs = page.locator(".experiment-comparison p");
+  await expect(outputs.first()).toContainText(/^6/);
+  await expect(outputs.last()).toContainText(/^12/);
+  await page.locator(".experiment-library summary").click();
+  await page.getByLabel("Experiment name").fill("Two clicks");
+  await page.getByLabel("Private note").fill("double steps");
+  await button(page, "Save version").click();
+  await expect(page.getByText("Version saved locally")).toBeVisible();
+  await button(page, "Save version").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(2);
+  await page.reload();
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(0);
+  await button(page, "Functional").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(2);
+  await page.getByLabel("Search versions").fill("unrelated");
+  await expect(page.locator(".experiment-library li")).toHaveCount(0);
+  await page.getByLabel("Search versions").fill("double");
+  await button(page, "Load version").first().click();
+  await expect(slider).toHaveAttribute("max", "19");
+  await slider.press("End");
+  await expect(button(page, "Click counter")).toHaveText("12");
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Delete").first().click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("adding the experiments table preserves an existing JavaScript guest profile", async ({
+  page,
+}) => {
+  const origin = server.resolvedUrls!.local[0]!;
+  const seed = new URL("/seed-v1", origin).href;
+  await page.route(seed, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<main>Migration fixture</main>",
+    }),
+  );
+  await page.goto(seed);
+  const profile = {
+    id: "guest",
+    revision: 7,
+    history: {
+      completed: [],
+      drafts: [],
+      marks: [],
+      saves: [],
+      attempts: [],
+      tour: false,
+    },
+  };
+  await page.evaluate(
+    (row) =>
+      new Promise<void>((resolve, reject) => {
+        // Dexie multiplies logical versions by ten in native IndexedDB.
+        const request = indexedDB.open("GuruphoriaLabs", 10);
+        request.onupgradeneeded = () =>
+          request.result
+            .createObjectStore("profiles", { keyPath: "id" })
+            .add(row);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          request.result.close();
+          resolve();
+        };
+      }),
+    profile,
+  );
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await page.getByLabel("Experiment name").fill("Migration");
+  await button(page, "Save version").click();
+  await expect(page.locator(".experiment-library li")).toHaveCount(1);
+  const stored = await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open("GuruphoriaLabs");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const read = request.result
+            .transaction("profiles")
+            .objectStore("profiles")
+            .get("guest");
+          read.onsuccess = () => {
+            request.result.close();
+            resolve(read.result);
+          };
+          read.onerror = () => reject(read.error);
+        };
+      }),
+  );
+  expect(stored).toEqual(profile);
+});
+test("blocked storage keeps the experiment editor usable", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "indexedDB", {
+      get() {
+        throw new Error("Blocked");
+      },
+    }),
+  );
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.locator(".experiment-library")).toContainText(
+    "Storage unavailable",
+  );
+  await expect(page.getByRole("slider")).toBeEnabled();
+});

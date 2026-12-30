@@ -102,3 +102,11 @@ In Learn, open Interview for a self-rating and Proficiency for the optional five
 Predict keeps a separate attempt history per example. Single and boolean choices submit immediately. Ordering, multiple selection and typed entries use Check answer. Typed answers compare trimmed text, never evaluated code. A multiple selection is normalized to option order before grading. Replay uses the existing trace. Retry hides the diagram, controls, feedback and review panels. [Local checklist](../HANDOFF.md#where-we-stopped).
 
 Completed scores and ratings live only for the current preview session. They do not write to JavaScript learner history or affect guided lesson completion.
+
+## M24 experiment workflow
+
+All ten React previews share [experiment tools](../src/labs/react/lesson/ExperimentTools.tsx). Manual Run is the default for edits. Auto-run is an opt-in 600 ms debounce for the active example. Edits invalidate playback and abort stale work. Cancelling disables automatic runs. Loading a version or running edited code starts paused. The original and current source use independent worker runs with the same click sequence and unmount settings. The comparison displays final text, virtual resources where applicable and trace length. The active diagram still follows the playback cursor.
+
+Recover working code restores the last successful source and click configuration in the current mounted experiment, falling back to the authored code. Restore code always resets the example. Neither action executes source outside the restricted interpreter.
+
+[Saved versions](../src/labs/react/lesson/experiments.ts) are separate guest records in the same local database. Each explicit save adds a unique ID, schema version, lesson and example scope, source, replay counts, name, note and timestamp. Identical names do not overwrite earlier saves. Search covers names and notes in the selected example. Opened versions are validated and reinterpreted, with no stored executable output. The browser origin determines availability. Notes are local and visible to anyone using the same browser profile. React versions are outside the JavaScript profile backup. Automatic draft persistence and cross-lab backup integration belong to M26.
