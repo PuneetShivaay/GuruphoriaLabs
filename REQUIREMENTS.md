@@ -10,6 +10,8 @@ Planning decisions as of 28 December 2026. The product supports independent prac
 
 ## 1. Header and navigation
 
+Default to light on every entry route regardless of device theme. Respect saved theme preferences and restore light when all settings are cleared.
+
 - The existing Guruphoria icon and one-word GuruphoriaLabs name return home. Use primary blue for Guruphoria and accent blue for Labs.
 - Offer Explore Labs, My Progress, English/Hinglish and light/dark controls on mobile and desktop. Link to Guruphoria in the header and footer. Teacher Mode belongs inside labs.
 - Start automatically as a guest without registration. Explain that progress is local to the browser profile and site, can be lost when site data is cleared and does not sync automatically. Allow manual backup and restore. Keep future account linking possible.

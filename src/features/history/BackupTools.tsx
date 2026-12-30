@@ -1,3 +1,4 @@
+import { defaultPreferences } from "../../preferences";
 import { useState } from "react";
 import { backupSchema, empty, merge, keyOf, type Backup } from "./model";
 import { changeGuest, useGuest } from "./store";
@@ -153,16 +154,7 @@ export function BackupTools({
               )
             ) {
               changeGuest(() => empty());
-              update(
-                {
-                  language: "en",
-                  theme: window.matchMedia("(prefers-color-scheme: dark)")
-                    .matches
-                    ? "dark"
-                    : "light",
-                },
-                true,
-              );
+              update(defaultPreferences, true);
               setPreview(undefined);
               setNotice(en ? "History cleared." : "History saaf hui.");
             }

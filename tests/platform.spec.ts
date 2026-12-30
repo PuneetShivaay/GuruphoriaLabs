@@ -109,3 +109,20 @@ test("storage failure keeps the current session usable", async ({ page }) => {
   await expect(page.getByRole("status")).toBeVisible();
   await expect(page.getByText("No lessons completed yet")).toBeVisible();
 });
+
+test("a dark device starts in light mode and clearing preferences restores light", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/labs/javascript/call-stack/basic-execution");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await page.goto("/progress");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Clear all data" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "light");
+});

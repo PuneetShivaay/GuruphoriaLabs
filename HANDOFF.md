@@ -4,6 +4,8 @@ Updated 29 December 2026, IST. Start here and verify GitHub branch, merges and t
 
 ## Where we stopped
 
+Founder-approved [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) follow-up. Light is now the default across labs, including on dark devices and after a settings reset. Preserve saved preferences. Local pnpm check and 10 platform browser tests passed. Await founder review before merging.
+
 **M14 ready for PR review.** Founder approved the local playback fix and authorized publication of branch `feat/m14-multi-lab-foundation` based on `19b7a40`. Check GitHub for current PR and CI status. Stop before merging. M15 requires separate approval. Final local checks passed with 127 unit tests and 72 Chrome desktop and emulated mobile cases on four workers. Monitor the earlier shared-link timeout documented in evidence.
 
 1. Read [product decisions 1–6](docs/react-lab.md), [architecture 7](ARCHITECTURE.md#react-lab-architecture), [roadmap 8](ROADMAP.md#react-lab-roadmap), [existing requirements](REQUIREMENTS.md) and [evidence](evidence/EVIDENCE-PACK.md). Carry these decisions forward without reopening settled questions.

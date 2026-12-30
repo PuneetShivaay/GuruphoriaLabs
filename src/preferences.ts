@@ -1,6 +1,10 @@
 import { useState } from "react";
 import type { Language } from "./content";
 type Preferences = { language: Language; theme: "light" | "dark" };
+export const defaultPreferences: Preferences = {
+  language: "en",
+  theme: "light",
+};
 const key = "guruphorialabs.preferences.v1";
 export function readPreferences(): Preferences {
   let saved;
@@ -10,14 +14,9 @@ export function readPreferences(): Preferences {
     /* private browsing or damaged preference */
   }
   return {
-    language: saved?.language === "hi-Latn" ? "hi-Latn" : "en",
-    theme:
-      saved?.theme === "dark" || saved?.theme === "light"
-        ? saved.theme
-        : typeof window !== "undefined" &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light",
+    language:
+      saved?.language === "hi-Latn" ? "hi-Latn" : defaultPreferences.language,
+    theme: saved?.theme === "dark" ? "dark" : defaultPreferences.theme,
   };
 }
 export function usePreferences() {

@@ -2,6 +2,8 @@
 
 ## Milestone 14
 
+**Approved theme follow-up for [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16).** Founder requested light by default across labs. Initial preferences and data reset share the same default. Existing saved themes remain intact. Local pnpm check and 10 Chrome desktop and emulated mobile platform tests passed, including dark device emulation, explicit dark selection, reset and reload.
+
 **Understand and Plan.** Preserve JavaScript learning history and published routes while registering additional labs without exposing unfinished lessons. Local baseline on main at `19b7a40` with Node 24.19.0 and pnpm 11.25.0. Keep existing branding, classroom separation and engine loading.
 
 **Build.** [Lab registry](../src/labs/registry.ts) separates published capabilities from upcoming cards. JavaScript owns its [lesson assembly](../src/labs/javascript/catalogue.ts). The existing catalogue export and route base preserve consumers. No data migration or new engine.
