@@ -1,20 +1,18 @@
 # GuruphoriaLabs development handoff
 
-Updated 29 December 2026, IST. Start here and verify GitHub branch, merges and tags before continuing.
+Updated 30 December 2026, IST. Verify GitHub branch, merges and tags before continuing.
 
 ## Where we stopped
 
-Founder-approved [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) follow-up. Light is now the default across labs, including on dark devices and after a settings reset. Preserve saved preferences. Local pnpm check and 10 platform browser tests passed. Await founder review before merging.
+**M15 shared learning infrastructure passed local review on `feat/m15-shared-learning-infrastructure`.** The founder authorized publication for PR review. Wait for merge approval. No M16 work is authorized. [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) merged into main at `451f06d`, including the light default and steady autosave indicator. GitHub still resolves v1.0.0 to `efb400e`. No M15 release tag is due. Local pnpm check passed with 131 tests. All 76 desktop and emulated mobile Chrome cases passed with four workers.
 
-**M14 ready for PR review.** Founder approved the local playback fix and authorized publication of branch `feat/m14-multi-lab-foundation` based on `19b7a40`. Check GitHub for current PR and CI status. Stop before merging. M15 requires separate approval. Final local checks passed with 127 unit tests and 72 Chrome desktop and emulated mobile cases on four workers. Monitor the earlier shared-link timeout documented in evidence.
-
-1. Read [product decisions 1–6](docs/react-lab.md), [architecture 7](ARCHITECTURE.md#react-lab-architecture), [roadmap 8](ROADMAP.md#react-lab-roadmap), [existing requirements](REQUIREMENTS.md) and [evidence](evidence/EVIDENCE-PACK.md). Carry these decisions forward without reopening settled questions.
-2. Review [M14 results](evidence/EVIDENCE-PACK.md#milestone-14). Check /labs, resume a JavaScript lesson after reloading and confirm React and AI remain informational. No storage migration, engine changes or redesign. M15 will extract shared learning features after approval. The first complete React demonstration is lesson 5 at M18.
-3. Target v1.1.0 with all ten lessons. Reassess effort after M17 and M18. Keep advanced follow-ups in the roadmap. Update evidence and handoff every milestone. Require explicit permission before commits and PRs.
+1. Read the [M15 evidence](evidence/EVIDENCE-PACK.md#milestone-15), [architecture](ARCHITECTURE.md#m15-shared-learning-infrastructure), [requirements](REQUIREMENTS.md), [React decisions](docs/react-lab.md) and [roadmap](ROADMAP.md#react-lab-roadmap).
+2. Review Basic Execution locally. Seek with the keyboard, switch modes, edit an example and check its diagnostic. Enter Teacher Mode, switch lesson and language, then exit to the paused original draft. Existing JavaScript behaviour and branding should remain familiar.
+3. React and AI are still announcements. Only after separate approval, M16 will address bounded JSX parsing and worker execution. Reassess effort after M17 and M18. Keep all eight lifecycle stages documented as outcomes occur.
 
 ## Verified v1.0.0 baseline
 
-- GitHub main and local main matched the [PR #15 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/15) at `19b7a40`. The annotated [v1.0.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) resolves to its first parent `efb400e` from [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14). All original 13 milestones are merged. Never move published tags.
+- At the v1.0.0 documentation checkpoint, GitHub main and local main matched the [PR #15 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/15) at `19b7a40`. The annotated [v1.0.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) resolves to its first parent `efb400e` from [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14). All original 13 milestones are merged. Never move published tags.
 - [Production](https://guruphorialabs.netlify.app/) was verified during release. [Release workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52484831026). The [public PDF](evidence/GuruphoriaLabs-Evidence.pdf) is on main. Keep private submission material separate. The founder handles the form manually. No submission confirmation is recorded.
 - Preserve the local v1.0.0 reference archive under `evidence/private/GuruphoriaLabs-References/`. Archive future consolidated reports by release. Keep raw sessions and personal information private.
 
@@ -29,7 +27,7 @@ Guests start without sign-up. Both learning paths use the same lesson IDs. The 1
 ## Code and verification
 
 - Follow [AGENTS.md](AGENTS.md), [architecture](ARCHITECTURE.md) and [contributor checks](CONTRIBUTING.md). Use the pinned Node and pnpm versions. Run `pnpm install --frozen-lockfile` on fresh setup, then `pnpm dev --host 127.0.0.1`. Open the printed URL.
-- Routes live in `src/App.tsx`. Guest storage, data validation and progress controls live in `src/features/history`. Shared catalogue, playback and predictions live in `src/features`. JavaScript content, bilingual guidance and editor live in `src/labs/javascript/lesson`. Add prediction metadata for new examples. Keep language execution inside the [bounded interpreter](docs/call-stack-engine.md). Never evaluate learner input in the browser or pass it to native test fixtures.
+- Routes live in `src/App.tsx`. Guest storage, data validation and progress controls live in `src/features/history`. Shared catalogue, playback and predictions live in `src/features`. Shared editor, labels, diagnostics and navigation live in `src/features/learning`. JavaScript content, explanations and editor adapter live in `src/labs/javascript/lesson`. Add prediction metadata for new examples. Keep language execution inside the [bounded interpreter](docs/call-stack-engine.md). Never evaluate learner input in the browser or pass it to native test fixtures.
 - Run `pnpm check` then `pnpm test:browser` with Chrome and port 4175 available. Check `git diff --check`. Record failures and rechecks. Verify both GitHub Actions jobs on the final commit.
 - Use focused feat branches, meaningful commits and one review PR per milestone. Routine implementation decisions are delegated. Ask about changes to scope or teaching behaviour. Maintain this handoff, roadmap, README, brief, architecture, challenge checklist and sanitized evidence as relevant. Record Understand, Plan, Build, Test, Review, Document, Ship and Automate with actual links and outcomes. Keep raw chats, personal data and secrets private.
 

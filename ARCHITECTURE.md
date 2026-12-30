@@ -2,7 +2,7 @@
 
 ## React Lab architecture
 
-Section 7 · All 24 decisions approved for v1.1.0, M14 foundation ready for PR review. Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
+Section 7 · All 24 decisions approved for v1.1.0, M14 merged and M15 ready for PR review. Later capabilities remain planned. See [requirements](docs/react-lab.md) and [release sequence](ROADMAP.md#react-lab-roadmap).
 
 | Decision | Engineering constraint |
 |---|---|
@@ -32,6 +32,16 @@ Section 7 · All 24 decisions approved for v1.1.0, M14 foundation ready for PR r
 | 24. Records | Maintain decision rationale, alternatives, trade-offs, supported semantics, contributor guidance, evidence and version archives. |
 
 **Provisional limits for measurement.** Evaluate 100 interactions per session, 500 learner saves, 250 teacher saves, 50 playlists of 100 items, 10,000 prediction attempts, 2,000 assessment attempts and 20,000 React source characters. Preserve existing JS limits. Never silently discard named work.
+
+### M15 shared learning infrastructure
+
+Use the [learning components](src/features/learning) inside a lazy lesson route. The consuming lab imports the shared workbench stylesheet and adds subject-specific panels. Preserve the existing Guruphoria palette, typography, breakpoints and keyboard focus behaviour.
+
+- Provide stable lesson and example IDs, localized titles, a URL and ordered examples using [learning options](src/features/learning/options.ts). Example selection falls back to the first authored entry for unknown IDs. The mode selector accepts a subset. Keep the persisted mode names and speed options synchronized with validation.
+- The playback hook owns timeline length, index, speed and transport actions. [Controls](src/features/playback/Controls.tsx) expose the current step as slider value text. Each lab decides which steps exist and when to reset or mask results.
+- Lazy-load a lab editor adapter. Supply a stable CodeMirror syntax extension and edit callback, accessible name, initial source and active line to [SourceEditor](src/features/learning/SourceEditor.tsx). [Guidance](src/features/learning/Guidance.tsx) announces a diagnostic instead of revealing the normal explanation. The lab validates and interprets input.
+- [Classroom](src/features/teacher/Classroom.tsx) receives the lab catalogue and rendering callbacks. Entering from a lesson keeps learner state mounted and hidden. A direct teaching URL mounts only the teacher session. Teacher predictions have their own provider. The lab pauses playback before entering and excludes classroom and preview activity from guest storage.
+- JavaScript owns its editor language, fixture data, share parsing, prediction questions, completion conditions, queue and stack visuals, and simulation. Guest record validation remains tied to the published JavaScript catalogue until multi-lab history work. No schema migration in M15.
 
 ### M14 implementation boundary
 
