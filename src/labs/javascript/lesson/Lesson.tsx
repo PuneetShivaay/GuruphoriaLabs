@@ -584,6 +584,7 @@ function Workspace({
           language={language}
           lesson={lesson}
           example={example.id}
+          playing={player.running}
           busy={busy}
           stale={stale}
         />

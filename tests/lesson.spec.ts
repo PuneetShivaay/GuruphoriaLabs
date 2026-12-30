@@ -16,6 +16,32 @@ test("full screen preserves the current lesson position", async ({ page }) => {
   await button(page, "Exit fullscreen").click();
   await expect(page.getByText("Step 2 / 10")).toBeVisible();
 });
+test("autoplay keeps the save indicator steady and resumes the saved step", async ({
+  page,
+}) => {
+  const status = page.locator(".draft-status");
+  await page
+    .getByRole("combobox", { name: "Playback speed" })
+    .selectOption("2");
+  await button(page, "Play").click();
+  await expect(status).toHaveText("Autosave on");
+  const updates = await status.evaluateHandle((element) => {
+    const changes: string[] = [];
+    new MutationObserver(() => changes.push(element.textContent ?? "")).observe(
+      element,
+      { childList: true, subtree: true, characterData: true },
+    );
+    return changes;
+  });
+  await expect(page.getByText("Step 3 / 10")).toBeVisible({ timeout: 8000 });
+  expect(await updates.jsonValue()).toEqual([]);
+  await button(page, "Pause").click();
+  await expect(status).toHaveText("Draft saved locally");
+  const step = await page.getByText(/^Step \d+ \/ 10$/).innerText();
+  await page.reload();
+  await expect(page.getByText(step, { exact: true })).toBeVisible();
+  await expect(button(page, "Play")).toBeVisible();
+});
 test("a complete autoplay run records progress for this visit", async ({
   page,
 }, info) => {
