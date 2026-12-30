@@ -1,5 +1,43 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 14
+
+**Understand and Plan.** Preserve JavaScript learning history and published routes while registering additional labs without exposing unfinished lessons. Local baseline on main at `19b7a40` with Node 24.19.0 and pnpm 11.25.0. Keep existing branding, classroom separation and engine loading.
+
+**Build.** [Lab registry](../src/labs/registry.ts) separates published capabilities from upcoming cards. JavaScript owns its [lesson assembly](../src/labs/javascript/catalogue.ts). The existing catalogue export and route base preserve consumers. No data migration or new engine.
+
+**Test.** Sandbox loopback restrictions prevented the initial Playwright preview check. After stopping that preview and retrying with loopback access, all seven pre-change desktop catalogue and history checks passed. Captured a [compatibility fixture](../src/features/catalogue/__snapshots__/compatibility.test.ts.snap) before moving catalogue assembly. It covers 15 ordered URLs, lesson IDs and example IDs. The path still totals 77 minutes.
+
+| Local production build asset | Before (bytes) | M14 (bytes) |
+|---|---:|---:|
+| Entry JavaScript | 497,422 | 497,904 |
+| Lesson | 21,723 | 21,729 |
+| Simulation | 131,204 | 131,204 |
+| Editor | 402,742 | 402,742 |
+
+Uncompressed bundle sizes measure download payload before compression. They do not measure device latency. Entry gzip increased from 157.14 to 157.50 kB. Local `pnpm check` passed formatting, lint, strict typing, 127 tests across 11 files and production build. Initial Chrome run passed 69/70. The desktop fresh-browser sharing test timed out at five seconds waiting for the editor at curriculum.spec.ts:58. Mobile passed. Repeating the entire suite with four workers instead of six passed 70/70 Chrome desktop and emulated mobile tests including all 15 deep links, saved progress, backup, sharing and teacher isolation. No assertion or timeout changes. Cause of the first timeout remains unconfirmed. Firefox and physical devices were outside this local run.
+
+**Local review follow-up.** The founder observed blinking on autoplay. Chrome showed the draft label repeatedly switching between saving and saved while the editor stayed mounted. Keep the autosave indicator steady while playing and reserve its width. Preserve per-step writes and storage warnings. After the fix, the label and panel positions stayed stable during sampled playback at 390, 660 and 1440 px. Local pnpm check passed again. All 22 lesson and history Chrome checks passed, including the new pause and reload regression on desktop and emulated mobile. The 70-case run above predates this adjustment.
+
+**Final checks.** Planning `3f186a5`, registry and compatibility `3d479a5`, playback fix `ecfe412`. After moving icon selection to registration and clarifying names and draft status logic, pnpm check passed (127 tests) and all 72 Chrome desktop and emulated mobile cases passed on four workers.
+
+**Review and Document.** Founder approved the local playback fix and authorized a PR. Merge requires separate review. Inspect /labs, resume an edited JavaScript lesson and check that React and AI remain unavailable. See [architecture](../ARCHITECTURE.md#react-lab-architecture), [roadmap](../ROADMAP.md#react-lab-roadmap) and [handoff](../HANDOFF.md).
+
+**Automate and Ship.** Added [registry tests](../src/labs/registry.test.ts), [compatibility coverage](../src/features/catalogue/compatibility.test.ts) and [desktop and mobile route checks](../tests/catalogue.spec.ts) to existing test discovery. Check GitHub Actions on the review branch before merging. No production release or tag at this checkpoint.
+
+## React Lab planning · 29 December 2026
+
+Separate planning cycle for v1.1.0. The existing PDF records the JavaScript release.
+
+- **Understand** — Learners need to explain state updates, renders and effects through direct interaction. Teachers need replay and controlled answer reveal without changing guest progress. The founder requested continuity with JavaScript Lab.
+- **Plan** — Founder approved [sections 1–6](../docs/react-lab.md), [24 architecture decisions](../ARCHITECTURE.md#react-lab-architecture) and [all 12 roadmap recommendations](../ROADMAP.md#react-lab-roadmap). Validate batching at M18 before scaling to ten lessons. Reassess effort at M17 and M18.
+- **Review and Document** — Requirements approval is recorded in the decision table and [handoff](../HANDOFF.md). Local document review remains pending. GitHub main matched the [PR #15 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/15) at `19b7a40`. The v1.0.0 tag resolves to `efb400e`.
+- **Build, Test, Ship and Automate** — Pending for React Lab. Record actual results, regressions, review decisions and workflow links as each milestone proceeds. No React release, user trials or runtime verification claimed.
+
+Planning checks passed on the existing application with Node 24.19.0 and pnpm 11.25.0. pnpm check covered formatting, lint, types, unit tests and build. Local document targets resolved and the plan contains 10 lessons, 24 architecture decisions and 16 milestones. Browser tests were skipped for this documentation-only update.
+
+## v1.0.0 evidence
+
 [Download the four-page evidence PDF](GuruphoriaLabs-Evidence.pdf) · [Manual submission guide](../HACKATHON.md). This record summarizes the project sessions. Earlier discussion remains in the GeeksForGeeks conversation. Do not publish raw chats containing private information.
 
 ## Understand — initial discussion

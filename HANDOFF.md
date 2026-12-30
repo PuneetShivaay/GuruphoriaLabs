@@ -1,15 +1,24 @@
 # GuruphoriaLabs development handoff
 
-Updated 29 December 2026, IST. Start here in a new conversation. Check the live branch, pull request and tag state before relying on this snapshot.
+Updated 29 December 2026, IST. Start here and verify GitHub branch, merges and tags before continuing.
 
 ## Where we stopped
 
-- The founder merged [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14). All 13 development milestones are merged. The [v1.0.0](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) annotated tag, main and [production](https://guruphorialabs.netlify.app/) matched `efb400e56deb31a316f3ee272209ec0daa3c70b1` on 29 December 2026 IST. The [main workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52484831026) passed.
-- The updated [evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf) is 608,993 bytes. Use the updated copy from `feat/v1-release-record` for manual submission. The immutable release tag contains the earlier candidate PDF. See [submission checklist](HACKATHON.md).
-- The founder handles the form manually. No response or receipt has been recorded. Do not fill, upload or submit on their behalf.
-- If the founder has already merged or tagged, verify the remote and avoid duplicating work. Never move a published tag.
+**M14 ready for PR review.** Founder approved the local playback fix and authorized publication of branch `feat/m14-multi-lab-foundation` based on `19b7a40`. Check GitHub for current PR and CI status. Stop before merging. M15 requires separate approval. Final local checks passed with 127 unit tests and 72 Chrome desktop and emulated mobile cases on four workers. Monitor the earlier shared-link timeout documented in evidence.
 
-## Decisions to carry forward
+1. Read [product decisions 1–6](docs/react-lab.md), [architecture 7](ARCHITECTURE.md#react-lab-architecture), [roadmap 8](ROADMAP.md#react-lab-roadmap), [existing requirements](REQUIREMENTS.md) and [evidence](evidence/EVIDENCE-PACK.md). Carry these decisions forward without reopening settled questions.
+2. Review [M14 results](evidence/EVIDENCE-PACK.md#milestone-14). Check /labs, resume a JavaScript lesson after reloading and confirm React and AI remain informational. No storage migration, engine changes or redesign. M15 will extract shared learning features after approval. The first complete React demonstration is lesson 5 at M18.
+3. Target v1.1.0 with all ten lessons. Reassess effort after M17 and M18. Keep advanced follow-ups in the roadmap. Update evidence and handoff every milestone. Require explicit permission before commits and PRs.
+
+## Verified v1.0.0 baseline
+
+- GitHub main and local main matched the [PR #15 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/15) at `19b7a40`. The annotated [v1.0.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) resolves to its first parent `efb400e` from [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14). All original 13 milestones are merged. Never move published tags.
+- [Production](https://guruphorialabs.netlify.app/) was verified during release. [Release workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52484831026). The [public PDF](evidence/GuruphoriaLabs-Evidence.pdf) is on main. Keep private submission material separate. The founder handles the form manually. No submission confirmation is recorded.
+- Preserve the local v1.0.0 reference archive under `evidence/private/GuruphoriaLabs-References/`. Archive future consolidated reports by release. Keep raw sessions and personal information private.
+
+## Shipped JavaScript baseline
+
+### Decisions to carry forward
 
 Use **GuruphoriaLabs** as one word, the existing Guruphoria icon, blue palette, Poppins headings and Inter body. Preserve desktop, touch, light, dark, English and Hinglish support. Leave the separate Guruphoria reference repository alone. Use [BRAND.md](BRAND.md) for the reusable identity and [requirements](REQUIREMENTS.md) for the approved journeys. Keep the existing design unless the founder requests a change.
 
