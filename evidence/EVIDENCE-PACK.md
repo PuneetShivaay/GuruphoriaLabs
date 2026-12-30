@@ -1,5 +1,19 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 15
+
+30 December 2026 IST · Local review complete on `feat/m15-shared-learning-infrastructure`. GitHub confirmed [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16) merged at `451f06d`. The annotated v1.0.0 tag remains at `efb400e`.
+
+**Understand and Plan.** Future labs need familiar controls without inheriting JavaScript execution rules. Preserve learner drafts, the 15 published paths, light default, both languages and teacher isolation. See [scope](../ROADMAP.md#react-lab-roadmap).
+
+**Build.** Extracted [navigation and modes](../src/features/learning/LessonNavigation.tsx), [editor](../src/features/learning/SourceEditor.tsx), [guidance](../src/features/learning/Guidance.tsx), bilingual controls, responsive styles and [classroom sessions](../src/features/teacher/Classroom.tsx). Playback owns the timeline length. The slider exposes its current step to assistive technology. Backup validation and controls use the same allowed modes and speeds. JavaScript still owns execution, scoring inputs and visuals. No dependency or storage format changes.
+
+**Test and Review.** A new server-rendered learner test initially expected a bare text node. Updated the assertion to check learner content regardless of wrapper while preserving the negative teacher isolation assertion. Corrected formatting after the edit. Final `pnpm check` passed formatting, lint, strict types, 131 tests across 12 files and production build. [Lab-independent tests](../src/features/learning/learning.test.tsx) exercise a sample lesson, direct classroom entry, language fallback, mode subsets and escaped diagnostics. [History tests](../src/features/history/model.test.ts) cover valid and invalid persisted options.
+
+Local `pnpm test:browser --workers=4` passed all 76 Chrome cases across desktop and emulated mobile, including the [keyboard timeline](../tests/lesson.spec.ts), all 15 deep links, accessibility scans, editing, guest recovery and teacher isolation. Entry JS measured 498,013 bytes before compression. Editor and simulator remain separate chunks. Firefox, physical devices and live screen reader checks were not run. The founder approved M15 after local review.
+
+**Document, Ship and Automate.** Updated [architecture](../ARCHITECTURE.md#m15-shared-learning-infrastructure), roadmap, README and [handoff](../HANDOFF.md). Existing test discovery includes the new tests. Publication authorized for PR review. Check GitHub Actions before merge. No production release or tag at this milestone.
+
 ## Milestone 14
 
 **Approved theme follow-up for [PR #16](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/16).** Founder requested light by default across labs. Initial preferences and data reset share the same default. Existing saved themes remain intact. Local pnpm check and 10 Chrome desktop and emulated mobile platform tests passed, including dark device emulation, explicit dark selection, reset and reload.
