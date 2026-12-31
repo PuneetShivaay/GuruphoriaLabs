@@ -1,3 +1,4 @@
+import { LearnerTools, useStartingPoint } from "./LearnerTools";
 import { useLearnerPause } from "./classEntry";
 import { ExperimentTools } from "./ExperimentTools";
 import { useAutoRun } from "./useAutoRun";
@@ -29,6 +30,7 @@ import { RenderDiagram } from "./RenderDiagram";
 
 type Draft = {
   source: string;
+  speed?: number;
   dirty: boolean;
   answer: Attempt | undefined;
   index: number;
@@ -37,9 +39,16 @@ type Variant = 0 | 1 | 2;
 type Props = Progress & { lesson: Foundation };
 export function FoundationLesson(props: Props) {
   const { lesson, language } = props;
-  const [mode, setMode] = useState<LearningMode>("Learn");
-  const [variant, setVariant] = useState<Variant>(0);
-  const [saved, setSaved] = useState<Record<string, Draft>>({});
+  const start = useStartingPoint(lesson.id);
+  const [mode, setMode] = useState<LearningMode>(start?.mode ?? "Learn");
+  const [variant, setVariant] = useState<Variant>(
+    start?.variant === "2" ? 2 : start?.variant === "1" ? 1 : 0,
+  );
+  const [saved, setSaved] = useState<Record<string, Draft>>(() =>
+    start?.item
+      ? { [mode + variant]: { ...start.item, answer: undefined } }
+      : {},
+  );
   const key = mode + variant;
   const next = outline[Number(lesson.id)];
   const en = language === "en";
@@ -135,7 +144,12 @@ function Session({
   const busy = !!job && !result;
   const error = result && !result.ok ? result.error : undefined;
   const trace = result?.ok ? result.trace : [];
-  const player = usePlayback(trace.length, initial?.index ?? 0, 1600);
+  const player = usePlayback(
+    trace.length,
+    initial?.index ?? 0,
+    1600,
+    initial?.speed,
+  );
   const inactive = useLearnerPause(player);
   const singleClick = useRef(false);
   const frame = inspectFrame(trace, player.index, language);
@@ -183,7 +197,11 @@ function Session({
     run(source),
   );
   function select(next: LearningMode, index: Variant) {
-    change({ source, dirty: !job, index: player.index, answer }, next, index);
+    change(
+      { source, dirty: !job, index: player.index, speed: player.speed, answer },
+      next,
+      index,
+    );
   }
   const question =
     item.prompt?.[language] ??
@@ -211,6 +229,20 @@ function Session({
         language={language}
         original
         onChange={(next) => select(next, variant)}
+      />
+      <LearnerTools
+        current={{
+          scope: "react:" + lesson.id + ":" + variant,
+          calls: null,
+          clicks: lesson.clicks,
+          source,
+          mode,
+          index: player.index,
+          speed: player.speed,
+          dirty: !job,
+        }}
+        language={language}
+        inactive={inactive}
       />
       {experiment && (
         <ExperimentTools

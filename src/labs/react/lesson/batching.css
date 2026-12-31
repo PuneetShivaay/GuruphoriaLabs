@@ -369,3 +369,40 @@
 .batch-tree div {
   margin-top: 6px;
 }
+
+.react-tools {
+  align-items: center;
+  font-size: 0.875rem;
+}
+.react-tools a,
+.practice-share summary {
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+.practice-share[open] {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.practice-share pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 12rem;
+  overflow: auto;
+}
+.practice-share :is(label, svg) {
+  display: block;
+  margin: 0.75rem 0;
+  max-width: 100%;
+}
+.practice-share input {
+  max-width: 100%;
+}
+.practice-share a {
+  margin: 0.75rem;
+  display: inline-block;
+}

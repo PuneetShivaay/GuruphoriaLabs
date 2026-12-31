@@ -1,3 +1,5 @@
+import { PracticePreview } from "./Practice";
+import { useReactHistory, changeReact } from "../../../features/history/store";
 import { Classroom } from "../../../features/teacher/Classroom";
 import { ClassEntry } from "./classEntry";
 import { classLessons, readShared } from "./classMaterials";
@@ -15,19 +17,28 @@ export default function CoursePreview({ language }: { language: Language }) {
   const review = useReviewState();
   const { pathname, search, hash } = useLocation();
   const [variant, setVariant] = useState(0);
-  const [completed, setCompleted] = useState<string[]>([]);
+  const { completed } = useReactHistory();
   const lesson = courseLessons.find((item) => item.url === pathname);
   const id = lesson?.id ?? "5";
   const progress = {
     language,
     completed,
     finish: () =>
-      setCompleted((previous) =>
-        previous.includes(id) ? previous : [...previous, id],
-      ),
+      changeReact((h) => ({
+        ...h,
+        completed: [...new Set([...h.completed, id])],
+      })),
   };
   const initial = classLessons.find((item) => item.url === pathname);
   if (!initial) return <Navigate replace to="/labs" />;
+  if (hash.startsWith("#practice"))
+    return (
+      <PracticePreview
+        key={pathname + hash}
+        lesson={initial}
+        language={language}
+      />
+    );
   const params = new URLSearchParams(search);
   const direct = params.get("teach");
   const shared = direct && hash ? readShared(hash, id, direct) : null;

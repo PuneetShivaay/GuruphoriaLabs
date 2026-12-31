@@ -829,3 +829,153 @@ test("portable teacher files validate the lesson and wait for an explicit run", 
     "Welcome par roko",
   );
 });
+test("React bookmarks and paused steps survive backup, clear and restore", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await page.getByRole("slider").fill("5");
+  await page.getByRole("button", { name: /Bookmark lesson/ }).click();
+  await expect(page.locator(".react-tools > small")).toHaveText(
+    "Saved on this browser",
+  );
+  await page.locator(".react-tools a").first().click();
+  await page.reload();
+  await expect(page.getByText("Both labs · Preview · 0 / 25")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await button(page, "Export backup").click();
+  const path = await (await download).path();
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Clear all data").click();
+  await expect(page.getByText(/Resume · Learn/)).toHaveCount(0);
+  await page.getByLabel("Import backup").setInputFiles(path);
+  await expect(page.getByText(/Backup preview · v2/)).toBeVisible();
+  await button(page, "Merge").click();
+  await page.getByText(/Resume · Learn/).click();
+  await expect(page.getByRole("slider")).toHaveValue("5");
+  await expect(
+    page.getByRole("button", { name: /Bookmark lesson/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+test("practice files stay isolated until Save as Mine", async ({ page }) => {
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".practice-share summary").click();
+  const download = page.waitForEvent("download");
+  await page.getByText("Download experiment").click();
+  const file = await (await download).path();
+  await page.getByLabel("Import experiment").setInputFiles(file);
+  await expect(page.getByText(/Shared experiment/)).toBeVisible();
+  await button(page, "Run").click();
+  await expect(page.locator("article pre")).toContainText("Steps");
+  await button(page, "Save as Mine").click();
+  await expect(page.getByText("Saved to My progress")).toBeVisible();
+  await page
+    .locator("article")
+    .getByRole("link", { name: "My progress", exact: true })
+    .click();
+  await expect(
+    page.locator(".panel").first().getByText("☆ Bookmark"),
+  ).toHaveCount(1);
+});
+test("legacy React versions migrate once and stale tabs preserve the first writer", async ({
+  page,
+  context,
+}) => {
+  await openLesson(page);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("GuruphoriaLabs");
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction("experiments", "readwrite");
+          tx.objectStore("experiments").add({
+            version: 1,
+            id: crypto.randomUUID(),
+            scope: "react:5:replacement",
+            source: "function App(){return <p>Hello</p>}",
+            calls: 3,
+            clicks: 1,
+            at: 1,
+            note: "private",
+            name: "Old example",
+          });
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+        request.onerror = () => reject(request.error);
+      }),
+  );
+  await page.reload();
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.getByText("Old example")).toHaveCount(1);
+  const other = await context.newPage();
+  await openLesson(other);
+  await page.getByRole("button", { name: /Bookmark lesson/ }).click();
+  await expect(page.locator(".react-tools > small")).toHaveText(
+    "Local autosave",
+  );
+  await other.getByRole("button", { name: /Bookmark example/ }).click();
+  await expect(other.getByText(/another tab changed/)).toBeVisible();
+  await other.close();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: /Bookmark lesson/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: /Bookmark example/ }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await page.locator(".react-tools a").first().click();
+  await expect(page.getByText(/Old example ·/)).toHaveCount(1);
+});
+test("shared URLs exclude personal data and reject tampered fields", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: (text: string) => {
+          window.name = text;
+        },
+      },
+    }),
+  );
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await page.getByLabel("Private note").fill("secret note");
+  await page.locator(".practice-share summary").click();
+  await button(page, "Copy experiment link").click();
+  const link = await page.evaluate(() => window.name);
+  const data = JSON.parse(decodeURIComponent(link.split("#practice=")[1]!));
+  expect(Object.keys(data).sort()).toEqual([
+    "calls",
+    "kind",
+    "scope",
+    "source",
+    "version",
+  ]);
+  await page.goto(link);
+  await expect(button(page, "Save as Mine")).toBeVisible();
+  await page.goto(
+    link.split("#")[0] +
+      "#practice=" +
+      encodeURIComponent(JSON.stringify({ ...data, note: "tampered" })),
+  );
+  await expect(page.getByText(/Invalid React experiment/)).toBeVisible();
+  await page
+    .getByRole("link", { name: "React Lab", exact: true })
+    .last()
+    .click();
+  await page.locator(".react-tools a").first().click();
+  await expect(
+    page
+      .locator(".panel")
+      .first()
+      .getByRole("button", { name: /Bookmark/ }),
+  ).toHaveCount(0);
+});
