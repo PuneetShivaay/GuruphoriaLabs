@@ -1,6 +1,15 @@
+import { outline } from "./labs/react/catalogue";
+import { ReactOverview } from "./features/catalogue/ReactDiscovery";
 import { javascriptLab } from "./labs/registry";
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
-import { Link, Route, Routes, useLocation, useParams } from "react-router";
+import {
+  Navigate,
+  Link,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router";
 import { BookOpen } from "lucide-react";
 import { copy, lab, topics, type Copy, type Language } from "./content";
 import { usePreferences } from "./preferences";
@@ -16,9 +25,7 @@ const Lesson = lazy(() => import("./labs/javascript/lesson/Lesson"));
 const EffectsPreview = import.meta.env.DEV
   ? lazy(() => import("./labs/react/lesson/EffectsPreview"))
   : null;
-const CoursePreview = import.meta.env.DEV
-  ? lazy(() => import("./labs/react/lesson/CoursePreview"))
-  : null;
+const ReactCourse = lazy(() => import("./labs/react/lesson/ReactCourse"));
 type PageProps = {
   t: Copy;
   language: Language;
@@ -103,7 +110,9 @@ function Topic({ t, language, completed }: PageProps) {
 export function App() {
   const { history, settled, temporary: memory, full } = useGuest();
   const { completed, tour } = history;
-  const latest = history.drafts[0];
+  const latest =
+    history.drafts.find((d) => !completed.includes(d.lesson)) ??
+    history.drafts[0];
   const last = latest ? { id: latest.lesson, step: latest.step } : undefined;
   const setTour = (open: boolean) => changeGuest((h) => ({ ...h, tour: open }));
   const { prefs, update, temporary } = usePreferences();
@@ -176,16 +185,35 @@ export function App() {
                   }
                 />
               )}
-              {CoursePreview && (
-                <Route
-                  path="/preview/react/:module/:lesson"
-                  element={
+              <Route
+                path="/labs/react"
+                element={<ReactOverview language={language} />}
+              />
+              <Route
+                path="/labs/react/:module/:lesson"
+                element={
+                  outline.some((l) => l.url === location.pathname) ? (
                     <Suspense fallback={<h1>React Lab</h1>}>
-                      <CoursePreview language={language} />
+                      <ReactCourse language={language} />
                     </Suspense>
-                  }
-                />
-              )}
+                  ) : (
+                    <Missing t={t} />
+                  )
+                }
+              />
+              <Route
+                path="/preview/react/:module/:lesson"
+                element={
+                  <Navigate
+                    replace
+                    to={
+                      location.pathname.replace("/preview/", "/labs/") +
+                      location.search +
+                      location.hash
+                    }
+                  />
+                }
+              />
               <Route path="/" element={<Catalogue {...discovery} home />} />
               <Route path="/labs" element={<Catalogue {...discovery} />} />
               <Route

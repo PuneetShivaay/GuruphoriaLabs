@@ -8,30 +8,31 @@ import {
   toggleMark,
   useGuest,
 } from "../../../features/history/store";
-import { classLessons } from "./classMaterials";
+import { outline, reactJourney } from "../catalogue";
 export default function ReactProgress({ language }: { language: Language }) {
   const { settled: history } = useGuest();
   const h = history.react ?? blankReact;
   const en = language === "en";
   const lessonFor = (scope: string) =>
-    classLessons.find((l) => l.key === (scope.split(":")[1] ?? scope))!;
+    outline.find((l) => l.id === (scope.split(":")[1] ?? scope))!;
   function title(scope: string) {
     const lesson = lessonFor(scope);
     const variant = scope.split(":")[2];
-    const example = lesson.content.examples.find((e, i) =>
-      lesson.key === "5" ? e.id === variant : String(i) === variant,
-    );
-    return lesson.name + (example ? " · " + example.name[language] : "");
+    const example =
+      lesson.id === "5"
+        ? variant
+        : (en
+            ? ["Guided", "Practice", "Mistake"]
+            : ["Guide", "Practice", "Galti"])[Number(variant)];
+    return lesson.title + (example ? " · " + example : "");
   }
   const drafts = [...h.drafts].sort((a, b) => b.at - a.at);
-  const latest = drafts.find(
-    (d) => !h.completed.includes(lessonFor(d.scope).key),
-  );
+  const latest = reactJourney(h).draft;
   const js = history.drafts
     .filter((d) => !history.completed.includes(d.lesson))
     .sort((a, b) => b.at - a.at)[0];
   const next =
-    classLessons.find((l) => !h.completed.includes(l.key)) ??
+    outline.find((l) => !h.completed.includes(l.id)) ??
     published.find((t) => !history.completed.includes(t.content.id));
   const resume = en ? "Continue learning" : "Aage seekho";
   const draftUrl = (d: (typeof drafts)[number]) =>
@@ -40,9 +41,9 @@ export default function ReactProgress({ language }: { language: Language }) {
     <section className="panel">
       <div className="history-row">
         <strong>
-          {en ? "Both labs · Preview" : "Dono labs · Preview"} ·{" "}
+          {en ? "Both labs" : "Dono labs"} ·{" "}
           {history.completed.length + h.completed.length} /{" "}
-          {published.length + classLessons.length}
+          {published.length + outline.length}
         </strong>
         {js && (!latest || js.at > latest.at) ? (
           <Open
@@ -61,24 +62,24 @@ export default function ReactProgress({ language }: { language: Language }) {
       <div className="history-row">
         <h2>React Lab</h2>
         <strong>
-          {h.completed.length} / {classLessons.length}
+          {h.completed.length} / {outline.length}
         </strong>
       </div>
       <progress
         aria-label="React Lab"
         value={h.completed.length}
-        max={classLessons.length}
+        max={outline.length}
       />
       <p>
         {h.attempts.filter((a) => a.difference === -1).length} /{" "}
         {h.attempts.length} {en ? "correct predictions" : "sahi predictions"} ·{" "}
         {h.scores.length} {en ? "quizzes" : "quiz"}
       </p>
-      {classLessons.map((l) => (
-        <div key={l.key} className="module">
+      {outline.map((l) => (
+        <div key={l.id} className="module">
           <Link to={l.url}>
-            {l.key}. {l.name}
-            {h.completed.includes(l.key) ? " ✓" : ""}
+            {l.id}. {l.title}
+            {h.completed.includes(l.id) ? " ✓" : ""}
           </Link>
           {drafts
             .filter((d) => lessonFor(d.scope) === l)

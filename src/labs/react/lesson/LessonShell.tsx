@@ -67,8 +67,8 @@ export function LessonShell({
       <div className="lesson-top">
         <div>
           <div className="trail">
-            React Lab · Lesson {id.padStart(2, "0")} ·{" "}
-            {en ? "Local preview" : "Local demo"}
+            <Link to="/labs/react">React Lab</Link> · Lesson{" "}
+            {id.padStart(2, "0")} / {outline.length}
           </div>
           <div className="heading">
             <h1>{title} </h1>

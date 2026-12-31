@@ -1,8 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createServer, type ViteDevServer } from "vite";
-import { previewPath } from "../src/labs/react/lesson/batching";
+import { batchingPath } from "../src/labs/react/lesson/batching";
 
-// Exercise the development-only route without exposing it in a production build.
+// Use an isolated server for learner storage and development-only engine fixtures.
 let server: ViteDevServer;
 test.beforeAll(async () => {
   server = await createServer({
@@ -16,7 +16,7 @@ test.afterAll(async () => {
   await server?.close();
 });
 async function openLesson(page: Page) {
-  await page.goto(new URL(previewPath, server.resolvedUrls!.local[0]!).href);
+  await page.goto(new URL(batchingPath, server.resolvedUrls!.local[0]!).href);
   await expect(page.getByRole("slider")).toHaveAttribute("max", "10", {
     timeout: 15000,
   });
@@ -121,9 +121,9 @@ test("experiment updates the real worker, keeps edits and recovers from errors",
   await expect(slider).toBeEnabled();
   await expect(editor).toContainText("n + 1");
 });
-test("production keeps React preview unavailable", async ({ page }) => {
-  await page.goto(previewPath);
-  await expect(page.locator(".batching")).toHaveCount(0);
+test("production opens the React batching lesson", async ({ page }) => {
+  await page.goto(batchingPath);
+  await expect(page.getByRole("slider")).toHaveAttribute("max", "10");
   await expect(page.locator("main h1")).toBeVisible();
 });
 
@@ -181,7 +181,7 @@ test("foundation path separates props from commits and hides predictions", async
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   const slider = page.getByRole("slider");
@@ -214,7 +214,7 @@ test("counter and like button replay and preserve edited practice code", async (
 }) => {
   await page.goto(
     new URL(
-      "/preview/react/state-and-events/variables",
+      "/labs/react/state-and-events/variables",
       server.resolvedUrls!.local[0]!,
     ).href,
   );
@@ -312,10 +312,8 @@ test("effects separate committed UI, virtual title, stale dependencies and timer
   page,
 }) => {
   await page.goto(
-    new URL(
-      "/preview/react/effects/dependencies",
-      server.resolvedUrls!.local[0]!,
-    ).href,
+    new URL("/labs/react/effects/dependencies", server.resolvedUrls!.local[0]!)
+      .href,
   );
   const slider = page.getByRole("slider");
   const resource = page.locator(".render-flow .batch-column").last();
@@ -362,7 +360,7 @@ test("ten lessons connect through path, topic, prerequisite and JS links", async
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   await expect(page.locator(".course-topics")).toBeVisible({ timeout: 15000 });
@@ -378,7 +376,7 @@ test("ten lessons connect through path, topic, prerequisite and JS links", async
   await page.locator(".course-topics summary").click();
   await expect(
     page.getByText("Recommended first · Dependencies"),
-  ).toHaveAttribute("href", "/preview/react/effects/dependencies");
+  ).toHaveAttribute("href", "/labs/react/effects/dependencies");
   await expect(page.getByText("JavaScript · Timers")).toHaveAttribute(
     "href",
     "/labs/javascript/event-loop/zero-delay-timers",
@@ -395,7 +393,7 @@ test("module scores and interview confidence are independent of lesson completio
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   const panel = page.locator(".course-review");
@@ -437,7 +435,7 @@ test("prediction retries hide prior results and keep the first attempt", async (
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   await button(page, "Predict").click();
@@ -472,7 +470,7 @@ test("typed, multiple and boolean predictions use the practice example", async (
 }) => {
   await page.goto(
     new URL(
-      "/preview/react/state-and-events/variables",
+      "/labs/react/state-and-events/variables",
       server.resolvedUrls!.local[0]!,
     ).href,
   );
@@ -507,7 +505,7 @@ test("manual and debounced experiments compare outputs and recover the last good
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   await button(page, "Experiment").click();
@@ -740,7 +738,7 @@ test("direct classroom links, recording controls, keyboard settings and QR shari
   page,
 }) => {
   const url = new URL(
-    "/preview/react/effects/cleanup?teach=mistake",
+    "/labs/react/effects/cleanup?teach=mistake",
     server.resolvedUrls!.local[0]!,
   );
   await page.goto(url.href);
@@ -798,7 +796,7 @@ test("portable teacher files validate the lesson and wait for an explicit run", 
 }) => {
   await page.goto(
     new URL(
-      "/preview/react/fundamentals/jsx?teach=guided",
+      "/labs/react/fundamentals/jsx?teach=guided",
       server.resolvedUrls!.local[0]!,
     ).href,
   );
@@ -840,7 +838,7 @@ test("React bookmarks and paused steps survive backup, clear and restore", async
   );
   await page.locator(".react-tools a").first().click();
   await page.reload();
-  await expect(page.getByText("Both labs · Preview · 0 / 25")).toBeVisible();
+  await expect(page.getByText("Both labs · 0 / 25")).toBeVisible();
   const download = page.waitForEvent("download");
   await button(page, "Export backup").click();
   const path = await (await download).path();

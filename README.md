@@ -1,6 +1,6 @@
 # GuruphoriaLabs
 
-**Release status** · v1.0.0 includes JavaScript Lab. [React Lab](docs/react-lab.md) is planned for [v1.1.0](ROADMAP.md#react-lab-roadmap). The multi-lab foundation is merged. Shared learning infrastructure is merged. The [state and rendering engine](docs/react-jsx-engine.md#m17-state-and-rendering) merged in [PR #19](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/19). The [first four lessons](docs/react-jsx-engine.md#m20-foundation-lessons), [lessons 5–8](docs/react-jsx-engine.md#m21-state-and-communication), [lessons 9–10](docs/react-jsx-engine.md#m22-effects-lessons) and [effects inspector](docs/react-jsx-engine.md#m19-effects-and-cleanup) are available only on the development server.
+**Release status** · v1.0.0 includes JavaScript Lab. This branch integrates [React Lab](docs/react-lab.md) for [v1.1.0](ROADMAP.md#react-lab-roadmap). Open `/labs/react` to explore ten lessons in five topics. The standalone effects engine inspector remains development-only. See [HANDOFF.md](HANDOFF.md) for review and release status.
 
 [Live demo](https://guruphorialabs.netlify.app/) · [Verified release](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
 
@@ -20,7 +20,7 @@ Follow the [release runbook](docs/release-verification.md) for build identity, N
 
 1. At `/`, choose **Try Interactive Demo**, select each line in the order you expect and choose **Check prediction**. Pause, step forward and replay. The console should show Start → End → Promise → Timer. The demo records predictions without awarding lesson credit.
 2. Choose **Open full lesson**. Advance a few steps, select the GuruphoriaLabs logo and choose **Continue**. The example should reopen paused at the same step. The homepage also links to recent work and bookmarks.
-3. At `/labs`, check the 15 published JavaScript lessons (77 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. React and AI have no launch controls.
+3. At `/labs`, check the 15 published JavaScript lessons (77 minutes total). Start Lab opens the overview. Skip or reopen the tour, follow the recommended path or choose a topic. Search both labs, open React Lab by path or topic and resume a paused lesson from the homepage. AI Lab is listed as coming soon.
 
 ## Review curriculum and sharing
 

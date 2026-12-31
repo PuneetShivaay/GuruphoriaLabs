@@ -1,3 +1,6 @@
+import { ReactCard, LessonSearch } from "./ReactDiscovery";
+import { useReactHistory, useGuest } from "../history/store";
+import { outline, reactJourney } from "../../labs/react/catalogue";
 import { javascriptLab, upcomingLabs } from "../../labs/registry";
 import { Link } from "react-router";
 import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
@@ -15,11 +18,39 @@ export function Catalogue({
   const t = words[language],
     c = copy[language];
   const { started, done, next, count, step } = progress;
+  const react = useReactHistory();
+  const course = reactJourney(react);
+  const jsDraft = useGuest().history.drafts.find(
+    (d) => d.lesson === next.content.id,
+  );
+  const showReact =
+    course.started &&
+    (!started ||
+      (!course.done && (done || (course.draft?.at ?? 0) > (jsDraft?.at ?? 0))));
   const Title = home ? "h2" : "h1";
   return (
     <div className="discovery">
       {home && <Demo language={language} />}
-      {home && started && (
+      {home && showReact && (
+        <section className="resume panel">
+          <div>
+            <p className="label">
+              {course.done ? t.review : t.resume} · React ·{" "}
+              {react.completed.length}/{outline.length}
+            </p>
+            <h2>
+              {course.next.title}
+              {course.draft && " · " + t.step + " " + (course.draft.index + 1)}
+            </h2>
+            <small>{c.local}</small>
+          </div>
+          <Link className="primary" to={course.url}>
+            {course.done ? t.revisit : t.active}
+            <ArrowRight size={16} />
+          </Link>
+        </section>
+      )}
+      {home && started && !showReact && (
         <section className="resume panel">
           <div>
             <p className="label">
@@ -40,6 +71,7 @@ export function Catalogue({
       {home && <Recent language={language} />}
       <section>
         <Title>{c.labs}</Title>
+        <LessonSearch language={language} />
         <div className="lab-grid">
           <article className="panel">
             <div className="card-top">
@@ -74,6 +106,7 @@ export function Catalogue({
               {started && <Link to={lab}>{t.path}</Link>}
             </div>
           </article>
+          <ReactCard language={language} />
           {upcomingLabs.map(
             ({
               id,
@@ -151,6 +184,14 @@ export function Overview({
               : t.startLesson}
           <ArrowRight size={17} />
         </Link>
+        <p>
+          <Link className="crumb" to="/labs/react">
+            {language === "en"
+              ? "Apply these concepts in React Lab"
+              : "React Lab mein ye concepts aazmao"}{" "}
+            →
+          </Link>
+        </p>
         <aside>
           <button aria-expanded={tour} onClick={() => setTour(!tour)}>
             {tour ? t.tour + " · " + t.skip : t.replay}

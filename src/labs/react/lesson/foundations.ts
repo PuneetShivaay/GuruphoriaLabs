@@ -1,6 +1,7 @@
+import { outline } from "../catalogue";
 import { effectLessons } from "./effectLessons";
 import { pair, example, type Foundation } from "./examples";
-import { previewPath } from "./batching";
+export { outline } from "../catalogue";
 import { advancedLessons } from "./advancedLessons";
 const welcome = (name: string, greeting: string) => `function Welcome() {
   const name = "${name}";
@@ -58,11 +59,7 @@ const like = (
 }`;
 export const foundations: Foundation[] = [
   {
-    id: "1",
-    group: "Fundamentals",
-    title: "JSX and rendering",
-    url: "/preview/react/fundamentals/jsx",
-    minutes: 5,
+    ...outline[0]!,
     clicks: 0,
     goal: pair(
       "Trace a welcome message from JSX to the screen.",
@@ -115,11 +112,7 @@ export const foundations: Foundation[] = [
     ],
   },
   {
-    id: "2",
-    group: "Fundamentals",
-    title: "Props and component tree",
-    url: "/preview/react/fundamentals/props",
-    minutes: 6,
+    ...outline[1]!,
     clicks: 0,
     goal: pair(
       "Follow a student’s name and score from App into a card.",
@@ -172,11 +165,7 @@ export const foundations: Foundation[] = [
     ],
   },
   {
-    id: "3",
-    group: "State and events",
-    title: "Variables and state",
-    url: "/preview/react/state-and-events/variables",
-    minutes: 6,
+    ...outline[2]!,
     clicks: 2,
     goal: pair(
       "Click twice. Which value survives a new render?",
@@ -229,11 +218,7 @@ export const foundations: Foundation[] = [
     ],
   },
   {
-    id: "4",
-    group: "State and events",
-    title: "Events and snapshots",
-    url: "/preview/react/state-and-events/snapshots",
-    minutes: 7,
+    ...outline[3]!,
     clicks: 1,
     goal: pair(
       "Follow one Like click. What can its handler see?",
@@ -288,27 +273,6 @@ export const foundations: Foundation[] = [
 ];
 export const courseLessons = [
   ...foundations,
-  ...advancedLessons,
-  ...effectLessons,
-];
-export const outline: {
-  id: string;
-  title: string;
-  group: string;
-  url?: string;
-}[] = [
-  ...foundations.map(({ id, title, group, url }) => ({
-    id,
-    title,
-    group,
-    url,
-  })),
-  {
-    id: "5",
-    title: "State updates & batching",
-    group: "State updates",
-    url: previewPath,
-  },
   ...advancedLessons,
   ...effectLessons,
 ];

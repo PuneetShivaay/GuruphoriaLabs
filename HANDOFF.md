@@ -4,10 +4,22 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M26 · Progress, Storage and Sharing · Local review.** [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) merged at `3f61fe5`. The founder approved M25, committed locally as `6ec3fe1` on `feat/m25-react-classroom`. M26 is uncommitted. Wait for review before committing or starting M27. Keep the PR for M25–27 together. M28–29 cover verification and release.
+**M27 · Platform integration · PR review.** Branch `feat/m25-react-classroom` follows [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) at `3f61fe5`. M25 and M26 are committed locally as `6ec3fe1` and `1b484ef`. The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Wait for founder review before merging or starting M28.
+
+1. With `pnpm dev`, open [all labs](http://127.0.0.1:5173/labs). Search for useEffect and call stack. Check the two available labs and the AI announcement.
+2. Open [React Lab](http://127.0.0.1:5173/labs/react). Try the path or expand State updates and open Batching. Pause midway, return home and continue. Check [combined progress](http://127.0.0.1:5173/progress) and the JavaScript prerequisite links.
+3. Verify navigation in the phone layout, footer links and a shared classroom URL. Old lesson preview links redirect to the corresponding public lesson with query and fragment preserved.
+
+M27 pnpm check passed formatting, lint, type checking, 228 unit tests and the production build. Vite warned about the 515.14 kB main bundle. Seven of eight focused Chrome cases passed together. The mobile batching case timed out during page setup and passed alone in 4.5 seconds. Desktop and touch emulation covered search, navigation, paused resume, combined progress, old classroom URLs and unavailable routes. Full release and cross-browser checks remain for M28.
+
+**Release priorities.** M28 verifies the release candidate and public deep links. M29 updates the submission evidence PDF under 10 MB and aligns the public repository, release tag, live site and setup guide. Keep the eight lifecycle stages, model and capability evidence, AGENTS.md, tests and commit history accessible. Founder submits the form manually.
+
+**Later improvements.** Profile the main bundle, refine search synonyms and ranking, benchmark time estimates with learners and investigate the previous parallel browser timeout if it recurs. Keep these off the critical release path unless a regression appears.
+
+## M26 review reference
 
 1. Run `pnpm dev`. In [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) choose Experiment → Functional. Edit, run, pause, bookmark the example and save a named version with a private note. Reload [My progress](http://127.0.0.1:5173/progress) and resume. Confirm the code, speed and paused step. Ordinary lesson URLs start in Learn.
-2. Try an unfinished JavaScript lesson, then check Continue learning. The local preview counts 15 JavaScript and 10 React lessons. React stays out of the production catalogue until integration. Teacher activity and unsubmitted answers stay separate.
+2. Try an unfinished JavaScript lesson, then check Continue learning. The local preview counts 15 JavaScript and 10 React lessons. React joined the catalogue in M27. Teacher activity and unsubmitted answers stay separate.
 3. In Experiment → Share & import, download a file or copy a short link. Open it, edit and run, then use Save as Mine. Check that only the explicit copy enters saved experiments. Links use this server's origin. Localhost QR codes require a reachable origin on another device.
 4. Export a private backup before testing resets. Reset React progress and check that marks and saves remain. Import and merge twice. A conflicting React draft with different code is recovered as a named copy. A v1 JavaScript backup leaves React work alone. Replace requires confirmation.
 5. If another tab saved first, export the in-memory work before reloading. Reload and merge the backup. Data stays in the current browser profile and origin. [M26 evidence](evidence/EVIDENCE-PACK.md#milestone-26).

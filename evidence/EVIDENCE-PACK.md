@@ -1,5 +1,19 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 27
+
+31 December 2026 IST · Local integration on `feat/m25-react-classroom`. Founder approved M26, committed as `1b484ef` after M25 at `6ec3fe1`. Remote main was `3f61fe5` at the start of integration.
+
+**Understand and plan.** Make React accessible alongside JavaScript, keep existing links usable and preserve guest progress. Reserve broad release checks for M28 and final submission packaging for M29.
+
+**Build.** The [lab registry](../src/labs/registry.ts) enables React and keeps AI as an announcement. [React catalogue metadata](../src/labs/react/catalogue.ts) supplies ten lessons across five topics for the path, topic lists, lesson links and guest progress. The [discovery controls](../src/features/catalogue/ReactDiscovery.tsx) search both labs. [Routes](../src/App.tsx) load the React course on demand and redirect earlier lesson links with classroom or sharing parameters intact. The standalone effects inspector stays development-only. Added reciprocal lab links, compact lesson footers and a combined 25-lesson progress view.
+
+**Test and review.** The first unit run flagged the old preview-only URL assertion. Updated the [curriculum contract](../src/labs/react/lesson/foundations.test.ts) for ten distinct public routes. The rerun passed all 228 tests across 23 files.
+
+M27 pnpm check passed formatting, lint, type checking, 228 unit tests and the production build. Vite warned about the 515.14 kB main bundle. Seven of eight focused Chrome cases passed together. The mobile batching case timed out during page setup and passed alone in 4.5 seconds. Desktop and touch emulation covered search, navigation, paused resume, combined progress, old classroom URLs and unavailable routes. Full release and cross-browser checks remain for M28.
+
+**Document, ship and automate.** Updated [README](../README.md) and [handoff](../HANDOFF.md). Existing CI discovers the new [integration case](../tests/catalogue.spec.ts). The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Wait for founder review before merging or starting M28.
+
 ## Milestone 26
 
 31 December 2026 IST · Local review on `feat/m25-react-classroom` after M25 commit `6ec3fe1`. Remote main remains at `3f61fe5`.

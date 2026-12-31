@@ -2,7 +2,8 @@ import type { Language } from "../../../content";
 import type { TraceEvent, Result } from "../engine/model";
 import { failure } from "../engine/model";
 
-export const previewPath = "/preview/react/state-updates/batching";
+import { outline } from "../catalogue";
+export const batchingPath = outline[4]!.url;
 export type Strategy = "replacement" | "functional" | "mixed";
 export function counterSource(strategy: Strategy, calls = 3) {
   return [

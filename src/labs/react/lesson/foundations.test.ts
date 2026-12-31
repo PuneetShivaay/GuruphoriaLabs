@@ -69,7 +69,7 @@ test("the ten lessons have distinct links, ordered pairs and bilingual guidance"
   expect(new Set(outline.map((item) => item.url)).size).toBe(10);
   expect(new Set(outline.map((item) => item.group)).size).toBe(5);
   for (const item of outline)
-    expect(item.url).toMatch(/^\/preview\/react\/[^/]+\/[^/]+$/);
+    expect(item.url).toMatch(/^\/labs\/react\/[^/]+\/[^/]+$/);
   for (const lesson of courseLessons)
     for (const copy of [
       lesson.goal,

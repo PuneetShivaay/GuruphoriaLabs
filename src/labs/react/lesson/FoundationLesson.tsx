@@ -88,8 +88,8 @@ export function FoundationLesson(props: Props) {
         <span>
           ~{lesson.minutes} min ·{" "}
           {en
-            ? "Preview progress resets on reload. Drafts last until you leave this lesson."
-            : "Reload par progress reset hogi. Draft sirf is lesson tak rahega."}
+            ? "Resume saved drafts from My progress on this browser."
+            : "Isi browser mein Meri progress se draft kholo."}
         </span>
         {next?.url && <Link to={next.url}>{next.title} →</Link>}
       </div>

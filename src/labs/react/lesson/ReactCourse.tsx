@@ -9,11 +9,11 @@ import { useState } from "react";
 import { Navigate, useLocation } from "react-router";
 import type { Language } from "../../../content";
 import BatchingLesson from "./BatchingLesson";
-import { previewPath } from "./batching";
+import { batchingPath } from "./batching";
 import { courseLessons } from "./foundations";
 import { FoundationLesson } from "./FoundationLesson";
 
-export default function CoursePreview({ language }: { language: Language }) {
+export default function ReactCourse({ language }: { language: Language }) {
   const review = useReviewState();
   const { pathname, search, hash } = useLocation();
   const [variant, setVariant] = useState(0);
@@ -83,7 +83,7 @@ export default function CoursePreview({ language }: { language: Language }) {
           }}
         >
           <ReviewContext.Provider value={review}>
-            {pathname === previewPath ? (
+            {pathname === batchingPath ? (
               <BatchingLesson {...progress} />
             ) : lesson ? (
               <FoundationLesson key={id} {...progress} lesson={lesson} />

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import ReactProgress from "../../labs/react/lesson/ReactProgress";
 import { resetReact } from "./reactHistory";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -9,9 +9,7 @@ import { useGuest, changeGuest } from "./store";
 import { keyOf, exampleFor, reset, type Backup } from "./model";
 import { BackupTools } from "./BackupTools";
 import { Pin, Open, SaveForm, title } from "./Progress";
-const ReactProgress = import.meta.env.DEV
-  ? lazy(() => import("../../labs/react/lesson/ReactProgress"))
-  : null;
+
 type Props = {
   prefs: Backup["preferences"];
   update: (prefs: Backup["preferences"], clear?: boolean) => void;
@@ -44,11 +42,9 @@ export default function Progress({ prefs, update }: Props) {
         <h1>{t.progress}</h1>
         <p>{t.local}</p>
       </div>
-      {ReactProgress && (
-        <Suspense>
-          <ReactProgress language={language} />
-        </Suspense>
-      )}
+
+      <ReactProgress language={language} />
+
       <section className="panel">
         <div className="history-row">
           <h2>JavaScript Lab</h2>
