@@ -4,7 +4,28 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M27 · Platform integration · PR review.** Branch `feat/m25-react-classroom` follows [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) at `3f61fe5`. M25 and M26 are committed locally as `6ec3fe1` and `1b484ef`. The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Wait for founder review before merging or starting M28.
+**M29 · Pull request review.** On `feat/m28-release-verification`, M28 is committed locally as `18fb6e6` including the history hover fix. The founder approved M28. M29 contains documentation and the submission PDF. The founder approved publication in [PR #25](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/25). Wait for founder review before merging. No new tag or form submission.
+
+1. Review [GuruphoriaLabs-Evidence.pdf](evidence/GuruphoriaLabs-Evidence.pdf) (34 pages, 875,799 bytes), [release notes](docs/release-1.1.md) and [form guide](HACKATHON.md). Pages 1–6 summarize the eight stages, 7–30 contain historical session summaries and 31–34 list the 94 commits through M28.
+2. Review the combined M28–29 changes in PR #25. Check CI, especially the corrected two-lab demo assertion. Wait for merge approval.
+3. After merge, compare GitHub main and the Netlify release revision. Repeat the [release suite](docs/release-verification.md), check hover spacing and verify the public PDF hash. Tag the approved revision v1.1.0 only after verification and authorization.
+4. The founder submits the form manually. Use only the reviewed repository PDF. Private references are under `evidence/private/GuruphoriaLabs-References/v1.1.0-rc/`.
+
+PDF SHA-256 · `ECCC45E0642DA3A844CA34AD946E89085361528FBF714CDA12E17308A067F619`
+
+## M28 review reference
+
+**M28 · Release verification · Founder review.** [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24) merged into main at `0398e3ead1fcd671db9af8d6c50068ac05e6e77b`. [Production](https://guruphorialabs.netlify.app/) served this revision on 31 December 2026 IST. Six production Chrome checks passed across desktop and emulated touch in 59.6 seconds. See [M28 evidence](evidence/EVIDENCE-PACK.md#milestone-28).
+
+[Main CI](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52904275810) passed 132 Chrome cases and failed two because the demo assertion expected one progress bar. Firefox was skipped. The local correction in `tests/catalogue.spec.ts` checks zero credit separately on each lab card. Both Chrome cases passed locally. All eight focused Firefox checks passed against the local production build, covering the demo and release suite on desktop and emulated mobile. No physical-device, memory profiling or manual accessibility audit was performed. Include the correction in PR #25 and require a green run there. Local pnpm check passed with 228 unit tests and a 515.47 kB entry bundle warning. Formatting and lint also passed for the subsequent selector change.
+
+Local branch `feat/m28-release-verification` contains uncommitted test and documentation work. Wait for founder review before M29. Keep both milestones in PR #25. No release tag, push, PR or submission this milestone. Latest existing tag is v1.0.0.
+
+For a short review, open [React Lab](https://guruphorialabs.netlify.app/labs/react), try [Batching](https://guruphorialabs.netlify.app/labs/react/state-updates/batching) and check [My Progress](https://guruphorialabs.netlify.app/progress). In M29 refresh the evidence PDF under 10 MB, align the release documentation and verify the final deployed revision after merge. The founder submits the form manually.
+
+## M27 review reference
+
+**M27 · Platform integration · PR review.** Branch `feat/m25-react-classroom` follows [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) at `3f61fe5`. M25 and M26 are committed locally as `6ec3fe1` and `1b484ef`. The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Merged in PR #24.
 
 1. With `pnpm dev`, open [all labs](http://127.0.0.1:5173/labs). Search for useEffect and call stack. Check the two available labs and the AI announcement.
 2. Open [React Lab](http://127.0.0.1:5173/labs/react). Try the path or expand State updates and open Batching. Pause midway, return home and continue. Check [combined progress](http://127.0.0.1:5173/progress) and the JavaScript prerequisite links.
@@ -75,7 +96,7 @@ M26 verification passed 228 unit tests and 24 Firefox platform cases. Chrome pas
 ## Verified v1.0.0 baseline
 
 - At the v1.0.0 documentation checkpoint, GitHub main and local main matched the [PR #15 merge](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/15) at `19b7a40`. The annotated [v1.0.0 tag](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) resolves to its first parent `efb400e` from [PR #14](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/14). All original 13 milestones are merged. Never move published tags.
-- [Production](https://guruphorialabs.netlify.app/) was verified during release. [Release workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52484831026). The [public PDF](evidence/GuruphoriaLabs-Evidence.pdf) is on main. Keep private submission material separate. The founder handles the form manually. No submission confirmation is recorded.
+- [Production](https://guruphorialabs.netlify.app/) was verified during release. [Release workflow](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52484831026). The [v1.0.0 report](https://github.com/PuneetShivaay/GuruphoriaLabs/blob/19b7a40/evidence/GuruphoriaLabs-Evidence.pdf) is historical. Keep private submission material separate. The founder handles the form manually. No submission confirmation is recorded.
 - Preserve the local v1.0.0 reference archive under `evidence/private/GuruphoriaLabs-References/`. Archive future consolidated reports by release. Keep raw sessions and personal information private.
 
 ## Shipped JavaScript baseline
@@ -125,6 +146,6 @@ Local M9 checks passed with 83 unit tests and 46 Chrome desktop and emulated mob
 
 1. The founder should verify the workshop date, exact cutoff, eligibility and permitted file types in the signed-in form. Review historical Git author contact visibility privately.
 2. Use the [live site](https://guruphorialabs.netlify.app/), [public repository](https://github.com/PuneetShivaay/GuruphoriaLabs) and refreshed PDF. Retain confirmation privately and only record submission once confirmed.
-3. Learner feedback and physical-device checks remain follow-up work. No further release tag is required for this build.
+3. Learner feedback and physical-device checks remain follow-up work. The v1.0.0 instructions above are historical. Follow the M29 checklist for v1.1.0.
 
-Use the [roadmap](ROADMAP.md) for version boundaries. Learner validation, workshop dates and submission cutoff remain unverified. Do not infer submission from a source tag.
+Use the [roadmap](ROADMAP.md) for version boundaries. Workshop attendance was reported as 23 December. Confirm the exact cutoff and eligibility privately. Do not infer submission from a source tag.

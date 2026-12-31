@@ -91,10 +91,13 @@ main:has(.progress-page) {
 .guest button.history-link {
   background: transparent;
   text-align: left;
-  padding: 8px 0;
+  padding: 8px 16px;
   display: flex;
   justify-content: flex-start;
   font-size: 0.94rem;
+}
+.guest button.history-link:hover {
+  background: var(--soft);
 }
 .history-link svg {
   flex-shrink: 0;

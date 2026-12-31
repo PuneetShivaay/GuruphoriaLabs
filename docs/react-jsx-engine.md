@@ -22,7 +22,7 @@ Memo comparisons support memo or React.memo around one arrow component with shal
 
 ## M18 batching preview
 
-Run `pnpm dev` and open `/preview/react/state-updates/batching`. The development-only route loads [lesson 5](../src/labs/react/lesson/BatchingLesson.tsx) on demand. The lesson accepts one numeric count in App and a button with text. The worker validates JSX and returns a bounded trace. No learner HTML, attributes or event handlers are mounted in the browser.
+Run `pnpm dev` and open `/labs/react/state-updates/batching`. The public route loads [lesson 5](../src/labs/react/lesson/BatchingLesson.tsx) on demand. The lesson accepts one numeric count in App and a button with text. The worker validates JSX and returns a bounded trace. No learner HTML, attributes or event handlers are mounted in the browser.
 
 - Learn starts at the first commit. Click the preview or play the trace. Each call queues one update. The [diagram](../src/labs/react/lesson/BatchDiagram.tsx) uses [only the visible trace prefix](../src/labs/react/lesson/batching.ts) for state and output. Expand the tree to inspect the last render before the button changes. Rewind and replay keep the same interactions. Another click at the end extends the history.
 - Predict asks for the first click result and masks state, preview, timeline and line highlights until a choice. Retry conceals the result again.
@@ -77,9 +77,9 @@ The root must resolve to one supported element. The tag and attribute allowlists
 
 ## M20 foundation lessons
 
-Run `pnpm dev` and visit `/preview/react/fundamentals/jsx`. Use the learning path or the [review checklist](../HANDOFF.md#where-we-stopped) to follow the four examples. Lessons 1–4 each have Guided, Practice and Mistake variants. Predict hides the trace until a choice. Experiment reruns edited JSX through the restricted worker with the lesson’s fixed interaction sequence (zero, zero, two or one clicks on button index zero). Keep that button in edited counter examples. The diagram summarizes text and scalar inputs, without mounting learner markup.
+Run `pnpm dev` and visit `/labs/react/fundamentals/jsx`. Use the learning path or the [review checklist](../HANDOFF.md#where-we-stopped) to follow the four examples. Lessons 1–4 each have Guided, Practice and Mistake variants. Predict hides the trace until a choice. Experiment reruns edited JSX through the restricted worker with the lesson’s fixed interaction sequence (zero, zero, two or one clicks on button index zero). Keep that button in edited counter examples. The diagram summarizes text and scalar inputs, without mounting learner markup.
 
-[Lesson data](../src/labs/react/lesson/foundations.ts) defines the sources, distractors and teaching prompts. [Frame projection](../src/labs/react/lesson/frames.ts) reads only events up to the selected step. Render captures scalar values, queue and apply show pending work, and commit supplies visible text. The model illustrates the approved examples, without arbitrary layout or React scheduling. Progress is temporary. All five preview routes share the learning path. The M19 effects inspector remains separate.
+[Lesson data](../src/labs/react/lesson/foundations.ts) defines the sources, distractors and teaching prompts. [Frame projection](../src/labs/react/lesson/frames.ts) reads only events up to the selected step. Render captures scalar values, queue and apply show pending work, and commit supplies visible text. The model illustrates the approved examples, without arbitrary layout or React scheduling. All ten public lessons share the learning path and browser-local progress. The M19 effects inspector remains separate.
 
 ## M21 state and communication
 
@@ -101,19 +101,19 @@ In Learn, open Interview for a self-rating and Proficiency for the optional five
 
 Predict keeps a separate attempt history per example. Single and boolean choices submit immediately. Ordering, multiple selection and typed entries use Check answer. Typed answers compare trimmed text, never evaluated code. A multiple selection is normalized to option order before grading. Replay uses the existing trace. Retry hides the diagram, controls, feedback and review panels. [Local checklist](../HANDOFF.md#where-we-stopped).
 
-Completed scores and ratings live only for the current preview session. They do not write to JavaScript learner history or affect guided lesson completion.
+M26 stores submitted results and ratings in this browser. Unsubmitted answers remain temporary. They do not write to JavaScript learner history or affect guided lesson completion.
 
 ## M24 experiment workflow
 
-All ten React previews share [experiment tools](../src/labs/react/lesson/ExperimentTools.tsx). Manual Run is the default for edits. Auto-run is an opt-in 600 ms debounce for the active example. Edits invalidate playback and abort stale work. Cancelling disables automatic runs. Loading a version or running edited code starts paused. The original and current source use independent worker runs with the same click sequence and unmount settings. The comparison displays final text, virtual resources where applicable and trace length. The active diagram still follows the playback cursor.
+All ten React lessons share [experiment tools](../src/labs/react/lesson/ExperimentTools.tsx). Manual Run is the default for edits. Auto-run is an opt-in 600 ms debounce for the active example. Edits invalidate playback and abort stale work. Cancelling disables automatic runs. Loading a version or running edited code starts paused. The original and current source use independent worker runs with the same click sequence and unmount settings. The comparison displays final text, virtual resources where applicable and trace length. The active diagram still follows the playback cursor.
 
 Recover working code restores the last successful source and click configuration in the current mounted experiment, falling back to the authored code. Restore code always resets the example. Neither action executes source outside the restricted interpreter.
 
-[Saved versions](../src/labs/react/lesson/experiments.ts) are separate guest records in the same local database. Each explicit save adds a unique ID, schema version, lesson and example scope, source, replay counts, name, note and timestamp. Identical names do not overwrite earlier saves. Search covers names and notes in the selected example. Opened versions are validated and reinterpreted, with no stored executable output. The browser origin determines availability. Notes are local and visible to anyone using the same browser profile. React versions are outside the JavaScript profile backup. Automatic draft persistence and cross-lab backup integration belong to M26.
+[Saved versions](../src/labs/react/lesson/experiments.ts) are separate guest records in the same local database. Each explicit save adds a unique ID, schema version, lesson and example scope, source, replay counts, name, note and timestamp. Identical names do not overwrite earlier saves. Search covers names and notes in the selected example. Opened versions are validated and reinterpreted, with no stored executable output. The browser origin determines availability. Notes are local and visible to anyone using the same browser profile. Format 2 backups include both labs, notes and drafts. A format 1 restore leaves React data intact. Shared experiments exclude notes and scores.
 
 ## M25 classroom
 
-Select Teacher Mode in a React preview, or append `?teach=guided`, `?teach=practice` or `?teach=mistake`. Batching uses replacement, functional and mixed. Optional `lang=hi-Latn` selects Hinglish. [Review walkthrough](../HANDOFF.md#where-we-stopped).
+Select Teacher Mode in a React lesson, or append `?teach=guided`, `?teach=practice` or `?teach=mistake`. Batching uses replacement, functional and mixed. Optional `lang=hi-Latn` selects Hinglish. [Review walkthrough](../HANDOFF.md#where-we-stopped).
 
 The learner stays mounted but hidden and paused. A direct classroom URL starts without a learner workspace. The [teaching surface](../src/labs/react/lesson/ReactClassroom.tsx) uses prepared source, its own playback and a temporary list of up to 30 items. It never records learner attempts, completion or named saves. Editing clears results. Run uses the controlled worker. Checkpoints are lesson-specific phase stops. The independent comparison runs a curated example to its final outcome. Synchronized comparisons and persistent playlists remain follow-ups.
 

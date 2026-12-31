@@ -1,5 +1,7 @@
 # GuruphoriaLabs
 
+**v1.1.0 candidate** · The live product now includes 15 JavaScript and 10 React lessons, with browser-local guest learning and separate classroom sessions. [Release notes](docs/release-1.1.md)
+
 ## Approved expansion · v1.1.0
 
 Help learners with basic JavaScript explain React behaviour through ten interactive lessons. Preserve the familiar GuruphoriaLabs experience across independent learning and live teaching. Validate the approach with state batching before expanding the curriculum. Keep guest access free, browser-first and bilingual. Protect the existing JavaScript release and its saved work.
