@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { published } from "../src/features/catalogue/catalogue";
+import { outline } from "../src/labs/react/catalogue";
 
 const revision =
   process.env.RELEASE_SHA ??
@@ -55,5 +56,48 @@ test("all 15 public deep links reload and finish with the authored console lines
       await expect(page.getByText("Draft saved locally")).toBeVisible();
     });
   }
+  expect(errors).toEqual([]);
+});
+
+test("React lessons reload, run and persist completion without classroom credit", async ({
+  page,
+  baseURL,
+}) => {
+  test.setTimeout(150000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const slider = page.getByRole("slider");
+  for (const lesson of outline) {
+    await test.step(lesson.url, async () => {
+      expect((await page.goto(lesson.url))?.status()).toBe(200);
+      await expect(slider).toBeEnabled();
+      await page.reload();
+      await expect(page).toHaveURL(new URL(lesson.url, baseURL).href);
+      await expect(page.locator("meta[name=release-revision]")).toHaveAttribute(
+        "content",
+        revision,
+      );
+      await expect(slider).toBeEnabled();
+      if (lesson.id === "5") {
+        await slider.fill("5");
+        await page
+          .getByRole("button", { name: "Teacher Mode", exact: true })
+          .click();
+        await page.getByRole("button", { name: "Exit Teacher Mode" }).click();
+        await expect(slider).toHaveValue("5");
+      }
+      await slider.press("End");
+      await expect(page.locator(".react-tools > small")).toHaveText(
+        "Saved on this browser",
+      );
+    });
+  }
+  await page.goto("/progress");
+  await expect(
+    page.getByRole("progressbar", { name: "React Lab" }),
+  ).toHaveAttribute("value", String(outline.length));
+  await expect(
+    page.getByRole("progressbar", { name: "JavaScript Lab" }),
+  ).toHaveAttribute("value", "0");
   expect(errors).toEqual([]);
 });

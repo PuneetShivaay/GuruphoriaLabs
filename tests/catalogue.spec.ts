@@ -20,7 +20,10 @@ test("featured trace plays, pauses and opens the original lesson without credit"
     "Promise",
     "Timer",
   ]);
-  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "0");
+  for (const name of ["JavaScript Lab", "React Lab"]) {
+    const card = page.getByRole("article").filter({ hasText: name });
+    await expect(card.getByRole("progressbar")).toHaveAttribute("value", "0");
+  }
   await demo.getByRole("button", { name: "Replay demo" }).click();
   await expect(demo.locator(".demo-console code")).toHaveCount(0);
   await demo.getByRole("link").click();

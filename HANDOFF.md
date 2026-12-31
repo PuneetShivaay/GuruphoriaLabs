@@ -4,7 +4,17 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M27 · Platform integration · PR review.** Branch `feat/m25-react-classroom` follows [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) at `3f61fe5`. M25 and M26 are committed locally as `6ec3fe1` and `1b484ef`. The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Wait for founder review before merging or starting M28.
+**M28 · Release verification · Founder review.** [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24) merged into main at `0398e3ead1fcd671db9af8d6c50068ac05e6e77b`. [Production](https://guruphorialabs.netlify.app/) served this revision on 31 December 2026 IST. Six production Chrome checks passed across desktop and emulated touch in 59.6 seconds. See [M28 evidence](evidence/EVIDENCE-PACK.md#milestone-28).
+
+[Main CI](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52904275810) passed 132 Chrome cases and failed two because the demo assertion expected one progress bar. Firefox was skipped. The local correction in `tests/catalogue.spec.ts` checks zero credit separately on each lab card. Both Chrome cases passed locally. All eight focused Firefox checks passed against the local production build, covering the demo and release suite on desktop and emulated mobile. No physical-device, memory profiling or manual accessibility audit was performed. Include the correction in PR #25 and require a green run there. Local pnpm check passed with 228 unit tests and a 515.47 kB entry bundle warning. Formatting and lint also passed for the subsequent selector change.
+
+Local branch `feat/m28-release-verification` contains uncommitted test and documentation work. Wait for founder review before M29. Keep both milestones in PR #25. No release tag, push, PR or submission this milestone. Latest existing tag is v1.0.0.
+
+For a short review, open [React Lab](https://guruphorialabs.netlify.app/labs/react), try [Batching](https://guruphorialabs.netlify.app/labs/react/state-updates/batching) and check [My Progress](https://guruphorialabs.netlify.app/progress). In M29 refresh the evidence PDF under 10 MB, align the release documentation and verify the final deployed revision after merge. The founder submits the form manually.
+
+## M27 review reference
+
+**M27 · Platform integration · PR review.** Branch `feat/m25-react-classroom` follows [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) at `3f61fe5`. M25 and M26 are committed locally as `6ec3fe1` and `1b484ef`. The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Merged in PR #24.
 
 1. With `pnpm dev`, open [all labs](http://127.0.0.1:5173/labs). Search for useEffect and call stack. Check the two available labs and the AI announcement.
 2. Open [React Lab](http://127.0.0.1:5173/labs/react). Try the path or expand State updates and open Batching. Pause midway, return home and continue. Check [combined progress](http://127.0.0.1:5173/progress) and the JavaScript prerequisite links.

@@ -14,7 +14,7 @@ Free interactive lessons for technical learners and teachers. The first JavaScri
 
 ## Release verification
 
-Follow the [release runbook](docs/release-verification.md) for build identity, Netlify previews, all 15 deep links, accessibility, browser checks and rollback. Build from a Git checkout. Use a disposable browser profile for release checks.
+Follow the [release runbook](docs/release-verification.md) for build identity, Netlify previews, all 25 lesson deep links, accessibility, browser checks and rollback. Build from a Git checkout. Use a disposable browser profile for release checks.
 
 ## Review the homepage and catalogue
 

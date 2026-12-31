@@ -1,5 +1,19 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 28
+
+31 December 2026 IST · [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24) merged. GitHub main, the clean checkout used as the verification base and [Netlify production](https://guruphorialabs.netlify.app/) agreed on [0398e3e](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/0398e3ead1fcd671db9af8d6c50068ac05e6e77b).
+
+**Understand and plan.** Verify the deployed two-lab experience with fresh guest profiles. Reuse the merged revision’s automation for regression coverage. Prioritize direct access, playback, progress and classroom isolation for the hackathon.
+
+**Build and automate.** Extended the [release suite](../tests/release.spec.ts) with the ten published React lessons from the catalogue. The existing remote test configuration selects this suite and checks the expected revision. No application or deployment changes.
+
+**Test and review.** Six production checks passed in 59.6 seconds across desktop and touch-emulated Chrome. Both profiles loaded the homepage and all 25 lesson routes directly and after refresh. All 15 JavaScript lessons reached their authored console output and saved locally. The React run restored step 5 after leaving Teacher Mode and recorded 10/10 React and 0/15 JavaScript completions in its isolated profile. Neither lesson loop recorded an uncaught page error.
+
+[Main CI](https://github.com/PuneetShivaay/GuruphoriaLabs/actions/runs/52904275810) passed 132 Chrome cases and failed two because the demo assertion expected one progress bar. Firefox was skipped. The local correction in `tests/catalogue.spec.ts` checks zero credit separately on each lab card. Both Chrome cases passed locally. All eight focused Firefox checks passed against the local production build, covering the demo and release suite on desktop and emulated mobile. No physical-device, memory profiling or manual accessibility audit was performed. Include the correction in PR #25 and require a green run there. Local pnpm check passed with 228 unit tests and a 515.47 kB entry bundle warning. Formatting and lint also passed for the subsequent selector change.
+
+**Document and ship.** Updated the [release runbook](../docs/release-verification.md), README and [handoff](../HANDOFF.md). This verifies the deployed PR #24 merge only. M28 remains local for founder review. Hold PR #25 for M28–29 and repeat the revision check after the final merge.
+
 ## Milestone 27
 
 31 December 2026 IST · Local integration on `feat/m25-react-classroom`. Founder approved M26, committed as `1b484ef` after M25 at `6ec3fe1`. Remote main was `3f61fe5` at the start of integration.
