@@ -1,5 +1,7 @@
 # GuruphoriaLabs product requirements
 
+**v1.1.0 candidate** · For the delivered two-lab scope, including progress, sharing and supported execution, see the release notes. Earlier milestone requirements remain as decision history. [Release notes](docs/release-1.1.md)
+
 ## Approved React Lab expansion
 
 [Sections 1–6](docs/react-lab.md) define the approved React requirements and decision record. [Section 7](ARCHITECTURE.md#react-lab-architecture) specifies technical constraints. [Section 8](ROADMAP.md#react-lab-roadmap) governs v1.1.0 scope and follow-ups. React remains informational in v1.0.0 until release verification and approval.

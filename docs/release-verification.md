@@ -4,7 +4,7 @@ Use [the evidence pack](../evidence/EVIDENCE-PACK.md) for observed results. Trea
 
 ## Verified baseline
 
-On 29 December 2026 IST the production origin served the v0.9.0 revision 9d4a9d4546d68bab829794f415ff651babf4d513. Both desktop and touch checks passed. For M13 compare the preview with the PR head and the published site with the subsequent main merge. A previous production result cannot certify the new merge.
+The [M28 report](../evidence/EVIDENCE-PACK.md#milestone-28) verifies the PR #24 merge at 0398e3e. Before tagging v1.1.0, repeat the six remote checks against the new main revision after PR #25. Confirm that all 25 lesson routes resolve, that history links have hover padding and that the uploaded PDF matches the repository copy.
 
 ## Build and identify the candidate
 

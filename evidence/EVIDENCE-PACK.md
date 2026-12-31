@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 29
+
+31 December 2026 IST · [Submission PDF](GuruphoriaLabs-Evidence.pdf) · [Release notes](../docs/release-1.1.md) · [Manual submission guide](../HACKATHON.md)
+
+**Understand and plan.** The founder approved M28 and requested one public-safe PDF below 10 MB, updated documentation and a local review before PR #25. M28 was committed locally as `18fb6e6` including the history hover correction.
+
+**Build and document.** Codex based on GPT-6 used the PDF skill, Git, Playwright, Chrome printing, Poppler and pypdf. The report includes the eight lifecycle stages, capabilities, verified production examples, sanitized session summaries and 94 Git entries through M28. Earlier model variants, per-message timestamps, effort and token totals remain unavailable. The founder reported attending on 23 December.
+
+**Test and review.** Captured the homepage, batching and classroom views at the deployed PR #24 revision. The 34-page PDF is 875,799 bytes. Checked rendered page previews, layout bounds, stage headings, the last commit and 255 HTTPS annotations. Links were checked for protocol, not individually visited. The report excludes raw chats and sign-in data. Private archive copies remain ignored.
+
+**Ship and automate.** The [M28 results](#milestone-28) cover the previous deployment. The founder approved publication in [PR #25](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/25). Wait for review, a green workflow and post-merge production verification before tagging v1.1.0. The founder submits manually. Match the uploaded PDF to the repository using SHA-256 `ECCC45E0642DA3A844CA34AD946E89085361528FBF714CDA12E17308A067F619`.
+
 ## Milestone 28
 
 31 December 2026 IST · [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24) merged. GitHub main, the clean checkout used as the verification base and [Netlify production](https://guruphorialabs.netlify.app/) agreed on [0398e3e](https://github.com/PuneetShivaay/GuruphoriaLabs/commit/0398e3ead1fcd671db9af8d6c50068ac05e6e77b).
@@ -246,7 +258,7 @@ Planning checks passed on the existing application with Node 24.19.0 and pnpm 11
 
 ## v1.0.0 evidence
 
-[Download the four-page evidence PDF](GuruphoriaLabs-Evidence.pdf) · [Manual submission guide](../HACKATHON.md). This record summarizes the project sessions. Earlier discussion remains in the GeeksForGeeks conversation. Do not publish raw chats containing private information.
+[Download the original four-page evidence PDF](https://github.com/PuneetShivaay/GuruphoriaLabs/blob/19b7a40/evidence/GuruphoriaLabs-Evidence.pdf) · [Manual submission guide](../HACKATHON.md). This record summarizes the project sessions. Earlier discussion remains in the GeeksForGeeks conversation. Do not publish raw chats containing private information.
 
 ## Understand — initial discussion
 

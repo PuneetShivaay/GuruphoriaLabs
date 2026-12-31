@@ -1,10 +1,12 @@
 # GuruphoriaLabs
 
-**Release status** · v1.0.0 includes JavaScript Lab. This branch integrates [React Lab](docs/react-lab.md) for [v1.1.0](ROADMAP.md#react-lab-roadmap). Open `/labs/react` to explore ten lessons in five topics. The standalone effects engine inspector remains development-only. See [HANDOFF.md](HANDOFF.md) for review and release status.
+**v1.1.0 release candidate** · JavaScript Lab and React Lab are live. [Release notes](docs/release-1.1.md) cover verified functionality, supported syntax and the remaining publication steps. The latest published tag is v1.0.0.
 
-[Live demo](https://guruphorialabs.netlify.app/) · [Verified release](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
+[Live demo](https://guruphorialabs.netlify.app/) · [JavaScript baseline](https://github.com/PuneetShivaay/GuruphoriaLabs/tree/v1.0.0) · [Codex evidence PDF](evidence/GuruphoriaLabs-Evidence.pdf)
 
-Predict what JavaScript will print, follow each call and callback, then edit the code. Explore 15 lessons in English or Hinglish. Guests can resume in the same browser. Teachers can hide answers without changing learner history.
+Predict JavaScript output, trace a callback or inspect how React batches state updates. Explore 25 free lessons in English or Hinglish. Progress stays in this browser. Teacher Mode keeps demonstrations separate from student history.
+
+[JavaScript Lab · 15 lessons](https://guruphorialabs.netlify.app/labs/javascript) · [React Lab · 10 lessons](https://guruphorialabs.netlify.app/labs/react) · [My Progress](https://guruphorialabs.netlify.app/progress)
 
 [Guruphoria brand guide](BRAND.md) · Reusable colours, typography, logo, voice and CSS variables.
 
@@ -107,7 +109,7 @@ See [contributor instructions](CONTRIBUTING.md) and [agent guidance](AGENTS.md) 
 
 - [Project brief](PROJECT-BRIEF.md) covers product scope, costs and milestones.
 - [Technical architecture](ARCHITECTURE.md) records the ten approved decisions and module responsibilities.
-- [Approved roadmap](ROADMAP.md) maps 13 milestones to 10 planned versions and defines the review after each milestone.
+- [Approved roadmap](ROADMAP.md) covers 29 milestones across both labs and defines the review after each milestone.
 - [Product requirements](REQUIREMENTS.md) records approved learner journeys, the JavaScript curriculum and open decisions.
 - [Challenge checklist](HACKATHON.md) tracks the submission requirements.
 - [Lifecycle evidence](evidence/EVIDENCE-PACK.md) tracks work completed with Codex.
@@ -122,4 +124,4 @@ These images predate the final naming and branding decisions. They illustrate po
 
 These are static design proposals. The Live badge represents the intended launch state. Remove Open lab actions from unavailable cards. In the lesson, highlight the next line and keep timer status distinct from the queued callback. The predicted console order is Start, End, Timer.
 
-The [JavaScript Lab requirements](REQUIREMENTS.md#javascript-lab) target 15 lessons across call stack, event loop, Promises and async/await. Start learning with Call Stack. The homepage demo pairs a zero-delay timer with a Promise. The broader curriculum adds execution context, scope, hoisting and closures. The challenge window remains unconfirmed.
+The [JavaScript Lab requirements](REQUIREMENTS.md#javascript-lab) cover 15 lessons across call stack, event loop, Promises and async/await. Start learning with Call Stack. The homepage demo pairs a zero-delay timer with a Promise. The broader curriculum adds execution context, scope, hoisting and closures. See the [manual submission guide](HACKATHON.md) for timing and eligibility checks.
