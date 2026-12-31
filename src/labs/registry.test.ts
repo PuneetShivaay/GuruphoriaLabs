@@ -8,11 +8,13 @@ import {
   upcomingLabs,
 } from "./registry";
 
-test("only JavaScript is available for learning", () => {
-  expect(liveLabs.map((lab) => lab.id)).toEqual(["javascript"]);
+test("JavaScript and React are available for learning", () => {
+  expect(liveLabs.map((lab) => lab.id)).toEqual(["javascript", "react"]);
   expect(labPath(javascriptLab)).toBe("/labs/javascript");
-  expect(upcomingLabs.map((lab) => lab.id)).toEqual(["react", "ai"]);
-  for (const id of ["react", "ai", "unknown", "__proto__"]) {
+  expect(upcomingLabs.map((lab) => lab.id)).toEqual(["ai"]);
+  expect(supports("react", "state-queue")).toBe(true);
+  expect(supports("react", "call-stack")).toBe(false);
+  for (const id of ["ai", "unknown", "__proto__"]) {
     expect(supports(id, "learn")).toBe(false);
     expect(supports(id, "progress")).toBe(false);
   }

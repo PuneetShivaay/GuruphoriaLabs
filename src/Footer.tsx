@@ -55,7 +55,7 @@ const socials = [
 ] as const;
 
 export function Footer({ language }: { language: Language }) {
-  const compact = useMatch(lab + "/:topic/:lesson");
+  const compact = useMatch("/labs/:lab/:topic/:lesson");
   const t = copy[language];
   const en = language === "en";
   return (
@@ -115,6 +115,7 @@ export function Footer({ language }: { language: Language }) {
           <div className="footer-links">
             <h2>{t.labs}</h2>
             <Link to={lab}>JavaScript Lab</Link>
+            <Link to="/labs/react">React Lab</Link>
             <Link to="/labs">{en ? "All Labs" : "Saare Labs"}</Link>
             <Link to="/progress">{t.progress}</Link>
           </div>

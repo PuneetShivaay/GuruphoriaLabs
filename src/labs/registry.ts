@@ -57,23 +57,35 @@ export const javascriptLab = {
     "event-loop",
   ],
 } as const satisfies Lab;
+export const reactLab = {
+  id: "react",
+  status: "published",
+  capabilities: [
+    "learn",
+    "predict",
+    "experiment",
+    "teacher",
+    "playback",
+    "progress",
+    "sharing",
+    "component-tree",
+    "state-queue",
+    "effects",
+  ],
+  name: "React Lab",
+  icon: Atom,
+  iconSize: 31,
+  level: "intermediate",
+  concepts: ["JSX", "Props", "State", "Effects"],
+  description: {
+    en: "See how state changes trigger renders and update the page.",
+    "hi-Latn":
+      "Dekho kaise state badalne par React render karta hai aur page update hota hai.",
+  },
+} as const;
 export const labs = registerLabs([
   javascriptLab,
-
-  {
-    id: "react",
-    status: "upcoming",
-    name: "React Lab",
-    icon: Atom,
-    iconSize: 31,
-    level: "intermediate",
-    concepts: ["State", "Props", "Rendering"],
-    description: {
-      en: "See how state changes trigger renders and update the page.",
-      "hi-Latn":
-        "Dekho kaise state badalne par React render karta hai aur page update hota hai.",
-    },
-  },
+  reactLab,
   {
     id: "ai",
     status: "upcoming",

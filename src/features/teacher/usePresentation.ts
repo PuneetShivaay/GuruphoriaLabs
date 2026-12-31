@@ -6,6 +6,7 @@ export function usePresentation(
   player: ReturnType<typeof usePlayback>,
   length: number,
   lines: number,
+  shortcuts = true,
 ) {
   const [guide, setGuide] = useState(false);
   const [visible, setVisible] = useState(0);
@@ -23,7 +24,7 @@ export function usePresentation(
     if (!all && visible < lines) setVisible(visible + 1);
   }
   useEffect(() => {
-    if (!active) return;
+    if (!active || !shortcuts) return;
     function handle(event: KeyboardEvent) {
       if (
         event.defaultPrevented ||
@@ -44,7 +45,7 @@ export function usePresentation(
       if (
         key === " " &&
         target instanceof Element &&
-        target.closest("button,a")
+        target.closest("button,a,summary")
       )
         return;
       if (
@@ -78,12 +79,16 @@ export function usePresentation(
     }
     window.addEventListener("keydown", handle);
     return () => window.removeEventListener("keydown", handle);
-  }, [active, player, length, all, lines]);
+  }, [active, player, length, all, lines, shortcuts]);
   return {
     guide: !active || guide,
     toggleGuide: () => setGuide(!guide),
     all: !active || all,
     toggleOutput,
+    hideOutput: () => {
+      setVisible(0);
+      setAll(false);
+    },
     visible,
     reveal,
     cover,

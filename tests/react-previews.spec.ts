@@ -1,8 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createServer, type ViteDevServer } from "vite";
-import { previewPath } from "../src/labs/react/lesson/batching";
+import { batchingPath } from "../src/labs/react/lesson/batching";
 
-// Exercise the development-only route without exposing it in a production build.
+// Use an isolated server for learner storage and development-only engine fixtures.
 let server: ViteDevServer;
 test.beforeAll(async () => {
   server = await createServer({
@@ -16,7 +16,7 @@ test.afterAll(async () => {
   await server?.close();
 });
 async function openLesson(page: Page) {
-  await page.goto(new URL(previewPath, server.resolvedUrls!.local[0]!).href);
+  await page.goto(new URL(batchingPath, server.resolvedUrls!.local[0]!).href);
   await expect(page.getByRole("slider")).toHaveAttribute("max", "10", {
     timeout: 15000,
   });
@@ -121,9 +121,9 @@ test("experiment updates the real worker, keeps edits and recovers from errors",
   await expect(slider).toBeEnabled();
   await expect(editor).toContainText("n + 1");
 });
-test("production keeps React preview unavailable", async ({ page }) => {
-  await page.goto(previewPath);
-  await expect(page.locator(".batching")).toHaveCount(0);
+test("production opens the React batching lesson", async ({ page }) => {
+  await page.goto(batchingPath);
+  await expect(page.getByRole("slider")).toHaveAttribute("max", "10");
   await expect(page.locator("main h1")).toBeVisible();
 });
 
@@ -181,7 +181,7 @@ test("foundation path separates props from commits and hides predictions", async
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   const slider = page.getByRole("slider");
@@ -214,7 +214,7 @@ test("counter and like button replay and preserve edited practice code", async (
 }) => {
   await page.goto(
     new URL(
-      "/preview/react/state-and-events/variables",
+      "/labs/react/state-and-events/variables",
       server.resolvedUrls!.local[0]!,
     ).href,
   );
@@ -312,10 +312,8 @@ test("effects separate committed UI, virtual title, stale dependencies and timer
   page,
 }) => {
   await page.goto(
-    new URL(
-      "/preview/react/effects/dependencies",
-      server.resolvedUrls!.local[0]!,
-    ).href,
+    new URL("/labs/react/effects/dependencies", server.resolvedUrls!.local[0]!)
+      .href,
   );
   const slider = page.getByRole("slider");
   const resource = page.locator(".render-flow .batch-column").last();
@@ -362,7 +360,7 @@ test("ten lessons connect through path, topic, prerequisite and JS links", async
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   await expect(page.locator(".course-topics")).toBeVisible({ timeout: 15000 });
@@ -378,7 +376,7 @@ test("ten lessons connect through path, topic, prerequisite and JS links", async
   await page.locator(".course-topics summary").click();
   await expect(
     page.getByText("Recommended first · Dependencies"),
-  ).toHaveAttribute("href", "/preview/react/effects/dependencies");
+  ).toHaveAttribute("href", "/labs/react/effects/dependencies");
   await expect(page.getByText("JavaScript · Timers")).toHaveAttribute(
     "href",
     "/labs/javascript/event-loop/zero-delay-timers",
@@ -395,7 +393,7 @@ test("module scores and interview confidence are independent of lesson completio
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   const panel = page.locator(".course-review");
@@ -437,7 +435,7 @@ test("prediction retries hide prior results and keep the first attempt", async (
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   await button(page, "Predict").click();
@@ -472,7 +470,7 @@ test("typed, multiple and boolean predictions use the practice example", async (
 }) => {
   await page.goto(
     new URL(
-      "/preview/react/state-and-events/variables",
+      "/labs/react/state-and-events/variables",
       server.resolvedUrls!.local[0]!,
     ).href,
   );
@@ -507,7 +505,7 @@ test("manual and debounced experiments compare outputs and recover the last good
   page,
 }) => {
   await page.goto(
-    new URL("/preview/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
+    new URL("/labs/react/fundamentals/jsx", server.resolvedUrls!.local[0]!)
       .href,
   );
   await button(page, "Experiment").click();
@@ -679,4 +677,303 @@ test("blocked storage keeps the experiment editor usable", async ({ page }) => {
     "Storage unavailable",
   );
   await expect(page.getByRole("slider")).toBeEnabled();
+});
+
+test("React teaching pauses the learner and isolates edits, progress and reveals", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await button(page, "Functional").click();
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled();
+  const source = await page.locator(".cm-content").innerText();
+  await replaceReactSource(page, source.replaceAll("n + 1", "n + 4"));
+  await button(page, "Run").click();
+  await expect(slider).toBeEnabled();
+  await slider.fill("3");
+  await page.locator(".transport .play").click();
+  await button(page, "Teacher Mode").click();
+  const stage = page.locator(".react-class");
+  await expect(stage).toBeVisible();
+  await expect(stage.locator(".cm-content")).toContainText("n + 1");
+  await expect(
+    stage.locator(".batch-map,.guide,.up-next,.experiment-library"),
+  ).toHaveCount(0);
+  await button(page, "Checkpoint").click();
+  await button(page, "Show explanation").click();
+  await expect(stage.locator(".guide")).toBeVisible();
+  await expect(stage.locator(".batch-map")).toHaveCount(0);
+  await button(page, "Reveal all").click();
+  await expect(stage.locator(".batch-map")).toBeVisible();
+  const editor = stage.locator(".cm-content");
+  await editor.press("Control+a");
+  await page.keyboard.insertText(source.replaceAll("n + 1", "n + 2"));
+  await expect(slider).toBeDisabled();
+  await expect(stage.locator(".batch-map,.guide,.up-next")).toHaveCount(0);
+  await button(page, "Run").click();
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await button(page, "Reveal all").click();
+  await expect(stage.locator(".batch-preview")).toContainText("6");
+  await page.getByLabel("Compare example").selectOption("replacement");
+  await expect(
+    stage.locator(".batch-map,.guide,.class-comparison p"),
+  ).toHaveCount(0);
+  await button(page, "Show output").click();
+  await expect(stage.locator(".class-comparison p")).toContainText("1");
+  await page.getByText("Teaching sequence", { exact: false }).click();
+  await button(page, "Add current example").click();
+  await page.getByLabel("Class lesson").selectOption("10");
+  await expect(stage.locator("h1")).toContainText("Cleanup");
+  await stage.getByRole("button", { name: /1 · State updates/ }).click();
+  await expect(editor).toContainText("n + 2");
+  await button(page, "Exit Teacher Mode").click();
+  await expect(page.locator(".cm-content")).toContainText("n + 4");
+  await expect(page.locator(".transport .play")).toHaveText("Play");
+  await expect(slider).toHaveValue("3");
+  await expect(page.locator(".path-heading strong")).toHaveText("0 / 10");
+});
+test("direct classroom links, recording controls, keyboard settings and QR sharing", async ({
+  page,
+}) => {
+  const url = new URL(
+    "/labs/react/effects/cleanup?teach=mistake",
+    server.resolvedUrls!.local[0]!,
+  );
+  await page.goto(url.href);
+  const stage = page.locator(".react-class");
+  await expect(stage.locator("h1")).toContainText("Mistake");
+  await expect(page.locator(".learning-path")).toHaveCount(0);
+  await expect(page.getByRole("slider")).toBeEnabled();
+  await stage.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("slider")).toHaveValue("1");
+  await page.keyboard.press("o");
+  await expect(stage.locator(".render-flow")).toBeVisible();
+  await page.keyboard.press("g");
+  await expect(stage.locator(".guide")).toBeVisible();
+  await page.getByText("Shortcuts", { exact: true }).click();
+  await page.getByLabel("Enable shortcuts").uncheck();
+  await stage.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("slider")).toHaveValue("1");
+  await page.getByLabel("Display mode").selectOption("recording");
+  await page.getByLabel("Text size").selectOption("200");
+  await button(page, "Hide controls").click();
+  await expect(stage.locator(".teacher-tools,.transport")).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Text size").selectOption("100");
+  await page.locator(".class-share summary").click();
+  await expect(page.locator(".class-share svg")).toBeVisible();
+  const source = await stage.locator(".cm-content").innerText();
+  await replaceReactSource(page, source.replace("1000", "1200"));
+  const link = page.getByLabel("Classroom link");
+  expect(await link.inputValue()).not.toContain("#demo=");
+  await page.getByLabel("Include edited code").check();
+  const shared = await link.inputValue();
+  expect(shared).toContain("#demo=");
+  await page.goto(shared);
+  await expect(stage.locator(".cm-content")).toContainText("1200");
+  await expect(page.getByRole("slider")).toBeDisabled();
+  await button(page, "Run").click();
+  await expect(page.getByRole("slider")).toBeEnabled();
+  await button(page, "Exit Teacher Mode").click();
+  await expect(page.locator(".learning-path")).toBeVisible();
+  await page.goto(url.href + "#demo=invalid");
+  await expect(page.getByRole("alert")).toContainText(
+    "Invalid classroom example",
+  );
+});
+
+test("portable teacher files validate the lesson and wait for an explicit run", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/labs/react/fundamentals/jsx?teach=guided",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  const share = page.locator(".class-share");
+  await share.locator("summary").click();
+  const download = page.waitForEvent("download");
+  await button(page, "Save teacher file").click();
+  const saved = await download;
+  expect(saved.suggestedFilename()).toBe("react-1-guided.guruphoria.json");
+  await share.locator("input[type=file]").setInputFiles({
+    name: "invalid.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"version":2}'),
+  });
+  await expect(share.getByRole("status")).toContainText(
+    "Invalid classroom file",
+  );
+  await expect(page.locator(".cm-content")).toContainText("Asha");
+  await page.getByLabel("Class lesson").selectOption("2");
+  await share.locator("summary").click();
+  await share.locator("input[type=file]").setInputFiles(await saved.path());
+  await expect(page.locator("h1")).toContainText("JSX and rendering");
+  await expect(page.getByRole("slider")).toBeDisabled();
+  await button(page, "Run").click();
+  await expect(page.getByRole("slider")).toBeEnabled();
+  await page.getByLabel("Class language").selectOption("hi-Latn");
+  await expect(page.locator(".class-question")).toContainText(
+    "Welcome par roko",
+  );
+});
+test("React bookmarks and paused steps survive backup, clear and restore", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await page.getByRole("slider").fill("5");
+  await page.getByRole("button", { name: /Bookmark lesson/ }).click();
+  await expect(page.locator(".react-tools > small")).toHaveText(
+    "Saved on this browser",
+  );
+  await page.locator(".react-tools a").first().click();
+  await page.reload();
+  await expect(page.getByText("Both labs · 0 / 25")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await button(page, "Export backup").click();
+  const path = await (await download).path();
+  page.once("dialog", (dialog) => dialog.accept());
+  await button(page, "Clear all data").click();
+  await expect(page.getByText(/Resume · Learn/)).toHaveCount(0);
+  await page.getByLabel("Import backup").setInputFiles(path);
+  await expect(page.getByText(/Backup preview · v2/)).toBeVisible();
+  await button(page, "Merge").click();
+  await page.getByText(/Resume · Learn/).click();
+  await expect(page.getByRole("slider")).toHaveValue("5");
+  await expect(
+    page.getByRole("button", { name: /Bookmark lesson/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+test("practice files stay isolated until Save as Mine", async ({ page }) => {
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".practice-share summary").click();
+  const download = page.waitForEvent("download");
+  await page.getByText("Download experiment").click();
+  const file = await (await download).path();
+  await page.getByLabel("Import experiment").setInputFiles(file);
+  await expect(page.getByText(/Shared experiment/)).toBeVisible();
+  await button(page, "Run").click();
+  await expect(page.locator("article pre")).toContainText("Steps");
+  await button(page, "Save as Mine").click();
+  await expect(page.getByText("Saved to My progress")).toBeVisible();
+  await page
+    .locator("article")
+    .getByRole("link", { name: "My progress", exact: true })
+    .click();
+  await expect(
+    page.locator(".panel").first().getByText("☆ Bookmark"),
+  ).toHaveCount(1);
+});
+test("legacy React versions migrate once and stale tabs preserve the first writer", async ({
+  page,
+  context,
+}) => {
+  await openLesson(page);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("GuruphoriaLabs");
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction("experiments", "readwrite");
+          tx.objectStore("experiments").add({
+            version: 1,
+            id: crypto.randomUUID(),
+            scope: "react:5:replacement",
+            source: "function App(){return <p>Hello</p>}",
+            calls: 3,
+            clicks: 1,
+            at: 1,
+            note: "private",
+            name: "Old example",
+          });
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+        request.onerror = () => reject(request.error);
+      }),
+  );
+  await page.reload();
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await expect(page.getByText("Old example")).toHaveCount(1);
+  const other = await context.newPage();
+  await openLesson(other);
+  await page.getByRole("button", { name: /Bookmark lesson/ }).click();
+  await expect(page.locator(".react-tools > small")).toHaveText(
+    "Local autosave",
+  );
+  await other.getByRole("button", { name: /Bookmark example/ }).click();
+  await expect(other.getByText(/another tab changed/)).toBeVisible();
+  await other.close();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: /Bookmark lesson/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: /Bookmark example/ }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await page.locator(".react-tools a").first().click();
+  await expect(page.getByText(/Old example ·/)).toHaveCount(1);
+});
+test("shared URLs exclude personal data and reject tampered fields", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: (text: string) => {
+          window.name = text;
+        },
+      },
+    }),
+  );
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await page.locator(".experiment-library summary").click();
+  await page.getByLabel("Private note").fill("secret note");
+  await page.locator(".practice-share summary").click();
+  await button(page, "Copy experiment link").click();
+  const link = await page.evaluate(() => window.name);
+  const data = JSON.parse(decodeURIComponent(link.split("#practice=")[1]!));
+  expect(Object.keys(data).sort()).toEqual([
+    "calls",
+    "kind",
+    "scope",
+    "source",
+    "version",
+  ]);
+  await page.goto(link);
+  await expect(button(page, "Save as Mine")).toBeVisible();
+  await page.goto(
+    link.split("#")[0] +
+      "#practice=" +
+      encodeURIComponent(JSON.stringify({ ...data, note: "tampered" })),
+  );
+  await expect(page.getByText(/Invalid React experiment/)).toBeVisible();
+  await page
+    .getByRole("link", { name: "React Lab", exact: true })
+    .last()
+    .click();
+  await page.locator(".react-tools a").first().click();
+  await expect(
+    page
+      .locator(".panel")
+      .first()
+      .getByRole("button", { name: /Bookmark/ }),
+  ).toHaveCount(0);
 });

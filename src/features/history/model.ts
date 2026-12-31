@@ -1,3 +1,4 @@
+import { reactSchema, mergeReact, blankReact } from "./reactHistory";
 import { learningModes, playbackSpeeds } from "../learning/options";
 import { z } from "zod";
 import { published } from "../catalogue/catalogue";
@@ -79,6 +80,7 @@ function unique<T>(list: T[], key: (item: T) => string) {
   return new Set(list.map(key)).size === list.length;
 }
 export const historySchema = z.strictObject({
+  react: reactSchema.optional(),
   completed: z
     .array(lesson)
     .max(500)
@@ -101,26 +103,34 @@ export const historySchema = z.strictObject({
     .refine((a) => unique(a, (s) => s.uid)),
   tour: z.boolean(),
 });
-export const backupSchema = z.strictObject({
-  product: z.literal("GuruphoriaLabs"),
-  format: z.literal(1),
-  preferences: z.strictObject({
-    language: z.enum(["en", "hi-Latn"]),
-    theme: z.enum(["light", "dark"]),
-  }),
-  history: historySchema,
-});
+export const backupSchema = z
+  .strictObject({
+    product: z.literal("GuruphoriaLabs"),
+    format: z.union([z.literal(1), z.literal(2)]),
+    preferences: z.strictObject({
+      language: z.enum(["en", "hi-Latn"]),
+      theme: z.enum(["light", "dark"]),
+    }),
+    history: historySchema,
+  })
+  .refine((b) => (b.format === 2) === (b.history.react !== undefined));
 export type Backup = z.infer<typeof backupSchema>;
 export type History = z.infer<typeof historySchema>;
 // Leave room for the backup envelope in the 10 MiB import budget.
 export function fits(history: History) {
   if (
+    (history.react &&
+      (history.react.drafts.some((d) => d.source.length > 20000) ||
+        history.react.saves.length > 500 ||
+        history.react.attempts.length > 10000 ||
+        history.react.scores.length > 10000)) ||
     history.saves.length > 500 ||
     history.attempts.length > 10000 ||
     history.drafts.some((d) => d.source.length > 100000)
   )
     return false;
   if (
+    !history.react &&
     history.saves.length < 6 &&
     history.attempts.length < 1000 &&
     history.drafts.length <= 8 &&
@@ -151,6 +161,11 @@ export function merge(local: History, incoming: History): History {
     saves: union(local.saves, incoming.saves, (s) => s.uid),
     attempts: union(local.attempts, incoming.attempts, (a) => a.uid),
     tour: local.tour,
+    ...(incoming.react
+      ? { react: mergeReact(local.react ?? blankReact, incoming.react) }
+      : local.react
+        ? { react: local.react }
+        : {}),
   });
 }
 export function reset(history: History, lessons: string[]): History {

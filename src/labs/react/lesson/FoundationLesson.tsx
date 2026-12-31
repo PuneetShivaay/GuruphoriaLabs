@@ -1,3 +1,5 @@
+import { LearnerTools, useStartingPoint } from "./LearnerTools";
+import { useLearnerPause } from "./classEntry";
 import { ExperimentTools } from "./ExperimentTools";
 import { useAutoRun } from "./useAutoRun";
 import { SelfRating, ReviewPanel } from "./ReviewPanel";
@@ -28,6 +30,7 @@ import { RenderDiagram } from "./RenderDiagram";
 
 type Draft = {
   source: string;
+  speed?: number;
   dirty: boolean;
   answer: Attempt | undefined;
   index: number;
@@ -36,15 +39,23 @@ type Variant = 0 | 1 | 2;
 type Props = Progress & { lesson: Foundation };
 export function FoundationLesson(props: Props) {
   const { lesson, language } = props;
-  const [mode, setMode] = useState<LearningMode>("Learn");
-  const [variant, setVariant] = useState<Variant>(0);
-  const [saved, setSaved] = useState<Record<string, Draft>>({});
+  const start = useStartingPoint(lesson.id);
+  const [mode, setMode] = useState<LearningMode>(start?.mode ?? "Learn");
+  const [variant, setVariant] = useState<Variant>(
+    start?.variant === "2" ? 2 : start?.variant === "1" ? 1 : 0,
+  );
+  const [saved, setSaved] = useState<Record<string, Draft>>(() =>
+    start?.item
+      ? { [mode + variant]: { ...start.item, answer: undefined } }
+      : {},
+  );
   const key = mode + variant;
   const next = outline[Number(lesson.id)];
   const en = language === "en";
   const [first, ...rest] = lesson.title.split(" ");
   return (
     <LessonShell
+      variant={variant}
       id={lesson.id}
       language={language}
       title={
@@ -77,8 +88,8 @@ export function FoundationLesson(props: Props) {
         <span>
           ~{lesson.minutes} min ·{" "}
           {en
-            ? "Preview progress resets on reload. Drafts last until you leave this lesson."
-            : "Reload par progress reset hogi. Draft sirf is lesson tak rahega."}
+            ? "Resume saved drafts from My progress on this browser."
+            : "Isi browser mein Meri progress se draft kholo."}
         </span>
         {next?.url && <Link to={next.url}>{next.title} →</Link>}
       </div>
@@ -133,7 +144,13 @@ function Session({
   const busy = !!job && !result;
   const error = result && !result.ok ? result.error : undefined;
   const trace = result?.ok ? result.trace : [];
-  const player = usePlayback(trace.length, initial?.index ?? 0, 1600);
+  const player = usePlayback(
+    trace.length,
+    initial?.index ?? 0,
+    1600,
+    initial?.speed,
+  );
+  const inactive = useLearnerPause(player);
   const singleClick = useRef(false);
   const frame = inspectFrame(trace, player.index, language);
   useEffect(() => {
@@ -158,12 +175,13 @@ function Session({
   useEffect(() => {
     if (
       last &&
+      !inactive &&
       mode === "Learn" &&
       variant === 0 &&
       !completed.includes(lesson.id)
     )
       finish();
-  }, [last, mode, variant, lesson.id, completed, finish]);
+  }, [inactive, last, mode, variant, lesson.id, completed, finish]);
   const edit = useCallback((value: string) => {
     setSource(value);
     setJob(null);
@@ -175,9 +193,15 @@ function Session({
     setJob({ source: code });
     player.restore(0, player.speed);
   }
-  const auto = useAutoRun(experiment && !job, source, () => run(source));
+  const auto = useAutoRun(!inactive && experiment && !job, source, () =>
+    run(source),
+  );
   function select(next: LearningMode, index: Variant) {
-    change({ source, dirty: !job, index: player.index, answer }, next, index);
+    change(
+      { source, dirty: !job, index: player.index, speed: player.speed, answer },
+      next,
+      index,
+    );
   }
   const question =
     item.prompt?.[language] ??
@@ -205,6 +229,20 @@ function Session({
         language={language}
         original
         onChange={(next) => select(next, variant)}
+      />
+      <LearnerTools
+        current={{
+          scope: "react:" + lesson.id + ":" + variant,
+          calls: null,
+          clicks: lesson.clicks,
+          source,
+          mode,
+          index: player.index,
+          speed: player.speed,
+          dirty: !job,
+        }}
+        language={language}
+        inactive={inactive}
       />
       {experiment && (
         <ExperimentTools

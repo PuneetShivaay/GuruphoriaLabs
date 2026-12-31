@@ -1,6 +1,9 @@
+import { EditorView } from "@codemirror/view";
+import { ClassEntry } from "./classEntry";
+
 import { Link, useNavigate } from "react-router";
 import { outline } from "./foundations";
-import { useState, useRef, useEffect, type ReactNode } from "react";
+import { useContext, useState, useRef, useEffect, type ReactNode } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import type { Language } from "../../../content";
 import { learningLabels } from "../../../features/learning/labels";
@@ -12,9 +15,19 @@ import {
 const jsx = javascript({ jsx: true });
 
 // Keep CodeMirror mounted during edits and seed it again only for explicit resets.
-export function LessonEditor(props: SourceEditorProps) {
+const wrappedJsx = [jsx, EditorView.lineWrapping];
+export function LessonEditor({
+  wrap,
+  ...props
+}: SourceEditorProps & { wrap?: boolean }) {
   const [initial] = useState(props.initial);
-  return <SourceEditor {...props} initial={initial} syntax={jsx} />;
+  return (
+    <SourceEditor
+      {...props}
+      initial={initial}
+      syntax={wrap ? wrappedJsx : jsx}
+    />
+  );
 }
 
 export type Progress = {
@@ -28,14 +41,17 @@ export function LessonShell({
   title,
   goal,
   children,
+  variant,
 }: {
   language: Language;
   id: string;
   title: ReactNode;
   goal: string;
   children: ReactNode;
+  variant: number;
 }) {
   const en = language === "en";
+  const classroom = useContext(ClassEntry);
   const navigate = useNavigate();
   const previous = outline[Number(id) - 2];
   const [fullscreen, setFullscreen] = useState(false);
@@ -51,8 +67,8 @@ export function LessonShell({
       <div className="lesson-top">
         <div>
           <div className="trail">
-            React Lab · Lesson {id.padStart(2, "0")} ·{" "}
-            {en ? "Local preview" : "Local demo"}
+            <Link to="/labs/react">React Lab</Link> · Lesson{" "}
+            {id.padStart(2, "0")} / {outline.length}
           </div>
           <div className="heading">
             <h1>{title} </h1>
@@ -60,6 +76,17 @@ export function LessonShell({
           <p>{goal} </p>
         </div>
         <div className="lesson-tools">
+          {classroom && (
+            <button
+              className="enter-class"
+              onClick={() => {
+                if (document.fullscreenElement) void document.exitFullscreen();
+                classroom.enter(variant);
+              }}
+            >
+              Teacher Mode
+            </button>
+          )}
           {document.fullscreenEnabled && (
             <button
               aria-label={

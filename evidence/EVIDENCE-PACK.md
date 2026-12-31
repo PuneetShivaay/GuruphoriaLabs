@@ -1,5 +1,47 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 27
+
+31 December 2026 IST · Local integration on `feat/m25-react-classroom`. Founder approved M26, committed as `1b484ef` after M25 at `6ec3fe1`. Remote main was `3f61fe5` at the start of integration.
+
+**Understand and plan.** Make React accessible alongside JavaScript, keep existing links usable and preserve guest progress. Reserve broad release checks for M28 and final submission packaging for M29.
+
+**Build.** The [lab registry](../src/labs/registry.ts) enables React and keeps AI as an announcement. [React catalogue metadata](../src/labs/react/catalogue.ts) supplies ten lessons across five topics for the path, topic lists, lesson links and guest progress. The [discovery controls](../src/features/catalogue/ReactDiscovery.tsx) search both labs. [Routes](../src/App.tsx) load the React course on demand and redirect earlier lesson links with classroom or sharing parameters intact. The standalone effects inspector stays development-only. Added reciprocal lab links, compact lesson footers and a combined 25-lesson progress view.
+
+**Test and review.** The first unit run flagged the old preview-only URL assertion. Updated the [curriculum contract](../src/labs/react/lesson/foundations.test.ts) for ten distinct public routes. The rerun passed all 228 tests across 23 files.
+
+M27 pnpm check passed formatting, lint, type checking, 228 unit tests and the production build. Vite warned about the 515.14 kB main bundle. Seven of eight focused Chrome cases passed together. The mobile batching case timed out during page setup and passed alone in 4.5 seconds. Desktop and touch emulation covered search, navigation, paused resume, combined progress, old classroom URLs and unavailable routes. Full release and cross-browser checks remain for M28.
+
+**Document, ship and automate.** Updated [README](../README.md) and [handoff](../HANDOFF.md). Existing CI discovers the new [integration case](../tests/catalogue.spec.ts). The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Wait for founder review before merging or starting M28.
+
+## Milestone 26
+
+31 December 2026 IST · Local review on `feat/m25-react-classroom` after M25 commit `6ec3fe1`. Remote main remains at `3f61fe5`.
+
+**Understand and plan.** Carry guest learning between visits on the same browser without accounts. Keep JavaScript links and existing data usable. Separate classroom demonstrations and unsubmitted answers from personal learning records. [Approved continuity and sharing requirements](../docs/react-lab.md).
+
+**Build.** [Guest storage](../src/features/history/store.ts) uses independent revisions for the two labs, migrates earlier React versions in one transaction and falls back to memory on stale writes. [React history](../src/features/history/reactHistory.ts) tracks completion, replay settings, attempts, ratings, quizzes, bookmarks and versions. [Progress](../src/labs/react/lesson/ReactProgress.tsx) compares unfinished timestamps across labs. Backups with React data use format 2. A legacy format 1 restore preserves React data. Merge retains local preferences and drafts and recovers conflicting React code as named versions.
+
+**Sharing.** [Practice previews](../src/labs/react/lesson/Practice.tsx) validate lesson identity and bounded replay metadata before offering manual Run in the existing worker. Files and URL fragments carry JSX and example settings with optional batching clicks. They exclude private notes, marks and scores. QR stops at 1,800 characters and links at 8,000. Longer examples use files. Anyone holding the link can read the code. Save as Mine creates a separate version.
+
+**Test and review.** A failing legacy backup test exposed that format 2 could omit React data. Required matching format and content and added [conflict and validation cases](../src/features/history/reactHistory.test.ts). Local pnpm check passed formatting, lint, type checking, 228 tests in 23 files and the production build. Vite reported 506.51 kB for the main bundle against a 500 kB warning threshold.
+
+**Browser checks.** The first sandboxed preview stalled. Retried with local server access. Two new [browser assertions](../tests/react-previews.spec.ts) initially matched multiple elements. Scoped them to the progress link and autosave message and reran them. The final full Chrome run passed 131 of 132 desktop and touch-emulated cases. The desktop batching replay timed out under three workers and passed alone in 5.9 seconds with the same timeout. Verified paused resume after backup, clear and merge, migrated versions, stale-tab protection, editable imported files, explicit saving, link field exclusions and rejection of tampered data. Windows could not launch the global Playwright Firefox installation due to a missing mozglue assembly. A fresh pinned Firefox copy under the ignored project cache passed all 24 CI release, platform, catalogue and curriculum cases. React preview interactions were covered in Chrome. No physical QR scan or public React deployment.
+
+**Document, ship and automate.** [Review guide](../HANDOFF.md#where-we-stopped) covers local testing and recovery. The existing test commands discover the new cases. React remains development-only. M26 is uncommitted for founder review. No push, PR or deployment. Keep M25–27 together.
+
+## Milestone 25
+
+31 December 2026 IST · Local review on `feat/m25-react-classroom` from [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) merge `3f61fe5`. Last verified release tag v1.0.0.
+
+**Understand and plan.** Extend the shared classroom to the ten React lessons. Preserve the learner’s code, playback position and progress. Demonstrate effects, batching and other examples without executing learner JavaScript in the page.
+
+**Build.** The [classroom](../src/labs/react/lesson/ReactClassroom.tsx) uses the shared teacher session and keyboard controls with independent runs, prepared examples, bilingual prompts, phase checkpoints, selective reveals, comparisons, live edits and temporary sequences. Presentation and recording support 100–200% scaling and hiding controls. [Sharing](../src/labs/react/lesson/ClassShare.tsx) renders QR codes locally with pinned qrcode.react 4.2.0. Edited source is opt-in for URLs. Imported or shared edits wait for Run. The teacher file is independent of guest storage.
+
+**Test and review.** Local pnpm check passed 226 tests across 22 files. [Material tests](../src/labs/react/lesson/classMaterials.test.ts) validate 30 checkpoints and portable identities, invalid versions, extra fields and oversized or mismatched examples. All 48 selected React preview, worker and JavaScript teacher Chrome cases passed on desktop and emulated mobile. [Browser tests](../tests/react-previews.spec.ts) verified paused learner restoration, edit masking, sequence switching, comparison, shortcut opt-out, QR rendering, classroom links, file round-trip, invalid data rejection and language switching. Inspected 360 and 1440 pixel layouts. The 1920×1080 browser rehearsal with recording controls hidden at 125% revealed cropped code. Widened the board and enabled classroom-only wrapping. Rechecked the example with a 492 pixel editor viewport and matching content width. All six focused classroom browser cases passed again after the layout change. No native OBS capture, physical QR scan, Firefox or full platform browser run.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), [classroom guide](../docs/react-jsx-engine.md#m25-classroom), architecture and roadmap. Existing suites discover the new tests. React remains development-only. Founder approved M25. Committed locally as `6ec3fe1` for the M25–27 group.
+
 ## Milestone 24
 
 31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M23, committed locally as `f776a49`. The founder approved local M24 changes and requested one combined review.
@@ -10,7 +52,7 @@
 
 **Test and review.** Local pnpm check passed with 224 tests across 21 files. The first combined React preview, worker and JavaScript history Chrome run passed 45/46. The desktop blocked-storage case exposed an empty list without a warning. Added explicit database opening and a disabled save control when unavailable. All eight [focused desktop and emulated mobile checks](../tests/react-previews.spec.ts) passed on rerun. Verified retained guest data during upgrade, two-click original and edited results of 6 and 12, search, load, deletion, independent saves, invalidation, recovery and paused automatic execution. Inspected the comparison and save form at 360 and 1440 CSS pixels. No full platform browser sweep, physical phone or Firefox run.
 
-**Document, ship and automate.** Updated [review steps](../HANDOFF.md), architecture, [model limits](../docs/react-jsx-engine.md#m24-experiment-workflow) and roadmap. Existing test discovery covers the new checks. Explicit versions are local to the browser origin and example. Durable draft autosave and cross-lab backup are M26 work. The founder authorized publication of M20–24 in [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Merge and production deployment remain pending.
+**Document, ship and automate.** Updated [review steps](../HANDOFF.md), architecture, [model limits](../docs/react-jsx-engine.md#m24-experiment-workflow) and roadmap. Existing test discovery covers the new checks. Explicit versions are local to the browser origin and example. Durable draft autosave and cross-lab backup are M26 work. The founder authorized publication of M20–24 in [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). PR #23 merged at `3f61fe5`. Production deployment was not checked during M25.
 
 ## Milestone 23
 

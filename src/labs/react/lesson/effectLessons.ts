@@ -1,3 +1,4 @@
+import { outline } from "../catalogue";
 import { pair, example, type Foundation } from "./examples";
 import type { TraceEvent } from "../engine/model";
 
@@ -37,12 +38,8 @@ function timerExample(cleanup: boolean, fixed = false) {
 
 export const effectLessons: Foundation[] = [
   {
-    id: "9",
-    title: "Dependencies",
-    group: "Effects",
+    ...outline[8]!,
     model: "title",
-    url: "/preview/react/effects/dependencies",
-    minutes: 9,
     clicks: 1,
     goal: pair(
       "Compare the button and the virtual tab title after a click.",
@@ -95,12 +92,8 @@ export const effectLessons: Foundation[] = [
     ],
   },
   {
-    id: "10",
-    title: "Cleanup",
-    group: "Effects",
+    ...outline[9]!,
     model: "timer",
-    url: "/preview/react/effects/cleanup",
-    minutes: 10,
     clicks: 1,
     goal: pair(
       "Change the delay, then unmount App. Track each virtual interval by ID.",

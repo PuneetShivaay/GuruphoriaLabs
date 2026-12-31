@@ -28,7 +28,7 @@ export function BackupTools({
   function download() {
     const backup: Backup = {
       product: "GuruphoriaLabs",
-      format: 1,
+      format: history.react ? 2 : 1,
       preferences: prefs,
       history,
     };
@@ -38,7 +38,9 @@ export function BackupTools({
     const a = document.createElement("a");
     a.href = url;
     a.download =
-      "GuruphoriaLabs-" + new Date().toISOString().slice(0, 10) + ".json";
+      "GuruphoriaLabs-" +
+      new Date().toISOString().slice(0, 10) +
+      ".guruphoria-backup.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -59,13 +61,24 @@ export function BackupTools({
       replace &&
       !confirm(
         en
-          ? "Replace all current history, saves and preferences?"
-          : "Saari history, saves aur settings replace karein?",
+          ? preview.format === 1
+            ? "Replace JavaScript history, saves and preferences? React work will stay."
+            : "Replace both labs’ history, saves and preferences?"
+          : preview.format === 1
+            ? "JavaScript history, saves aur settings replace karein? React ka kaam rahega."
+            : "Dono labs ki history, saves aur settings replace karein?",
       )
     )
       return;
     try {
-      const next = replace ? preview.history : merge(history, preview.history);
+      const next = replace
+        ? {
+            ...preview.history,
+            ...(preview.format === 1 && history.react
+              ? { react: history.react }
+              : {}),
+          }
+        : merge(history, preview.history);
       if (!changeGuest(() => next))
         throw new Error("Backup exceeds storage limit");
       if (replace) update(preview.preferences);
@@ -123,6 +136,15 @@ export function BackupTools({
             {preview.preferences.theme}
           </p>
           <p>
+            {incoming.react && (
+              <>
+                React · {incoming.react.completed.length}/10 ·{" "}
+                {incoming.react.saves.length} saves ·{" "}
+                {incoming.react.drafts.length} drafts ·{" "}
+                {incoming.react.marks.length} bookmarks
+                <br />
+              </>
+            )}
             {conflicts}{" "}
             {en
               ? "draft conflicts. Merge keeps local drafts, preferences and matching IDs. New saves and attempts are added. Replace removes current data."

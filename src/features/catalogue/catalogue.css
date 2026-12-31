@@ -330,3 +330,107 @@ main:has(.discovery) {
     padding: 14px 12px;
   }
 }
+
+.lesson-search {
+  margin: 1rem 0 1.5rem;
+}
+.lesson-search label,
+.lesson-search a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+}
+.lesson-search label {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--muted);
+  max-width: 32rem;
+}
+.lesson-search label:focus-within {
+  outline: 2px solid var(--primary);
+}
+.lesson-search input {
+  border: none;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.lesson-search a {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--primary);
+}
+.react-topic {
+  --topic-inset: 32px;
+  border-top: 1px solid var(--border);
+}
+.react-topic summary {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto auto;
+  gap: 16px;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 15px var(--topic-inset);
+  color: var(--ink);
+  outline-offset: -4px;
+}
+.react-topic summary::-webkit-details-marker {
+  display: none;
+}
+.react-topic summary:hover,
+.react-topic[open] summary {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--soft) 55%, var(--card));
+}
+.react-topic summary svg {
+  color: var(--primary);
+}
+.react-topic[open] summary svg {
+  transform: rotate(180deg);
+}
+.topic-index {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  background: var(--soft);
+  border-radius: 10px;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.react-topic li a {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 14px var(--topic-inset);
+  font-size: 0.94rem;
+}
+.react-topic .number {
+  display: block;
+  text-align: center;
+}
+@media (max-width: 940px) {
+  .react-topic {
+    --topic-inset: 18px;
+  }
+  .react-topic summary,
+  .react-topic li a {
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 525px) {
+  .react-topic summary {
+    grid-template-columns: 32px minmax(0, 1fr) auto auto;
+  }
+  .react-topic li a {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+}

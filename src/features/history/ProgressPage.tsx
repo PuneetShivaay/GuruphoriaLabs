@@ -1,3 +1,5 @@
+import ReactProgress from "../../labs/react/lesson/ReactProgress";
+import { resetReact } from "./reactHistory";
 import { useState } from "react";
 import { Link } from "react-router";
 import { copy } from "../../content";
@@ -7,6 +9,7 @@ import { useGuest, changeGuest } from "./store";
 import { keyOf, exampleFor, reset, type Backup } from "./model";
 import { BackupTools } from "./BackupTools";
 import { Pin, Open, SaveForm, title } from "./Progress";
+
 type Props = {
   prefs: Backup["preferences"];
   update: (prefs: Backup["preferences"], clear?: boolean) => void;
@@ -17,7 +20,7 @@ export default function Progress({ prefs, update }: Props) {
   const language = prefs.language,
     en = language === "en",
     t = copy[language];
-  function clear(ids: string[]) {
+  function clear(ids: string[], all = false) {
     if (
       confirm(
         en
@@ -25,7 +28,10 @@ export default function Progress({ prefs, update }: Props) {
           : "Completion, attempts aur drafts hata dein? Bookmarks aur saves rahenge.",
       )
     )
-      changeGuest((old) => reset(old, ids));
+      changeGuest((old) => ({
+        ...reset(old, ids),
+        ...(all && old.react ? { react: resetReact(old.react) } : {}),
+      }));
   }
   return (
     <div className="guest progress-page" aria-busy={pending}>
@@ -36,6 +42,9 @@ export default function Progress({ prefs, update }: Props) {
         <h1>{t.progress}</h1>
         <p>{t.local}</p>
       </div>
+
+      <ReactProgress language={language} />
+
       <section className="panel">
         <div className="history-row">
           <h2>JavaScript Lab</h2>
@@ -182,7 +191,12 @@ export default function Progress({ prefs, update }: Props) {
       <BackupTools
         prefs={prefs}
         update={update}
-        resetAll={() => clear(published.map((t) => t.content.id))}
+        resetAll={() =>
+          clear(
+            published.map((t) => t.content.id),
+            true,
+          )
+        }
       />
     </div>
   );

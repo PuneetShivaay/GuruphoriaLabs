@@ -1,3 +1,4 @@
+import { outline } from "../catalogue";
 import { cartSource } from "../engine/cart";
 import { pair, example, type Foundation } from "./examples";
 const parent = (
@@ -43,12 +44,8 @@ function App() {
 }`;
 export const advancedLessons: Foundation[] = [
   {
-    id: "6",
-    group: "State updates",
+    ...outline[5]!,
     model: "cart",
-    title: "Objects and arrays",
-    url: "/preview/react/state-updates/cart",
-    minutes: 9,
     clicks: 1,
     goal: pair(
       "Track the cart array and its first item. Which references change?",
@@ -101,12 +98,8 @@ export const advancedLessons: Foundation[] = [
     ],
   },
   {
-    id: "7",
-    group: "Rendering and communication",
+    ...outline[6]!,
     model: "renders",
-    title: "Parent and child renders",
-    url: "/preview/react/rendering/children",
-    minutes: 8,
     clicks: 1,
     goal: pair(
       "Follow App and Score through a round. Compare renders with React.memo.",
@@ -160,12 +153,8 @@ export const advancedLessons: Foundation[] = [
   },
 
   {
-    id: "8",
-    group: "Rendering and communication",
+    ...outline[7]!,
     model: "temperature",
-    title: "Lifting state",
-    url: "/preview/react/rendering/temperature",
-    minutes: 9,
     clicks: 1,
     goal: pair(
       "Keep two temperature readings in sync with one parent value.",

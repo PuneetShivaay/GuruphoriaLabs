@@ -4,20 +4,50 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M20–24 · React curriculum · PR review.** Stay on `feat/m20-react-foundations`. Local commits M20 `f9ca074`, M21 `58f94b5`, M22 `0cfd793` and M23 `f776a49` follow [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). The founder approved M24 locally and authorized the combined [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Wait for founder review before merging. No M25 work or release authorized. Later groups are M25–27 and M28–29.
+**M27 · Platform integration · PR review.** Branch `feat/m25-react-classroom` follows [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) at `3f61fe5`. M25 and M26 are committed locally as `6ec3fe1` and `1b484ef`. The founder approved M27 for publication with M25–26 in [PR #24](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/24). The revised React topic panel was checked at 360 and 1200 pixels with no horizontal overflow. Wait for founder review before merging or starting M28.
+
+1. With `pnpm dev`, open [all labs](http://127.0.0.1:5173/labs). Search for useEffect and call stack. Check the two available labs and the AI announcement.
+2. Open [React Lab](http://127.0.0.1:5173/labs/react). Try the path or expand State updates and open Batching. Pause midway, return home and continue. Check [combined progress](http://127.0.0.1:5173/progress) and the JavaScript prerequisite links.
+3. Verify navigation in the phone layout, footer links and a shared classroom URL. Old lesson preview links redirect to the corresponding public lesson with query and fragment preserved.
+
+M27 pnpm check passed formatting, lint, type checking, 228 unit tests and the production build. Vite warned about the 515.14 kB main bundle. Seven of eight focused Chrome cases passed together. The mobile batching case timed out during page setup and passed alone in 4.5 seconds. Desktop and touch emulation covered search, navigation, paused resume, combined progress, old classroom URLs and unavailable routes. Full release and cross-browser checks remain for M28.
+
+**Release priorities.** M28 verifies the release candidate and public deep links. M29 updates the submission evidence PDF under 10 MB and aligns the public repository, release tag, live site and setup guide. Keep the eight lifecycle stages, model and capability evidence, AGENTS.md, tests and commit history accessible. Founder submits the form manually.
+
+**Later improvements.** Profile the main bundle, refine search synonyms and ranking, benchmark time estimates with learners and investigate the previous parallel browser timeout if it recurs. Keep these off the critical release path unless a regression appears.
+
+## M26 review reference
+
+1. Run `pnpm dev`. In [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) choose Experiment → Functional. Edit, run, pause, bookmark the example and save a named version with a private note. Reload [My progress](http://127.0.0.1:5173/progress) and resume. Confirm the code, speed and paused step. Ordinary lesson URLs start in Learn.
+2. Try an unfinished JavaScript lesson, then check Continue learning. The local preview counts 15 JavaScript and 10 React lessons. React joined the catalogue in M27. Teacher activity and unsubmitted answers stay separate.
+3. In Experiment → Share & import, download a file or copy a short link. Open it, edit and run, then use Save as Mine. Check that only the explicit copy enters saved experiments. Links use this server's origin. Localhost QR codes require a reachable origin on another device.
+4. Export a private backup before testing resets. Reset React progress and check that marks and saves remain. Import and merge twice. A conflicting React draft with different code is recovered as a named copy. A v1 JavaScript backup leaves React work alone. Replace requires confirmation.
+5. If another tab saved first, export the in-memory work before reloading. Reload and merge the backup. Data stays in the current browser profile and origin. [M26 evidence](evidence/EVIDENCE-PACK.md#milestone-26).
+
+M26 verification passed 228 unit tests and 24 Firefox platform cases. Chrome passed 131 of 132 cases together and the desktop batching timeout passed in isolation. Vite warned about the 506.51 kB entry bundle. For Firefox in this workspace set `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD\node_modules\.cache\m26-browsers"` in the testing shell. The global Firefox copy failed to launch.
+
+## M25 review reference
+
+1. Start `pnpm dev`. Open [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) → Experiment → Functional. Edit and run a counter, start playback and enter Teacher Mode. It starts from the prepared example. Exit and verify the learner’s own code and paused position remain.
+2. Open [Cleanup in class](http://127.0.0.1:5173/preview/react/effects/cleanup?teach=guided). Choose Checkpoint, reveal the explanation and output independently, then step through the final cleanup. Switch to Mistake or compare with it. Edit the code and check that the results disappear until Run and a new reveal.
+3. Add examples to Teaching sequence. Switch lessons and return to a queued item. Sequences last until exit. Under Share & files, save and reopen a teacher file. Links and QR use the original code unless edited code is explicitly included. A localhost QR will not open this server on a separate phone. React is still a development preview.
+4. Try Presentation and Recording at 125%. Hide controls. Focus the stage outside the editor to use Space, arrows, R, O and G. H toggles controls and Escape restores them. Use Shortcuts to disable teaching keys. Recording mode prepares the browser view for capture and does not start OBS.
+5. [M25 evidence](evidence/EVIDENCE-PACK.md#milestone-25) · [Classroom limits](docs/react-jsx-engine.md#m25-classroom).
+
+## M24 review reference
 
 1. Run `pnpm dev`. In [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx), choose Experiment and change Asha to Isha. Check that playback is unavailable until Run. Open Compare with original to see both sources and outcomes.
 2. Enable Auto-run and change Isha to Dev. After 600 ms of inactivity, a fresh trace should appear paused. Break a closing brace. Inspect the diagnostic, then choose Recover working code. Restore code returns to the authored example instead.
 3. In [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) → Experiment → Functional, seek to the end and click the counter again. Replace the three increments with n + 2. Run and compare. Two clicks should produce 6 versus 12.
 4. Expand Saved experiments, enter a name and optional note, then save twice. Reload and reopen the same example to search, load and remove one version. Saved versions are local to the browser and origin. Unsaved drafts and course scores remain temporary. Current JavaScript backup files exclude React saves.
-5. [M24 evidence](evidence/EVIDENCE-PACK.md#milestone-24) · [Experiment limits](docs/react-jsx-engine.md#m24-experiment-workflow). Five numbered milestones remain after M24. M25 covers classroom use. M26 covers persistent progress, autosave, backups and sharing.
+5. [M24 evidence](evidence/EVIDENCE-PACK.md#milestone-24) · [Experiment limits](docs/react-jsx-engine.md#m24-experiment-workflow).
 
 ## M23 review reference
 
 1. Start `pnpm dev`. Open [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx) → Predict → Practice. Pick App, Commit, Welcome. Check the first mismatch, replay and retry with App, Welcome, Commit. Learn should show a first miss and a latest success.
 2. Try Practice in Predict on [Variables](http://127.0.0.1:5173/preview/react/state-and-events/variables) for typed input, [Snapshots](http://127.0.0.1:5173/preview/react/state-and-events/snapshots) for multiple selections and [Child renders](http://127.0.0.1:5173/preview/react/rendering/children) for true or false.
 3. In Learn, expand Interview and choose a confidence rating. Under Proficiency open the module assessment, answer five questions and retake it. First and latest scores stay separate. A score below 4/5 leaves the next lesson available.
-4. Completed attempts and ratings survive navigation within the preview. Incomplete assessment answers reset on leaving Learn or the lesson. Reloading or leaving the preview clears the session. M26 owns durable guest history. [M23 evidence](evidence/EVIDENCE-PACK.md#milestone-23).
+4. Completed attempts and ratings survive navigation within the preview. Incomplete assessment answers reset on leaving Learn or the lesson. M26 persists submitted results and ratings across reloads. [M23 evidence](evidence/EVIDENCE-PACK.md#milestone-23).
 
 ## M22 review reference
 

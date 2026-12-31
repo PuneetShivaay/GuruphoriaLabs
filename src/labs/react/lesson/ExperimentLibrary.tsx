@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
-import { liveQuery } from "dexie";
+import { useState } from "react";
+import {
+  useGuest,
+  changeReact,
+  toggleMark,
+  useReactHistory,
+} from "../../../features/history/store";
 import type { Language } from "../../../content";
 import { limits } from "../engine/model";
-import {
-  openExperimentStore,
-  loadExperiments,
-  removeExperiment,
-  saveExperiment,
-  type RunSettings,
-  type SavedExperiment,
-} from "./experiments";
+import { savedExperiment, type RunSettings } from "./experiments";
 
 export function ExperimentLibrary({
   language,
@@ -23,37 +21,22 @@ export function ExperimentLibrary({
   open: (run: RunSettings) => boolean;
 }) {
   const en = language === "en";
-  const [rows, setRows] = useState<SavedExperiment[]>([]);
+  const { temporary: unavailable, pending } = useGuest();
+  const { saves, marks } = useReactHistory();
   const [name, setName] = useState("");
   const [note, setNote] = useState("");
   const [query, setQuery] = useState("");
-  const [unavailable, setUnavailable] = useState(false);
+
   const [lastSave, setLastSave] = useState<RunSettings>();
   const [status, setStatus] = useState<
     "idle" | "saving" | "saved" | "error" | "deleted"
   >("idle");
   const clicks = settings.calls === null ? settings.clicks : 1;
-  useEffect(() => {
-    let active = true;
-    let subscription: { unsubscribe: () => void } | undefined;
-    void openExperimentStore()
-      .then(() => {
-        if (!active) return;
-        subscription = liveQuery(() =>
-          loadExperiments(scope, clicks),
-        ).subscribe({
-          next: setRows,
-          error: () => setUnavailable(true),
-        });
-      })
-      .catch(() => {
-        if (active) setUnavailable(true);
-      });
-    return () => {
-      active = false;
-      subscription?.unsubscribe();
-    };
-  }, [scope, clicks]);
+  const rows = saves
+    .filter(
+      (s) => s.scope === scope && (s.calls !== null || s.clicks === clicks),
+    )
+    .sort((a, b) => b.at - a.at);
   const matches = rows.filter((row) =>
     (row.name + " " + row.note)
       .toLowerCase()
@@ -62,7 +45,7 @@ export function ExperimentLibrary({
   async function save() {
     setStatus("saving");
     try {
-      await saveExperiment({
+      const row = savedExperiment.parse({
         ...settings,
         scope,
         name: name.trim(),
@@ -71,6 +54,8 @@ export function ExperimentLibrary({
         id: crypto.randomUUID(),
         at: Date.now(),
       });
+      if (!changeReact((h) => ({ ...h, saves: [row, ...h.saves] })))
+        throw Error();
       setLastSave(settings);
       setStatus("saved");
     } catch {
@@ -87,7 +72,11 @@ export function ExperimentLibrary({
     )
       return;
     try {
-      await removeExperiment(id, scope);
+      changeReact((h) => ({
+        ...h,
+        saves: h.saves.filter((s) => s.id !== id),
+        marks: h.marks.filter((m) => m !== id),
+      }));
       setStatus("deleted");
     } catch {
       setStatus("error");
@@ -144,6 +133,7 @@ export function ExperimentLibrary({
             !name.trim() ||
             !settings.source.trim() ||
             tooLong ||
+            pending ||
             status === "saving"
           }
         >
@@ -159,23 +149,27 @@ export function ExperimentLibrary({
             ? en
               ? "Storage unavailable. Copy your code before leaving."
               : "Storage nahi mila. Jaane se pehle code copy karo."
-            : status === "saved" && !savedCurrent
+            : status === "saved" && pending
               ? en
-                ? "Unsaved changes"
-                : "Badlaav save nahi hue"
-              : status === "saved"
+                ? "Saving…"
+                : "Save ho raha hai…"
+              : status === "saved" && !savedCurrent
                 ? en
-                  ? "Version saved locally"
-                  : "Version save hua"
-                : status === "saving"
+                  ? "Unsaved changes"
+                  : "Badlaav save nahi hue"
+                : status === "saved"
                   ? en
-                    ? "Saving…"
-                    : "Save ho raha hai…"
-                  : status === "deleted"
+                    ? "Version saved locally"
+                    : "Version save hua"
+                  : status === "saving"
                     ? en
-                      ? "Version deleted"
-                      : "Version hat gaya"
-                    : null}
+                      ? "Saving…"
+                      : "Save ho raha hai…"
+                    : status === "deleted"
+                      ? en
+                        ? "Version deleted"
+                        : "Version hat gaya"
+                      : null}
       </div>
       {rows.length > 0 && (
         <label>
@@ -208,6 +202,12 @@ export function ExperimentLibrary({
               }}
             >
               {en ? "Load version" : "Version kholo"}
+            </button>
+            <button
+              aria-pressed={marks.includes(row.id)}
+              onClick={() => toggleMark(row.id)}
+            >
+              {en ? "Bookmark save" : "Save bookmark karo"}
             </button>
             <button onClick={() => void remove(row.id)}>
               {en ? "Delete" : "Hatao"}

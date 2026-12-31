@@ -1,3 +1,5 @@
+import { LearnerTools, useStartingPoint } from "./LearnerTools";
+import { useLearnerPause } from "./classEntry";
 import { ExperimentTools } from "./ExperimentTools";
 import { useAutoRun } from "./useAutoRun";
 import { SelfRating, ReviewPanel } from "./ReviewPanel";
@@ -35,6 +37,7 @@ type Session = {
   index: number;
   calls: number;
   clicks: number;
+  speed?: number;
   dirty: boolean;
   answers: number[];
   retrying?: boolean;
@@ -56,13 +59,31 @@ export default function BatchingLesson({
   completed,
   finish,
 }: Progress) {
-  const [mode, setMode] = useState<LearningMode>("Learn");
-  const [strategy, setStrategy] = useState<Strategy>("replacement");
-  const [saved, setSaved] = useState<Record<string, Session>>({});
+  const start = useStartingPoint("5");
+  const [mode, setMode] = useState<LearningMode>(start?.mode ?? "Learn");
+  const [strategy, setStrategy] = useState<Strategy>(
+    start?.variant === "mixed" || start?.variant === "functional"
+      ? start.variant
+      : "replacement",
+  );
+  const [saved, setSaved] = useState<Record<string, Session>>(() =>
+    start?.item
+      ? {
+          [mode + strategy]: {
+            ...start.item,
+            calls: start.item.calls ?? 3,
+            answers: [],
+          },
+        }
+      : {},
+  );
   const key = mode + strategy;
   const en = language === "en";
   return (
     <LessonShell
+      variant={
+        strategy === "replacement" ? 0 : strategy === "functional" ? 1 : 2
+      }
       id="5"
       language={language}
       title={
@@ -143,7 +164,8 @@ function LessonSession({
   }, [job]);
 
   const trace = result?.ok ? result.trace : [];
-  const player = usePlayback(trace.length, initial.index, 1600);
+  const player = usePlayback(trace.length, initial.index, 1600, initial?.speed);
+  const inactive = useLearnerPause(player);
   const frame = trace.length ? readFrame(trace, player.index) : null;
   const final =
     mode === "Predict" && trace.length
@@ -154,13 +176,14 @@ function LessonSession({
   useEffect(() => {
     if (
       !completed.includes("5") &&
+      !inactive &&
       mode === "Learn" &&
       last &&
       strategy === "replacement" &&
       trace.length
     )
       finish();
-  }, [completed, mode, last, strategy, trace.length, finish]);
+  }, [inactive, completed, mode, last, strategy, trace.length, finish]);
   const edit = useCallback((value: string) => {
     setJob(null);
     setSource(value);
@@ -192,6 +215,7 @@ function LessonSession({
       {
         source,
         index: player.index,
+        speed: player.speed,
         calls,
         clicks,
         dirty: !job,
@@ -205,7 +229,7 @@ function LessonSession({
   const diagnostic = result && !result.ok ? result.error : undefined;
   const explanation = frame ? explainFrame(frame, language) : null;
   const experiment = mode === "Experiment";
-  const auto = useAutoRun(experiment && !job, source, () =>
+  const auto = useAutoRun(!inactive && experiment && !job, source, () =>
     run(source, clicks, 0),
   );
   const heading = en ? "Update queue" : "Update ki queue";
@@ -235,6 +259,20 @@ function LessonSession({
         language={language}
         original
         onChange={(next) => switchSession(next, strategy)}
+      />
+      <LearnerTools
+        current={{
+          scope: "react:5:" + strategy,
+          calls,
+          clicks,
+          source,
+          mode,
+          index: player.index,
+          speed: player.speed,
+          dirty: !job,
+        }}
+        language={language}
+        inactive={inactive}
       />
       {experiment && (
         <ExperimentTools
@@ -524,8 +562,8 @@ function LessonSession({
       <div className="batch-note">
         <span>
           {en
-            ? "Teaching model · One counter, one state slot. Progress lasts until you leave this preview."
-            : "Learning model · Ek counter, ek state slot. Progress sirf is preview tak rahegi."}
+            ? "Teaching model · One counter, one state slot."
+            : "Learning model · Ek counter, ek state slot."}
         </span>
         <button
           onClick={() =>
