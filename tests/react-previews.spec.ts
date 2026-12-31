@@ -680,3 +680,152 @@ test("blocked storage keeps the experiment editor usable", async ({ page }) => {
   );
   await expect(page.getByRole("slider")).toBeEnabled();
 });
+
+test("React teaching pauses the learner and isolates edits, progress and reveals", async ({
+  page,
+}) => {
+  await openLesson(page);
+  await button(page, "Experiment").click();
+  await button(page, "Functional").click();
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled();
+  const source = await page.locator(".cm-content").innerText();
+  await replaceReactSource(page, source.replaceAll("n + 1", "n + 4"));
+  await button(page, "Run").click();
+  await expect(slider).toBeEnabled();
+  await slider.fill("3");
+  await page.locator(".transport .play").click();
+  await button(page, "Teacher Mode").click();
+  const stage = page.locator(".react-class");
+  await expect(stage).toBeVisible();
+  await expect(stage.locator(".cm-content")).toContainText("n + 1");
+  await expect(
+    stage.locator(".batch-map,.guide,.up-next,.experiment-library"),
+  ).toHaveCount(0);
+  await button(page, "Checkpoint").click();
+  await button(page, "Show explanation").click();
+  await expect(stage.locator(".guide")).toBeVisible();
+  await expect(stage.locator(".batch-map")).toHaveCount(0);
+  await button(page, "Reveal all").click();
+  await expect(stage.locator(".batch-map")).toBeVisible();
+  const editor = stage.locator(".cm-content");
+  await editor.press("Control+a");
+  await page.keyboard.insertText(source.replaceAll("n + 1", "n + 2"));
+  await expect(slider).toBeDisabled();
+  await expect(stage.locator(".batch-map,.guide,.up-next")).toHaveCount(0);
+  await button(page, "Run").click();
+  await expect(slider).toBeEnabled();
+  await slider.press("End");
+  await button(page, "Reveal all").click();
+  await expect(stage.locator(".batch-preview")).toContainText("6");
+  await page.getByLabel("Compare example").selectOption("replacement");
+  await expect(
+    stage.locator(".batch-map,.guide,.class-comparison p"),
+  ).toHaveCount(0);
+  await button(page, "Show output").click();
+  await expect(stage.locator(".class-comparison p")).toContainText("1");
+  await page.getByText("Teaching sequence", { exact: false }).click();
+  await button(page, "Add current example").click();
+  await page.getByLabel("Class lesson").selectOption("10");
+  await expect(stage.locator("h1")).toContainText("Cleanup");
+  await stage.getByRole("button", { name: /1 · State updates/ }).click();
+  await expect(editor).toContainText("n + 2");
+  await button(page, "Exit Teacher Mode").click();
+  await expect(page.locator(".cm-content")).toContainText("n + 4");
+  await expect(page.locator(".transport .play")).toHaveText("Play");
+  await expect(slider).toHaveValue("3");
+  await expect(page.locator(".path-heading strong")).toHaveText("0 / 10");
+});
+test("direct classroom links, recording controls, keyboard settings and QR sharing", async ({
+  page,
+}) => {
+  const url = new URL(
+    "/preview/react/effects/cleanup?teach=mistake",
+    server.resolvedUrls!.local[0]!,
+  );
+  await page.goto(url.href);
+  const stage = page.locator(".react-class");
+  await expect(stage.locator("h1")).toContainText("Mistake");
+  await expect(page.locator(".learning-path")).toHaveCount(0);
+  await expect(page.getByRole("slider")).toBeEnabled();
+  await stage.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("slider")).toHaveValue("1");
+  await page.keyboard.press("o");
+  await expect(stage.locator(".render-flow")).toBeVisible();
+  await page.keyboard.press("g");
+  await expect(stage.locator(".guide")).toBeVisible();
+  await page.getByText("Shortcuts", { exact: true }).click();
+  await page.getByLabel("Enable shortcuts").uncheck();
+  await stage.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("slider")).toHaveValue("1");
+  await page.getByLabel("Display mode").selectOption("recording");
+  await page.getByLabel("Text size").selectOption("200");
+  await button(page, "Hide controls").click();
+  await expect(stage.locator(".teacher-tools,.transport")).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Text size").selectOption("100");
+  await page.locator(".class-share summary").click();
+  await expect(page.locator(".class-share svg")).toBeVisible();
+  const source = await stage.locator(".cm-content").innerText();
+  await replaceReactSource(page, source.replace("1000", "1200"));
+  const link = page.getByLabel("Classroom link");
+  expect(await link.inputValue()).not.toContain("#demo=");
+  await page.getByLabel("Include edited code").check();
+  const shared = await link.inputValue();
+  expect(shared).toContain("#demo=");
+  await page.goto(shared);
+  await expect(stage.locator(".cm-content")).toContainText("1200");
+  await expect(page.getByRole("slider")).toBeDisabled();
+  await button(page, "Run").click();
+  await expect(page.getByRole("slider")).toBeEnabled();
+  await button(page, "Exit Teacher Mode").click();
+  await expect(page.locator(".learning-path")).toBeVisible();
+  await page.goto(url.href + "#demo=invalid");
+  await expect(page.getByRole("alert")).toContainText(
+    "Invalid classroom example",
+  );
+});
+
+test("portable teacher files validate the lesson and wait for an explicit run", async ({
+  page,
+}) => {
+  await page.goto(
+    new URL(
+      "/preview/react/fundamentals/jsx?teach=guided",
+      server.resolvedUrls!.local[0]!,
+    ).href,
+  );
+  const share = page.locator(".class-share");
+  await share.locator("summary").click();
+  const download = page.waitForEvent("download");
+  await button(page, "Save teacher file").click();
+  const saved = await download;
+  expect(saved.suggestedFilename()).toBe("react-1-guided.guruphoria.json");
+  await share.locator("input[type=file]").setInputFiles({
+    name: "invalid.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"version":2}'),
+  });
+  await expect(share.getByRole("status")).toContainText(
+    "Invalid classroom file",
+  );
+  await expect(page.locator(".cm-content")).toContainText("Asha");
+  await page.getByLabel("Class lesson").selectOption("2");
+  await share.locator("summary").click();
+  await share.locator("input[type=file]").setInputFiles(await saved.path());
+  await expect(page.locator("h1")).toContainText("JSX and rendering");
+  await expect(page.getByRole("slider")).toBeDisabled();
+  await button(page, "Run").click();
+  await expect(page.getByRole("slider")).toBeEnabled();
+  await page.getByLabel("Class language").selectOption("hi-Latn");
+  await expect(page.locator(".class-question")).toContainText(
+    "Welcome par roko",
+  );
+});

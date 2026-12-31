@@ -4,13 +4,21 @@ Updated 31 December 2026, IST. Verify GitHub branch, merges and tags before cont
 
 ## Where we stopped
 
-**M20–24 · React curriculum · PR review.** Stay on `feat/m20-react-foundations`. Local commits M20 `f9ca074`, M21 `58f94b5`, M22 `0cfd793` and M23 `f776a49` follow [PR #22](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/22). The founder approved M24 locally and authorized the combined [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Wait for founder review before merging. No M25 work or release authorized. Later groups are M25–27 and M28–29.
+**M25 · React Teacher Mode · Local review.** [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) merged at `3f61fe5`. Local branch `feat/m25-react-classroom` starts there. No M25 commit, push or PR. Wait for founder review. Keep M25–27 together for the next PR. M28–29 form the release group.
+
+1. Start `pnpm dev`. Open [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) → Experiment → Functional. Edit and run a counter, start playback and enter Teacher Mode. It starts from the prepared example. Exit and verify the learner’s own code and paused position remain.
+2. Open [Cleanup in class](http://127.0.0.1:5173/preview/react/effects/cleanup?teach=guided). Choose Checkpoint, reveal the explanation and output independently, then step through the final cleanup. Switch to Mistake or compare with it. Edit the code and check that the results disappear until Run and a new reveal.
+3. Add examples to Teaching sequence. Switch lessons and return to a queued item. Sequences last until exit. Under Share & files, save and reopen a teacher file. Links and QR use the original code unless edited code is explicitly included. A localhost QR will not open this server on a separate phone. React is still a development preview.
+4. Try Presentation and Recording at 125%. Hide controls. Focus the stage outside the editor to use Space, arrows, R, O and G. H toggles controls and Escape restores them. Use Shortcuts to disable teaching keys. Recording mode prepares the browser view for capture and does not start OBS.
+5. [M25 evidence](evidence/EVIDENCE-PACK.md#milestone-25) · [Classroom limits](docs/react-jsx-engine.md#m25-classroom). Four milestones remain after M25. M26 covers durable guest history, backups and sharing.
+
+## M24 review reference
 
 1. Run `pnpm dev`. In [JSX](http://127.0.0.1:5173/preview/react/fundamentals/jsx), choose Experiment and change Asha to Isha. Check that playback is unavailable until Run. Open Compare with original to see both sources and outcomes.
 2. Enable Auto-run and change Isha to Dev. After 600 ms of inactivity, a fresh trace should appear paused. Break a closing brace. Inspect the diagnostic, then choose Recover working code. Restore code returns to the authored example instead.
 3. In [Batching](http://127.0.0.1:5173/preview/react/state-updates/batching) → Experiment → Functional, seek to the end and click the counter again. Replace the three increments with n + 2. Run and compare. Two clicks should produce 6 versus 12.
 4. Expand Saved experiments, enter a name and optional note, then save twice. Reload and reopen the same example to search, load and remove one version. Saved versions are local to the browser and origin. Unsaved drafts and course scores remain temporary. Current JavaScript backup files exclude React saves.
-5. [M24 evidence](evidence/EVIDENCE-PACK.md#milestone-24) · [Experiment limits](docs/react-jsx-engine.md#m24-experiment-workflow). Five numbered milestones remain after M24. M25 covers classroom use. M26 covers persistent progress, autosave, backups and sharing.
+5. [M24 evidence](evidence/EVIDENCE-PACK.md#milestone-24) · [Experiment limits](docs/react-jsx-engine.md#m24-experiment-workflow).
 
 ## M23 review reference
 

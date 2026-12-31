@@ -1,5 +1,17 @@
 # GuruphoriaLabs | Codex lifecycle evidence
 
+## Milestone 25
+
+31 December 2026 IST · Local review on `feat/m25-react-classroom` from [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23) merge `3f61fe5`. Last verified release tag v1.0.0.
+
+**Understand and plan.** Extend the shared classroom to the ten React lessons. Preserve the learner’s code, playback position and progress. Demonstrate effects, batching and other examples without executing learner JavaScript in the page.
+
+**Build.** The [classroom](../src/labs/react/lesson/ReactClassroom.tsx) uses the shared teacher session and keyboard controls with independent runs, prepared examples, bilingual prompts, phase checkpoints, selective reveals, comparisons, live edits and temporary sequences. Presentation and recording support 100–200% scaling and hiding controls. [Sharing](../src/labs/react/lesson/ClassShare.tsx) renders QR codes locally with pinned qrcode.react 4.2.0. Edited source is opt-in for URLs. Imported or shared edits wait for Run. The teacher file is independent of guest storage.
+
+**Test and review.** Local pnpm check passed 226 tests across 22 files. [Material tests](../src/labs/react/lesson/classMaterials.test.ts) validate 30 checkpoints and portable identities, invalid versions, extra fields and oversized or mismatched examples. All 48 selected React preview, worker and JavaScript teacher Chrome cases passed on desktop and emulated mobile. [Browser tests](../tests/react-previews.spec.ts) verified paused learner restoration, edit masking, sequence switching, comparison, shortcut opt-out, QR rendering, classroom links, file round-trip, invalid data rejection and language switching. Inspected 360 and 1440 pixel layouts. The 1920×1080 browser rehearsal with recording controls hidden at 125% revealed cropped code. Widened the board and enabled classroom-only wrapping. Rechecked the example with a 492 pixel editor viewport and matching content width. All six focused classroom browser cases passed again after the layout change. No native OBS capture, physical QR scan, Firefox or full platform browser run.
+
+**Document, ship and automate.** Updated [handoff](../HANDOFF.md), [classroom guide](../docs/react-jsx-engine.md#m25-classroom), architecture and roadmap. Existing suites discover the new tests. React remains development-only. No commit, push or PR for M25. Wait for local review and batch M25–27 together.
+
 ## Milestone 24
 
 31 December 2026 IST · Local review on `feat/m20-react-foundations`. Founder approved M23, committed locally as `f776a49`. The founder approved local M24 changes and requested one combined review.
@@ -10,7 +22,7 @@
 
 **Test and review.** Local pnpm check passed with 224 tests across 21 files. The first combined React preview, worker and JavaScript history Chrome run passed 45/46. The desktop blocked-storage case exposed an empty list without a warning. Added explicit database opening and a disabled save control when unavailable. All eight [focused desktop and emulated mobile checks](../tests/react-previews.spec.ts) passed on rerun. Verified retained guest data during upgrade, two-click original and edited results of 6 and 12, search, load, deletion, independent saves, invalidation, recovery and paused automatic execution. Inspected the comparison and save form at 360 and 1440 CSS pixels. No full platform browser sweep, physical phone or Firefox run.
 
-**Document, ship and automate.** Updated [review steps](../HANDOFF.md), architecture, [model limits](../docs/react-jsx-engine.md#m24-experiment-workflow) and roadmap. Existing test discovery covers the new checks. Explicit versions are local to the browser origin and example. Durable draft autosave and cross-lab backup are M26 work. The founder authorized publication of M20–24 in [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). Merge and production deployment remain pending.
+**Document, ship and automate.** Updated [review steps](../HANDOFF.md), architecture, [model limits](../docs/react-jsx-engine.md#m24-experiment-workflow) and roadmap. Existing test discovery covers the new checks. Explicit versions are local to the browser origin and example. Durable draft autosave and cross-lab backup are M26 work. The founder authorized publication of M20–24 in [PR #23](https://github.com/PuneetShivaay/GuruphoriaLabs/pull/23). PR #23 merged at `3f61fe5`. Production deployment was not checked during M25.
 
 ## Milestone 23
 

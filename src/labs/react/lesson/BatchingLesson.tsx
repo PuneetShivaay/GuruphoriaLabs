@@ -1,3 +1,4 @@
+import { useLearnerPause } from "./classEntry";
 import { ExperimentTools } from "./ExperimentTools";
 import { useAutoRun } from "./useAutoRun";
 import { SelfRating, ReviewPanel } from "./ReviewPanel";
@@ -63,6 +64,9 @@ export default function BatchingLesson({
   const en = language === "en";
   return (
     <LessonShell
+      variant={
+        strategy === "replacement" ? 0 : strategy === "functional" ? 1 : 2
+      }
       id="5"
       language={language}
       title={
@@ -144,6 +148,7 @@ function LessonSession({
 
   const trace = result?.ok ? result.trace : [];
   const player = usePlayback(trace.length, initial.index, 1600);
+  const inactive = useLearnerPause(player);
   const frame = trace.length ? readFrame(trace, player.index) : null;
   const final =
     mode === "Predict" && trace.length
@@ -154,13 +159,14 @@ function LessonSession({
   useEffect(() => {
     if (
       !completed.includes("5") &&
+      !inactive &&
       mode === "Learn" &&
       last &&
       strategy === "replacement" &&
       trace.length
     )
       finish();
-  }, [completed, mode, last, strategy, trace.length, finish]);
+  }, [inactive, completed, mode, last, strategy, trace.length, finish]);
   const edit = useCallback((value: string) => {
     setJob(null);
     setSource(value);
@@ -205,7 +211,7 @@ function LessonSession({
   const diagnostic = result && !result.ok ? result.error : undefined;
   const explanation = frame ? explainFrame(frame, language) : null;
   const experiment = mode === "Experiment";
-  const auto = useAutoRun(experiment && !job, source, () =>
+  const auto = useAutoRun(!inactive && experiment && !job, source, () =>
     run(source, clicks, 0),
   );
   const heading = en ? "Update queue" : "Update ki queue";

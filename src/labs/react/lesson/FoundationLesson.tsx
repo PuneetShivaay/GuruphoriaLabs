@@ -1,3 +1,4 @@
+import { useLearnerPause } from "./classEntry";
 import { ExperimentTools } from "./ExperimentTools";
 import { useAutoRun } from "./useAutoRun";
 import { SelfRating, ReviewPanel } from "./ReviewPanel";
@@ -45,6 +46,7 @@ export function FoundationLesson(props: Props) {
   const [first, ...rest] = lesson.title.split(" ");
   return (
     <LessonShell
+      variant={variant}
       id={lesson.id}
       language={language}
       title={
@@ -134,6 +136,7 @@ function Session({
   const error = result && !result.ok ? result.error : undefined;
   const trace = result?.ok ? result.trace : [];
   const player = usePlayback(trace.length, initial?.index ?? 0, 1600);
+  const inactive = useLearnerPause(player);
   const singleClick = useRef(false);
   const frame = inspectFrame(trace, player.index, language);
   useEffect(() => {
@@ -158,12 +161,13 @@ function Session({
   useEffect(() => {
     if (
       last &&
+      !inactive &&
       mode === "Learn" &&
       variant === 0 &&
       !completed.includes(lesson.id)
     )
       finish();
-  }, [last, mode, variant, lesson.id, completed, finish]);
+  }, [inactive, last, mode, variant, lesson.id, completed, finish]);
   const edit = useCallback((value: string) => {
     setSource(value);
     setJob(null);
@@ -175,7 +179,9 @@ function Session({
     setJob({ source: code });
     player.restore(0, player.speed);
   }
-  const auto = useAutoRun(experiment && !job, source, () => run(source));
+  const auto = useAutoRun(!inactive && experiment && !job, source, () =>
+    run(source),
+  );
   function select(next: LearningMode, index: Variant) {
     change({ source, dirty: !job, index: player.index, answer }, next, index);
   }
